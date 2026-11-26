@@ -91,11 +91,14 @@ export class ConfirmProfitCostsValidator extends FormValidator {
     const { isNetEmpty, isGrossEmpty, isZeroVatEmpty } = emptiness;
 
     if (isNetEmpty && isGrossEmpty && isZeroVatEmpty) {
+      const requiredError = {
+        text: en.pages.claimAssessment.confirmProfitCosts.validationErrors
+          .totalRequired,
+      };
       return {
-        totalRequired: {
-          text: en.pages.claimAssessment.confirmProfitCosts.validationErrors
-            .totalRequired,
-        },
+        netTotal: requiredError,
+        grossTotal: requiredError,
+        zeroVatTotal: requiredError,
       };
     }
 

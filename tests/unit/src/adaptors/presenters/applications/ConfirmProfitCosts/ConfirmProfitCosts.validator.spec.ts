@@ -68,11 +68,13 @@ describe("ConfirmProfitCostsValidator", () => {
     });
   });
 
-  it("returns a summary-only error when all 3 totals are empty", () => {
+  it("returns a required error on all 3 fields when all 3 totals are empty", () => {
     const errors = validator.validateConfirmProfitCostsForm(buildForm());
 
     assert.deepStrictEqual(errors, {
-      totalRequired: { text: validationErrors.totalRequired },
+      netTotal: { text: validationErrors.totalRequired },
+      grossTotal: { text: validationErrors.totalRequired },
+      zeroVatTotal: { text: validationErrors.totalRequired },
     });
   });
 

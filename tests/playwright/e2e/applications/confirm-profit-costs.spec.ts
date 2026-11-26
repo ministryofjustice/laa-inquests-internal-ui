@@ -54,8 +54,20 @@ test.describe("Confirm the total profit costs page", () => {
       }),
     ).toBeVisible();
 
+    await expect(page).not.toHaveTitle(/^Error:/v);
     await expect(page.getByText(confirmProfitCostsLocale.intro1)).toBeVisible();
+    await expect(
+      page.getByRole("listitem").filter({
+        hasText: confirmProfitCostsLocale.optionNetAndGross,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("listitem").filter({
+        hasText: confirmProfitCostsLocale.optionZeroVat,
+      }),
+    ).toBeVisible();
     await expect(page.getByText(confirmProfitCostsLocale.intro2)).toBeVisible();
+    await expect(page.getByText(/optional/iv)).toHaveCount(0);
 
     await expect(
       page.getByRole("heading", {
@@ -131,6 +143,77 @@ test.describe("Confirm the total profit costs page", () => {
     ).toBeVisible();
   });
 
+  test("shows an inline error on every field and an error page title when all totals are empty", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    await page.goto(confirmProfitCostsPage);
+    const form = page.getByTestId("confirm-profit-costs");
+    const errorMessage = validationErrors.totalRequired;
+
+    await submitForm(form, page);
+
+    await expect(page).toHaveTitle(/^Error: Confirm the total profit costs/v);
+    await expect(
+      page
+        .locator(".govuk-error-summary")
+        .getByRole("link", { name: errorMessage }),
+    ).toHaveCount(1);
+    await expect(
+      page
+        .locator(".govuk-error-summary")
+        .getByRole("link", { name: errorMessage }),
+    ).toHaveAttribute("href", "#net-total");
+
+    for (const fieldId of ["net-total", "gross-total", "zero-vat-total"]) {
+      await expect(page.locator(`#${fieldId}-error`)).toContainText(
+        errorMessage,
+      );
+      await expect(page.locator(`#${fieldId}`)).toHaveClass(
+        /govuk-input--error/v,
+      );
+    }
+
+    await checkAccessibility();
+  });
+
+  test("shows an inline error on the gross total and an error page title when only the net total is entered", async ({
+    page,
+  }) => {
+    await page.goto(confirmProfitCostsPage);
+    const form = page.getByTestId("confirm-profit-costs");
+
+    await setTotals(form, { net: "300" });
+    await submitForm(form, page);
+
+    await expect(page).toHaveTitle(/^Error: /v);
+    await expect(page.locator("#gross-total-error")).toContainText(
+      validationErrors.grossMissing,
+    );
+  });
+
+  test("shows the VAT conflict inline on every field when both 20% and 0% VAT totals are entered", async ({
+    page,
+  }) => {
+    await page.goto(confirmProfitCostsPage);
+    const form = page.getByTestId("confirm-profit-costs");
+
+    await setTotals(form, { net: "300", gross: "360", zeroVat: "100" });
+    await submitForm(form, page);
+
+    await expect(page).toHaveTitle(/^Error: /v);
+    await expect(
+      page
+        .locator(".govuk-error-summary")
+        .getByRole("link", { name: validationErrors.vatConflict }),
+    ).toHaveCount(1);
+    for (const fieldId of ["net-total", "gross-total", "zero-vat-total"]) {
+      await expect(page.locator(`#${fieldId}-error`)).toContainText(
+        validationErrors.vatConflict,
+      );
+    }
+  });
+
   for (const { scenario, net, gross } of [
     { scenario: "gross is less than net", net: "400", gross: "360" },
     { scenario: "gross is equal to net", net: "300", gross: "300" },
@@ -147,6 +230,7 @@ test.describe("Confirm the total profit costs page", () => {
       await submitForm(form, page);
 
       await expect(page).toHaveURL(confirmProfitCostsPage);
+      await expect(page).toHaveTitle(/^Error: /v);
       await expect(
         page
           .locator(".govuk-error-summary")
