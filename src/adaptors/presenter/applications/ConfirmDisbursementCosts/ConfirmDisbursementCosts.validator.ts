@@ -92,11 +92,14 @@ export class ConfirmDisbursementCostsValidator extends FormValidator {
     const { isNetEmpty, isGrossEmpty, isZeroVatEmpty } = emptiness;
 
     if (isNetEmpty && isGrossEmpty && isZeroVatEmpty) {
+      const requiredError = {
+        text: en.pages.claimAssessment.confirmDisbursementCosts.validationErrors
+          .totalRequired,
+      };
       return {
-        totalRequired: {
-          text: en.pages.claimAssessment.confirmDisbursementCosts
-            .validationErrors.totalRequired,
-        },
+        netTotal: requiredError,
+        grossTotal: requiredError,
+        zeroVatTotal: requiredError,
       };
     }
 

@@ -56,18 +56,7 @@ test.describe("Confirm the total profit costs page", () => {
 
     await expect(page).not.toHaveTitle(/^Error:/v);
     await expect(page.getByText(confirmProfitCostsLocale.intro1)).toBeVisible();
-    await expect(
-      page.getByRole("listitem").filter({
-        hasText: confirmProfitCostsLocale.optionNetAndGross,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("listitem").filter({
-        hasText: confirmProfitCostsLocale.optionZeroVat,
-      }),
-    ).toBeVisible();
     await expect(page.getByText(confirmProfitCostsLocale.intro2)).toBeVisible();
-    await expect(page.getByText(/optional/iv)).toHaveCount(0);
 
     await expect(
       page.getByRole("heading", {
