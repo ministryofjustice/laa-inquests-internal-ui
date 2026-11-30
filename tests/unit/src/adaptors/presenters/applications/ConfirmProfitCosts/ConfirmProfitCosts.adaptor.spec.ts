@@ -137,7 +137,9 @@ describe("ConfirmProfitCostsAdaptor", () => {
       grossTotal: "",
       zeroVatTotal: "",
       errorSummaries: {
-        totalRequired: { text: validationErrors.totalRequired },
+        netTotal: { text: validationErrors.totalRequired },
+        grossTotal: { text: validationErrors.totalRequired },
+        zeroVatTotal: { text: validationErrors.totalRequired },
       },
       errorList: [{ text: validationErrors.totalRequired, href: "#net-total" }],
     });

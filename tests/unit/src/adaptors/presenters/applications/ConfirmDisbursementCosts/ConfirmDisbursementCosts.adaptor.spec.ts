@@ -142,9 +142,13 @@ describe("ConfirmDisbursementCostsAdaptor", () => {
       grossTotal: "",
       zeroVatTotal: "",
       errorSummaries: {
-        totalRequired: { text: validationErrors.totalRequired },
+        netTotal: { text: validationErrors.totalRequired },
+        grossTotal: { text: validationErrors.totalRequired },
+        zeroVatTotal: { text: validationErrors.totalRequired },
       },
-      errorList: [{ text: validationErrors.totalRequired, href: "#net-total" }],
+      errorList: [
+        { text: validationErrors.totalRequired, href: "#zero-vat-total" },
+      ],
     });
     assert.equal(sessionHelperStub.storeSessionData.callCount, 0);
     assert.equal(responseStub.redirect.callCount, 0);

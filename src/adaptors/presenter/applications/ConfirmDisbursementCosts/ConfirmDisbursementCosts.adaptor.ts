@@ -26,10 +26,9 @@ const ERROR_FIELD_HREFS: Array<{
   field: keyof ConfirmDisbursementCostsFormErrors;
   href: string;
 }> = [
-  { field: "totalRequired", href: "#net-total" },
+  { field: "zeroVatTotal", href: "#zero-vat-total" },
   { field: "netTotal", href: "#net-total" },
   { field: "grossTotal", href: "#gross-total" },
-  { field: "zeroVatTotal", href: "#zero-vat-total" },
 ];
 
 export class ConfirmDisbursementCostsAdaptor {

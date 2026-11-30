@@ -10,5 +10,4 @@ export interface ConfirmProfitCostsFormErrors {
   netTotal?: FormErrorMessage;
   grossTotal?: FormErrorMessage;
   zeroVatTotal?: FormErrorMessage;
-  totalRequired?: FormErrorMessage;
 }

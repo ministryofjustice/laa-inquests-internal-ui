@@ -26,7 +26,6 @@ const ERROR_FIELD_HREFS: Array<{
   field: keyof ConfirmProfitCostsFormErrors;
   href: string;
 }> = [
-  { field: "totalRequired", href: "#net-total" },
   { field: "netTotal", href: "#net-total" },
   { field: "grossTotal", href: "#gross-total" },
   { field: "zeroVatTotal", href: "#zero-vat-total" },

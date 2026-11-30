@@ -10,5 +10,4 @@ export interface ConfirmDisbursementCostsFormErrors {
   netTotal?: FormErrorMessage;
   grossTotal?: FormErrorMessage;
   zeroVatTotal?: FormErrorMessage;
-  totalRequired?: FormErrorMessage;
 }

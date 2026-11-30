@@ -49,6 +49,7 @@ test.describe("Confirm the total disbursement costs page", () => {
       }),
     ).toBeVisible();
 
+    await expect(page).not.toHaveTitle(/^Error:/v);
     await expect(
       page.getByText(confirmDisbursementCostsLocale.intro2),
     ).toBeVisible();
@@ -110,7 +111,10 @@ test.describe("Confirm the total disbursement costs page", () => {
     await checkAccessibility();
   });
 
-  test("shows a summary error when all totals are empty", async ({ page }) => {
+  test("shows an inline error on every field and an error page title when all totals are empty", async ({
+    page,
+    checkAccessibility,
+  }) => {
     await page.goto(confirmDisbursementCostsPage);
     const form = page.getByTestId("confirm-disbursement-costs");
 
@@ -118,12 +122,25 @@ test.describe("Confirm the total disbursement costs page", () => {
     await submitForm(form, page);
 
     await expect(page).toHaveURL(confirmDisbursementCostsPage);
-    const errorSummary = page.locator(".govuk-error-summary");
-    await expect(
-      errorSummary.getByRole("link", {
-        name: validationErrors.totalRequired,
-      }),
-    ).toHaveAttribute("href", "#net-total");
+    await expect(page).toHaveTitle(
+      /^Error: Confirm the total disbursement costs/v,
+    );
+    const summaryLink = page
+      .locator(".govuk-error-summary")
+      .getByRole("link", { name: validationErrors.totalRequired });
+    await expect(summaryLink).toHaveCount(1);
+    await expect(summaryLink).toHaveAttribute("href", "#zero-vat-total");
+
+    for (const fieldId of ["zero-vat-total", "net-total", "gross-total"]) {
+      await expect(page.locator(`#${fieldId}-error`)).toContainText(
+        validationErrors.totalRequired,
+      );
+      await expect(page.locator(`#${fieldId}`)).toHaveClass(
+        /govuk-input--error/v,
+      );
+    }
+
+    await checkAccessibility();
   });
 
   test("shows the net missing error when only the gross total is filled in", async ({
