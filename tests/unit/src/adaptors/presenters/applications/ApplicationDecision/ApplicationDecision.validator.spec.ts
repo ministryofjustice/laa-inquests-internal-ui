@@ -84,14 +84,14 @@ describe("ApplicationDecisionValidator", () => {
     });
 
     [
-      ["a less-than sign", "a < b"],
-      ["a greater-than sign", "a > b"],
-      ["a script tag", "<script>alert(1)</script>"],
-      ["a control character", "bell\u0007"],
-      ["a null byte", "null\u0000byte"],
-      ["a zero-width character", "zero\u200bwidth"],
-      ["a right-to-left override", "\u202etxt.exe"],
-    ].forEach(([reason, value]) => {
+      ["a < b", "a less-than sign"],
+      ["a > b", "a greater-than sign"],
+      ["<script>alert(1)</script>", "a script tag"],
+      ["bell\u0007", "a control character"],
+      ["null\u0000byte", "a null byte"],
+      ["zero\u200bwidth", "a zero-width character"],
+      ["\u202etxt.exe", "a right-to-left override"],
+    ].forEach(([value, reason]) => {
       it(`adds the unsafe characters error when justification contains ${reason}`, () => {
         assert.deepEqual(validateJustificationText(value), {
           decisionJustification: { text: justificationErrors.unsafeCharacters },

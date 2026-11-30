@@ -87,15 +87,15 @@ describe("AddHistoryNoteValidator", () => {
     });
 
     [
-      ["a less-than sign", "cost < estimate"],
-      ["a greater-than sign", "cost > estimate"],
-      ["HTML", '<b>bold</b> & "quoted" <em>text</em>'],
-      ["a script tag", "<script>alert(1)</script>"],
-      ["a control character", "bell\u0007"],
-      ["a null byte", "null\u0000byte"],
-      ["a zero-width character", "zero\u200bwidth"],
-      ["a right-to-left override", "\u202etxt.exe"],
-    ].forEach(([reason, value]) => {
+      ["cost < estimate", "a less-than sign"],
+      ["cost > estimate", "a greater-than sign"],
+      ['<b>bold</b> & "quoted" <em>text</em>', "HTML"],
+      ["<script>alert(1)</script>", "a script tag"],
+      ["bell\u0007", "a control character"],
+      ["null\u0000byte", "a null byte"],
+      ["zero\u200bwidth", "a zero-width character"],
+      ["\u202etxt.exe", "a right-to-left override"],
+    ].forEach(([value, reason]) => {
       it(`returns an invalidCharacters error when the note contains ${reason}`, () => {
         const result = validator.validateAddHistoryNoteForm({
           "note-text": value,
