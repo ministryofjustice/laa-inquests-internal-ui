@@ -176,6 +176,32 @@ describe("ApplicationDecisionValidator", () => {
       });
     });
 
+    it("adds a notWholeNumber error when a field contains a decimal", () => {
+      const errors = validator.validateCertificateStartDate({
+        "start-date-option": "another-date",
+        "start-date-day": "1.5",
+        "start-date-month": "1",
+        "start-date-year": "2020",
+      });
+
+      assert.deepInclude(errors, {
+        certificateStartDate: { text: startDateErrors.notWholeNumber },
+      });
+    });
+
+    it("adds an invalidYear error when the year is not 4 digits", () => {
+      const errors = validator.validateCertificateStartDate({
+        "start-date-option": "another-date",
+        "start-date-day": "1",
+        "start-date-month": "1",
+        "start-date-year": "100",
+      });
+
+      assert.deepInclude(errors, {
+        certificateStartDate: { text: startDateErrors.invalidYear },
+      });
+    });
+
     it("adds a future error when the date is in the future", () => {
       const nextYear = new Date().getFullYear() + 1;
       const errors = validator.validateCertificateStartDate({

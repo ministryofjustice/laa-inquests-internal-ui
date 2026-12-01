@@ -59,6 +59,16 @@ export class FormValidator {
     return isDayNaN || isMonthNaN || isYearNaN;
   }
 
+  protected checkDateIsWholeNumber(
+    day: string | undefined,
+    month: string | undefined,
+    year: string | undefined,
+  ): boolean {
+    return [day, month, year].every((part) =>
+      Number.isInteger(Number(part ?? "")),
+    );
+  }
+
   protected checkDateIsValid(
     day: string | undefined,
     month: string | undefined,
@@ -75,6 +85,10 @@ export class FormValidator {
     ]).isValid();
   }
 
+  protected checkDateYearIsFourDigits(year: string | undefined): boolean {
+    return /^[1-9]\d{3}$/v.test((year ?? "").trim());
+  }
+
   protected validateDateInput(
     day: string | undefined,
     month: string | undefined,
@@ -82,6 +96,8 @@ export class FormValidator {
     errors: {
       missing: string;
       nonNumeric: string;
+      notWholeNumber: string;
+      invalidYear: string;
       invalidDate: string;
       futureDate: string;
     },
@@ -94,8 +110,16 @@ export class FormValidator {
       return errors.nonNumeric;
     }
 
+    if (!this.checkDateIsWholeNumber(day, month, year)) {
+      return errors.notWholeNumber;
+    }
+
     if (!this.checkDateIsValid(day, month, year)) {
       return errors.invalidDate;
+    }
+
+    if (!this.checkDateYearIsFourDigits(year)) {
+      return errors.invalidYear;
     }
 
     const date = moment([

@@ -200,6 +200,35 @@ test.describe.serial("Grant application journey", () => {
     );
   });
 
+  for (const { name, date, message } of [
+    {
+      name: "a date part is not a whole number",
+      date: { day: "1.5", month: "1", year: "2020" },
+      message: certificateStartDateLocale.validationErrors.notWholeNumber,
+    },
+    {
+      name: "the year is not 4 digits",
+      date: { day: "1", month: "1", year: "100" },
+      message: certificateStartDateLocale.validationErrors.invalidYear,
+    },
+  ]) {
+    test(`caseworker sees a validation error when ${name}`, async () => {
+      const form = sharedPage.getByTestId("certificate-start-date");
+      await form.getByRole("radio", { name: "Another date" }).check();
+      await fillStartDate(sharedPage, date);
+      await continueToNextPage(form, sharedPage);
+
+      await expect(sharedPage).toHaveURL(certificateStartDatePage);
+
+      const errorSummary = sharedPage.locator(".govuk-error-summary");
+      await expect(errorSummary).toBeVisible();
+      await expect(
+        errorSummary.getByRole("link", { name: message }),
+      ).toHaveAttribute("href", "#start-date");
+      await expect(form.locator(".govuk-error-message")).toContainText(message);
+    });
+  }
+
   test("caseworker enters a valid date with Another date option and continues to confirmation page", async () => {
     const form = sharedPage.getByTestId("certificate-start-date");
     await form.getByRole("radio", { name: "Another date" }).check();

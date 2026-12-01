@@ -117,6 +117,28 @@ describe("DateRangeReportValidator", () => {
     });
   });
 
+  it("returns a start date error when a date part is not a whole number", () => {
+    const errors = validator.validateDateRangeReportForm(
+      buildForm({ "start-date-day": "1.5" }),
+      MAX_DAYS,
+    );
+
+    assert.deepStrictEqual(errors, {
+      startDate: { text: validationErrors.startInvalid, fields: ALL },
+    });
+  });
+
+  it("returns an end date error when the end date year has a leading zero", () => {
+    const errors = validator.validateDateRangeReportForm(
+      buildForm({ "end-date-year": "0999" }),
+      MAX_DAYS,
+    );
+
+    assert.deepStrictEqual(errors, {
+      endDate: { text: validationErrors.endInvalid, fields: ALL },
+    });
+  });
+
   it("returns an end date error when the end date is not a real date", () => {
     const errors = validator.validateDateRangeReportForm(
       buildForm({ "end-date-day": "31" }),

@@ -554,6 +554,38 @@ for (const report of REPORTS) {
         });
       });
 
+      for (const { name, parts } of [
+        {
+          name: "the end date has a part that is not a whole number",
+          parts: { day: "1.5", month: "4", year: "2025" },
+        },
+        {
+          name: "the end date year has a leading zero",
+          parts: { day: "30", month: "4", year: "0999" },
+        },
+      ]) {
+        test(`shows an error when ${name}`, async ({
+          page,
+          checkAccessibility,
+        }) => {
+          await page.goto(path);
+          await fillDate(page, report, "Start date", START);
+          await fillDate(page, report, "End date", parts);
+
+          const response = await submitReport(page, report);
+
+          expect(response.status()).toBe(HTTP_BAD_REQUEST);
+          await expectValidationError(page, report, {
+            message: "End date must be a real date",
+            href: "#end-date-day",
+            legend: "End date",
+          });
+          await expectHighlightedBoxes(page, report, "End date", ALL_BOXES);
+
+          await checkAccessibility();
+        });
+      }
+
       for (const { name, parts, message, href, highlighted } of [
         {
           name: "a month",
