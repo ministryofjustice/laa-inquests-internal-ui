@@ -124,6 +124,8 @@ export class DateRangeReportValidator extends FormValidator {
       ? this.validateDateInput(day, month, year, {
           missing: messages.missing,
           nonNumeric: messages.invalid,
+          notWholeNumber: messages.invalid,
+          invalidYear: messages.invalid,
           invalidDate: messages.invalid,
           futureDate: messages.future,
         })

@@ -547,6 +547,8 @@
           "optionNotEmpty": "Select a certificate start date",
           "notEmpty": "Enter the certificate start date",
           "invalidDate": "Certificate start date must be a real date",
+          "notWholeNumber": "Certificate start date must be made up of whole numbers",
+          "invalidYear": "Year of certificate start date must include 4 numbers",
           "future": "Certificate start date must not be in the future"
         }
       }

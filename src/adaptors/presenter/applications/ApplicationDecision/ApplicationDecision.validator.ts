@@ -93,6 +93,11 @@ export class ApplicationDecisionValidator extends FormValidator {
             en.pages.decision.certificateStartDate.validationErrors.notEmpty,
           nonNumeric:
             en.pages.decision.certificateStartDate.validationErrors.invalidDate,
+          notWholeNumber:
+            en.pages.decision.certificateStartDate.validationErrors
+              .notWholeNumber,
+          invalidYear:
+            en.pages.decision.certificateStartDate.validationErrors.invalidYear,
           invalidDate:
             en.pages.decision.certificateStartDate.validationErrors.invalidDate,
           futureDate:
