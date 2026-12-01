@@ -60,6 +60,77 @@ describe("ApplicationDecisionValidator", () => {
       const errors = validator.validateJustification(form);
       assert.exists(errors.decisionJustification);
     });
+
+    const justificationErrors =
+      en.pages.decision.justification.textarea.validationErrors;
+    const validateJustificationText = (justification: string) =>
+      validator.validateJustification({
+        "refusal-reason": "not-in-scope",
+        justification,
+      });
+
+    it("adds the invalid characters message for a lone surrogate", () => {
+      assert.deepEqual(validateJustificationText("abc\uD800"), {
+        decisionJustification: { text: justificationErrors.invalidCharacters },
+      });
+    });
+
+    ["   ", "\t\n\r ", "\n\n"].forEach((value) => {
+      it(`adds empty justification error when the text is only whitespace (${JSON.stringify(value)})`, () => {
+        assert.deepEqual(validateJustificationText(value), {
+          decisionJustification: { text: justificationErrors.notEmpty },
+        });
+      });
+    });
+
+    [
+      ["a < b", "a less-than sign"],
+      ["a > b", "a greater-than sign"],
+      ["<script>alert(1)</script>", "a script tag"],
+      ["bell\u0007", "a control character"],
+      ["null\u0000byte", "a null byte"],
+      ["zero\u200bwidth", "a zero-width character"],
+      ["\u202etxt.exe", "a right-to-left override"],
+    ].forEach(([value, reason]) => {
+      it(`adds the unsafe characters error when justification contains ${reason}`, () => {
+        assert.deepEqual(validateJustificationText(value), {
+          decisionJustification: { text: justificationErrors.unsafeCharacters },
+        });
+      });
+    });
+
+    it("reports too long before unsafe characters", () => {
+      assert.deepEqual(validateJustificationText(`<${"a".repeat(1500)}`), {
+        decisionJustification: { text: justificationErrors.tooLong },
+      });
+    });
+
+    [
+      "The application is outside the scope of the scheme.",
+      "Line one\nline two\r\nline three",
+      "Column\tone",
+      'The client\'s "claim"; see s.1 (a) & (b): =+@ 100% £5 #2',
+      "Zoë 李明 O\u2019Brien",
+      "a".repeat(1500),
+    ].forEach((value) => {
+      it(`accepts the justification ${JSON.stringify(value.slice(0, 40))}`, () => {
+        assert.deepEqual(validateJustificationText(value), {});
+      });
+    });
+
+    it("reports both a missing reason and unsafe characters", () => {
+      const errors = validator.validateJustification({
+        "refusal-reason": "",
+        justification: "<b>x</b>",
+      });
+
+      assert.deepEqual(errors, {
+        decisionReason: {
+          text: en.pages.decision.justification.radio.validationErrors.notEmpty,
+        },
+        decisionJustification: { text: justificationErrors.unsafeCharacters },
+      });
+    });
   });
 
   describe("validateCertificateStartDate", () => {

@@ -81,5 +81,57 @@ describe("ClaimAssessmentValidator", () => {
 
       assert.deepEqual(errors, {});
     });
+
+    const validateRejectionReason = (rejectionReason: string) =>
+      validator.validateAssessClaimForm({
+        assessClaim: "Reject",
+        "rejection-reason": rejectionReason,
+      });
+
+    [
+      ["cost < estimate", "a less-than sign"],
+      ["cost > estimate", "a greater-than sign"],
+      ["<script>alert(1)</script>", "a script tag"],
+      ["bell\u0007", "a control character"],
+      ["null\u0000byte", "a null byte"],
+      ["zero\u200bwidth", "a zero-width character"],
+      ["\u202etxt.exe", "a right-to-left override"],
+    ].forEach(([value, reason]) => {
+      it(`adds a reasonInvalidCharacters error when the reason contains ${reason}`, () => {
+        assert.deepEqual(validateRejectionReason(value), {
+          rejectionReason: {
+            text: radioLocale.validationErrors.reasonInvalidCharacters,
+          },
+        });
+      });
+    });
+
+    it("reports too long before unsafe characters", () => {
+      assert.deepEqual(validateRejectionReason(`<${"a".repeat(500)}`), {
+        rejectionReason: { text: radioLocale.validationErrors.reasonTooLong },
+      });
+    });
+
+    [
+      "Not enough supporting evidence provided",
+      "Line one\nline two\r\nline three",
+      "Column\tone",
+      'The provider\'s "claim"; see s.1 (a) & (b): =+@ 100% £5 #2',
+      "Zoë 李明 O\u2019Brien",
+      "a".repeat(500),
+    ].forEach((value) => {
+      it(`accepts the reason ${JSON.stringify(value.slice(0, 40))}`, () => {
+        assert.deepEqual(validateRejectionReason(value), {});
+      });
+    });
+
+    it("does not check the reason for unsafe characters when Pay in full is selected", () => {
+      const errors = validator.validateAssessClaimForm({
+        assessClaim: "Pay in full",
+        "rejection-reason": "<script>",
+      });
+
+      assert.deepEqual(errors, {});
+    });
   });
 });
