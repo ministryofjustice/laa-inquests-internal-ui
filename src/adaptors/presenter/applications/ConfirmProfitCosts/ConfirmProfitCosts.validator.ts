@@ -4,7 +4,10 @@ import type {
 } from "./models/form.types.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { FormValidator } from "#src/utils/FormValidator.js";
-import { EMPTY_ARR_LENGTH } from "#src/infrastructure/locales/constants.js";
+import {
+  EMPTY_ARR_LENGTH,
+  MAX_COST_INPUT_LENGTH,
+} from "#src/infrastructure/locales/constants.js";
 
 interface ProfitCostsTotals {
   netTotal: string;
@@ -44,19 +47,37 @@ export class ConfirmProfitCostsValidator extends FormValidator {
     const { netTotal, grossTotal, zeroVatTotal } = totals;
     const errors: Partial<ConfirmProfitCostsFormErrors> = {};
 
-    if (netTotal !== "" && !this.isValidMonetaryFormat(netTotal)) {
+    if (this.exceedsMaxLength(netTotal, MAX_COST_INPUT_LENGTH)) {
+      errors.netTotal = {
+        text: en.pages.claimAssessment.confirmProfitCosts.validationErrors
+          .netTooLong,
+      };
+    } else if (netTotal !== "" && !this.isValidMonetaryFormat(netTotal)) {
       errors.netTotal = {
         text: en.pages.claimAssessment.confirmProfitCosts.validationErrors
           .netFormat,
       };
     }
-    if (grossTotal !== "" && !this.isValidMonetaryFormat(grossTotal)) {
+    if (this.exceedsMaxLength(grossTotal, MAX_COST_INPUT_LENGTH)) {
+      errors.grossTotal = {
+        text: en.pages.claimAssessment.confirmProfitCosts.validationErrors
+          .grossTooLong,
+      };
+    } else if (grossTotal !== "" && !this.isValidMonetaryFormat(grossTotal)) {
       errors.grossTotal = {
         text: en.pages.claimAssessment.confirmProfitCosts.validationErrors
           .grossFormat,
       };
     }
-    if (zeroVatTotal !== "" && !this.isValidMonetaryFormat(zeroVatTotal)) {
+    if (this.exceedsMaxLength(zeroVatTotal, MAX_COST_INPUT_LENGTH)) {
+      errors.zeroVatTotal = {
+        text: en.pages.claimAssessment.confirmProfitCosts.validationErrors
+          .zeroVatTooLong,
+      };
+    } else if (
+      zeroVatTotal !== "" &&
+      !this.isValidMonetaryFormat(zeroVatTotal)
+    ) {
       errors.zeroVatTotal = {
         text: en.pages.claimAssessment.confirmProfitCosts.validationErrors
           .zeroVatFormat,

@@ -3,6 +3,7 @@ export const JUSTIFICATION_MAX_CHARACTER_LENGTH = 1500;
 export const REJECTION_REASON_MAX_CHARACTER_LENGTH = 500;
 export const NOTE_MAX_CHARACTER_LENGTH = 10000;
 export const EMPTY_ARR_LENGTH = 0;
+export const MAX_COST_INPUT_LENGTH = 35;
 
 // Prose keeps its line breaks and tabs but rejects angle brackets and other control or
 // format characters (zero-width, direction marks), as the API's prose rule does.
@@ -13,6 +14,8 @@ export const REFUSED_DECISION = "REFUSED";
 export const SUBMITTED_DECISION = "SUBMITTED";
 
 export const DATE_MONTH_INDEX_OFFSET = 1;
+export const MAX_DATE_DAY_LENGTH = 2;
+export const MAX_DATE_MONTH_LENGTH = 2;
 
 export enum APPLICATION_TYPES {
   INITIAL = "Initial application",
