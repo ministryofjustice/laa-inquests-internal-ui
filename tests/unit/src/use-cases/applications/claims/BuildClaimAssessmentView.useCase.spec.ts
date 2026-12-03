@@ -561,6 +561,7 @@ describe("BuildClaimAssessmentViewUseCase", () => {
         claimCostTemplateFileName: "final_bill_costs.xlsx",
       },
       hasCounselBeenPaid: true,
+      lastWorkingDate: "2026-05-02",
       hasAlternativeFunding: true,
       hasRecoveryCostsAwarded: false,
       financialRecoveryPreviousPreCertificateCosts: "250.00",
@@ -603,7 +604,7 @@ describe("BuildClaimAssessmentViewUseCase", () => {
       counsel: {
         numberInstructed: "2",
         hasBeenPaid: "Yes",
-        lastWorkingDate: "11 August 2026",
+        lastWorkingDate: "02 May 2026",
       },
       inquestDetails: {
         outcome: "Accident or misadventure, Unlawful or lawful killing",
@@ -621,6 +622,35 @@ describe("BuildClaimAssessmentViewUseCase", () => {
         previousPreCertificateCosts: "£250",
       },
     });
+  });
+
+  it("shows an empty last working date when the claim has none", async () => {
+    const applicationPortStub = stubInterface<ApplicationPort>();
+    const claimsPortStub = stubInterface<ClaimsPort>();
+
+    applicationPortStub.getApplication.resolves({
+      laaReference: 5,
+      proceeding: { substantiveCostLimitation: 10000 },
+    } as any);
+    claimsPortStub.getClaimById.resolves({
+      ...finalBillBaseClaim,
+      hasCounselBeenPaid: true,
+      lastWorkingDate: null,
+    });
+
+    const result = await new BuildClaimAssessmentViewUseCase(
+      applicationPortStub,
+      claimsPortStub,
+    ).execute({
+      laaReference: "5",
+      claimReference: "INQC-0010-0010",
+    });
+
+    assert.equal(result.status, "SUCCESS");
+    assert.equal(
+      result.data.finalOrNilBillDetails?.counsel?.lastWorkingDate,
+      "",
+    );
   });
 
   it("omits alternative funding details when the claim has no alternative funding", async () => {
