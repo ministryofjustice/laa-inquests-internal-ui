@@ -44,19 +44,19 @@
       items: [
         {
           name: "day",
-          attributes: { maxlength: "2" },
+          attributes: { maxlength: maxDateDayLength },
           classes: "govuk-input--width-2" + (" govuk-input--error" if errorSummaries.certificateStartDate),
           value: day
         },
         {
           name: "month",
-          attributes: { maxlength: "2" }, 
+          attributes: { maxlength: maxDateMonthLength }, 
           classes: "govuk-input--width-2" + (" govuk-input--error" if errorSummaries.certificateStartDate),
           value: month
         },
         {
           name: "year",
-          attributes: { maxlength: "4" },
+          attributes: { maxlength: maxDateYearLength },
           classes: "govuk-input--width-4" + (" govuk-input--error" if errorSummaries.certificateStartDate),
           value: year
         }

@@ -3,6 +3,11 @@ import path from "node:path";
 import type { Application } from "express";
 import { getLatestBuildFile } from "#src/infrastructure/build/getBuildInfo.js";
 import { nunjucksT } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
+import {
+  MAX_DATE_DAY_LENGTH,
+  MAX_DATE_MONTH_LENGTH,
+  MAX_DATE_YEAR_LENGTH,
+} from "#src/infrastructure/locales/constants.js";
 
 // Sets up Nunjucks as the template engine
 export const setupNunjucks = (app: Application): void => {
@@ -34,4 +39,7 @@ export const setupNunjucks = (app: Application): void => {
 
   // Add global variables
   nunjucksEnv.addGlobal("t", nunjucksT);
+  nunjucksEnv.addGlobal("maxDateDayLength", MAX_DATE_DAY_LENGTH);
+  nunjucksEnv.addGlobal("maxDateMonthLength", MAX_DATE_MONTH_LENGTH);
+  nunjucksEnv.addGlobal("maxDateYearLength", MAX_DATE_YEAR_LENGTH);
 };

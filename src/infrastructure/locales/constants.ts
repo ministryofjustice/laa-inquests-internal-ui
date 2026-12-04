@@ -16,6 +16,7 @@ export const SUBMITTED_DECISION = "SUBMITTED";
 export const DATE_MONTH_INDEX_OFFSET = 1;
 export const MAX_DATE_DAY_LENGTH = 2;
 export const MAX_DATE_MONTH_LENGTH = 2;
+export const MAX_DATE_YEAR_LENGTH = 4;
 
 export enum APPLICATION_TYPES {
   INITIAL = "Initial application",
