@@ -301,7 +301,7 @@ function mapFinalOrNilBillDetails(
               claim.numberOfCounselInstructed,
             ),
             hasBeenPaid: formatBoolean(claim.hasCounselBeenPaid),
-            lastWorkingDate: formatDate(claim.submissionDate),
+            lastWorkingDate: formatDate(claim.lastWorkingDate),
           }
         : undefined,
     inquestDetails:
