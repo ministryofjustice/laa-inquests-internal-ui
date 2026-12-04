@@ -207,6 +207,16 @@ test.describe.serial("Grant application journey", () => {
       message: certificateStartDateLocale.validationErrors.notWholeNumber,
     },
     {
+      name: "the day has more than 2 digits",
+      date: { day: "001", month: "1", year: "2020" },
+      message: certificateStartDateLocale.validationErrors.invalidDate,
+    },
+    {
+      name: "the month has more than 2 digits",
+      date: { day: "1", month: "001", year: "2020" },
+      message: certificateStartDateLocale.validationErrors.invalidDate,
+    },
+    {
       name: "the year is not 4 digits",
       date: { day: "1", month: "1", year: "100" },
       message: certificateStartDateLocale.validationErrors.invalidYear,
@@ -215,6 +225,17 @@ test.describe.serial("Grant application journey", () => {
     test(`caseworker sees a validation error when ${name}`, async () => {
       const form = sharedPage.getByTestId("certificate-start-date");
       await form.getByRole("radio", { name: "Another date" }).check();
+
+      await form.getByLabel("Day", { exact: true }).evaluate((input) => {
+        input.removeAttribute("maxlength");
+      });
+      await form.getByLabel("Month", { exact: true }).evaluate((input) => {
+        input.removeAttribute("maxlength");
+      });
+      await form.getByLabel("Year", { exact: true }).evaluate((input) => {
+        input.removeAttribute("maxlength");
+      });
+
       await fillStartDate(sharedPage, date);
       await continueToNextPage(form, sharedPage);
 
@@ -228,6 +249,42 @@ test.describe.serial("Grant application journey", () => {
       await expect(form.locator(".govuk-error-message")).toContainText(message);
     });
   }
+
+  test("caseworker enters a date with surrounding spaces", async () => {
+    const form = sharedPage.getByTestId("certificate-start-date");
+    await form.getByRole("radio", { name: "Another date" }).check();
+
+    await form.getByLabel("Day", { exact: true }).evaluate((input) => {
+      input.removeAttribute("maxlength");
+    });
+    await form.getByLabel("Month", { exact: true }).evaluate((input) => {
+      input.removeAttribute("maxlength");
+    });
+    await form.getByLabel("Year", { exact: true }).evaluate((input) => {
+      input.removeAttribute("maxlength");
+    });
+
+    await fillStartDate(sharedPage, {
+      day: " 1 ",
+      month: " 1 ",
+      year: " 2020 ",
+    });
+    await continueToNextPage(form, sharedPage);
+
+    await expect(sharedPage).toHaveURL(checkYourAnswersPage);
+
+    await sharedPage.goto(certificateStartDatePage);
+    const restoredForm = sharedPage.getByTestId("certificate-start-date");
+    await expect(restoredForm.getByLabel("Day", { exact: true })).toHaveValue(
+      "1",
+    );
+    await expect(restoredForm.getByLabel("Month", { exact: true })).toHaveValue(
+      "1",
+    );
+    await expect(restoredForm.getByLabel("Year", { exact: true })).toHaveValue(
+      "2020",
+    );
+  });
 
   test("caseworker enters a valid date with Another date option and continues to confirmation page", async () => {
     const form = sharedPage.getByTestId("certificate-start-date");

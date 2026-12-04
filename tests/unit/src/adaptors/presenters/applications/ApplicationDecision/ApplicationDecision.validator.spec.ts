@@ -137,6 +137,32 @@ describe("ApplicationDecisionValidator", () => {
     const startDateErrors =
       en.pages.decision.certificateStartDate.validationErrors;
 
+    it("adds an invalidDate error when the day exceeds 2 digits", () => {
+      const errors = validator.validateCertificateStartDate({
+        "start-date-option": "another-date",
+        "start-date-day": "001",
+        "start-date-month": "1",
+        "start-date-year": "2020",
+      });
+
+      assert.deepInclude(errors, {
+        certificateStartDate: { text: startDateErrors.invalidDate },
+      });
+    });
+
+    it("adds an invalidDate error when the month exceeds 2 digits", () => {
+      const errors = validator.validateCertificateStartDate({
+        "start-date-option": "another-date",
+        "start-date-day": "1",
+        "start-date-month": "001",
+        "start-date-year": "2020",
+      });
+
+      assert.deepInclude(errors, {
+        certificateStartDate: { text: startDateErrors.invalidDate },
+      });
+    });
+
     it("adds a notEmpty error when all date fields are empty", () => {
       const errors = validator.validateCertificateStartDate({
         "start-date-option": "another-date",

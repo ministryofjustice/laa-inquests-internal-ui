@@ -9,7 +9,11 @@ import type {
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { FormValidator } from "#src/utils/FormValidator.js";
 import { hasUnsafeProseCharacters } from "#src/utils/textRules.js";
-import { JUSTIFICATION_MAX_CHARACTER_LENGTH } from "#src/infrastructure/locales/constants.js";
+import {
+  JUSTIFICATION_MAX_CHARACTER_LENGTH,
+  MAX_DATE_DAY_LENGTH,
+  MAX_DATE_MONTH_LENGTH,
+} from "#src/infrastructure/locales/constants.js";
 
 export class ApplicationDecisionValidator extends FormValidator {
   validateApplicationDecisionForm(
@@ -107,6 +111,14 @@ export class ApplicationDecisionValidator extends FormValidator {
 
       if (error) {
         errors.certificateStartDate = { text: error };
+      } else if (
+        dayInput.trim().length > MAX_DATE_DAY_LENGTH ||
+        monthInput.trim().length > MAX_DATE_MONTH_LENGTH
+      ) {
+        errors.certificateStartDate = {
+          text: en.pages.decision.certificateStartDate.validationErrors
+            .invalidDate,
+        };
       }
     }
 
