@@ -397,6 +397,11 @@ test.describe("Assess claim page", () => {
     await expect(
       pageForm.getByText("Last working date", { exact: true }),
     ).toBeVisible();
+    await expect(
+      pageForm
+        .locator(".govuk-summary-list__row", { hasText: "Last working date" })
+        .locator(".govuk-summary-list__value"),
+    ).toHaveText("02 May 2026");
 
     await expect(
       pageForm.getByRole("heading", { level: 3, name: "Other claim details" }),

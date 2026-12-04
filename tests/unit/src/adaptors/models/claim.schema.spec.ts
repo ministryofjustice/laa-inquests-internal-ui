@@ -92,6 +92,24 @@ describe("ClaimDetailSchema", () => {
     assert.equal(result.numberOfCounselInstructed, "1");
   });
 
+  it("keeps lastWorkingDate when it is present as a string", () => {
+    const result = ClaimDetailSchema.parse({
+      ...baseClaim,
+      lastWorkingDate: "2026-05-02",
+    });
+
+    assert.equal(result.lastWorkingDate, "2026-05-02");
+  });
+
+  it("accepts a null or absent lastWorkingDate", () => {
+    assert.equal(
+      ClaimDetailSchema.parse({ ...baseClaim, lastWorkingDate: null })
+        .lastWorkingDate,
+      null,
+    );
+    assert.equal(ClaimDetailSchema.parse(baseClaim).lastWorkingDate, undefined);
+  });
+
   it("rejects a decision reason missing justification", () => {
     const claim = {
       ...baseClaim,

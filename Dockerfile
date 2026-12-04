@@ -10,6 +10,9 @@ RUN npm install -g npm@latest corepack --force
 # Enable Corepack and prepare Yarn version
 RUN corepack enable
 
+# Remove npm: it is not needed at runtime and ships its own vulnerable dependencies
+RUN npm uninstall -g npm
+
 # Copy the application code to the working directory
 COPY package*.json yarn.lock .yarnrc.yml ./
 

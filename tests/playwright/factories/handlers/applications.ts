@@ -417,6 +417,7 @@ const finalBillClaimDetail = {
     },
   ],
   hasCounselBeenPaid: true,
+  lastWorkingDate: "2026-05-02",
   hasAlternativeFunding: true,
   hasRecoveryCostsAwarded: false,
   financialRecoveryPreviousPreCertificateCosts: "250.00",

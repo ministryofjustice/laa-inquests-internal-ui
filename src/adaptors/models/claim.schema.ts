@@ -61,6 +61,7 @@ export const ClaimDetailSchema = BaseClaimSchema.extend({
     .optional()
     .nullable(),
   hasCounselBeenPaid: z.boolean().optional().nullable(),
+  lastWorkingDate: z.string().optional().nullable(),
   hasRecoveryCostsAwarded: z.boolean().optional().nullable(),
   financialRecoveryPreviousPreCertificateCosts: z
     .string()
