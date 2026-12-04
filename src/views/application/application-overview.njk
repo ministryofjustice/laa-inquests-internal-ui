@@ -13,6 +13,8 @@
 {% from "macros/link.njk" import link %}
 {% from "macros/responsiveTable.njk" import appResponsiveTable %}
 {% from "moj/components/alert/macro.njk" import mojAlert %}
+{%- from "moj/components/pagination/macro.njk" import mojPagination -%}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
 {% set pageTitle = "Application " + application.laaReference %}
 
@@ -384,6 +386,24 @@
                     { text: t('pages.applicationOverview.history.updateColumn') }
                 ],
                 rows: historyRows
+            }) }}
+            
+            {{ mojPagination({
+            items: historyPagination.items,
+            previous: {
+                text: "Previous",
+                href: "?currentHistoryPage=" + (historyPagination.currentPage - 1)
+            },
+            next: {
+                text: "Next",
+                href: "?currentHistoryPage=" + (historyPagination.currentPage + 1)
+            },
+            results: {
+                count: historyRows.length,
+                from: 10*(historyPagination.currentPage - 1) + 1,
+                to: (10 * historyPagination.currentPage) if historyRows.length > 10 * historyPagination.currentPage else historyRows.length,
+                text: "results"
+            }
             }) }}
         {% endif %}
 

@@ -923,6 +923,18 @@ test.describe("History tab", () => {
     ).toHaveCount(0);
   });
 
+  test("Should display pagination component as expected", async ({ page }) => {
+    await page.goto(`/applications/${laaReference}/overview`);
+    await page.getByRole("tab", { name: "History" }).click();
+
+    const pagination = page.locator(".moj-pagination");
+    await expect(pagination).toBeVisible();
+    await expect(
+      pagination.getByRole("link", { name: "Previous" }),
+    ).toBeVisible();
+    await expect(pagination.getByRole("link", { name: "Next" })).toBeVisible();
+  });
+
   test.describe("Free note submission", () => {
     test.describe("stale note errors", () => {
       test.beforeEach(async ({ page }) => {
