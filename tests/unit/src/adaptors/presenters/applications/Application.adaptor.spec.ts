@@ -1326,6 +1326,36 @@ describe("Application adaptor", () => {
       assert.equal(historyRows.length, 10);
     });
 
+    it("selects the first page of history events when user opens history tab so no currentHistoryPage is specified", async () => {
+      viewApplicationAdaptorStub.getApplication.resolves(application);
+      viewApplicationAdaptorStub.getApplicationHistory.resolves(
+        Array.from({ length: 11 }, () => ({
+          timestamp: "2026-05-21T10:00:00.000Z",
+          actor: "System",
+          eventReference: "EVT-BUS-APP-001",
+          eventData: null,
+        })),
+      );
+
+      requestStub.query = {};
+      await applicationAdaptor.renderApplicationPage(
+        requestStub,
+        responseStub,
+        "123",
+      );
+
+      const viewData = responseStub.render.firstCall
+        .args[1] as unknown as Record<string, unknown>;
+      assert.deepStrictEqual(viewData.historyPagination, {
+        currentPage: 1,
+        totalPages: 2,
+        items: [
+          { text: "1", href: "?currentHistoryPage=1", selected: true },
+          { text: "2", href: "?currentHistoryPage=2", selected: false },
+        ],
+      });
+    });
+
     it("passes the correct number of history rows on the second page and sets the correct pagination information", async () => {
       viewApplicationAdaptorStub.getApplication.resolves(application);
       viewApplicationAdaptorStub.getApplicationHistory.resolves(
@@ -1351,6 +1381,11 @@ describe("Application adaptor", () => {
       assert.deepStrictEqual(viewData.historyPagination, {
         currentPage: 2,
         totalPages: 3,
+        items: [
+          { text: "1", href: "?currentHistoryPage=1", selected: false },
+          { text: "2", href: "?currentHistoryPage=2", selected: true },
+          { text: "3", href: "?currentHistoryPage=3", selected: false },
+        ],
       });
     });
 
@@ -1379,6 +1414,11 @@ describe("Application adaptor", () => {
       assert.deepStrictEqual(viewData.historyPagination, {
         currentPage: 3,
         totalPages: 3,
+        items: [
+          { text: "1", href: "?currentHistoryPage=1", selected: false },
+          { text: "2", href: "?currentHistoryPage=2", selected: false },
+          { text: "3", href: "?currentHistoryPage=3", selected: true },
+        ],
       });
     });
 

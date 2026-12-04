@@ -242,6 +242,7 @@ export class ApplicationAdaptor {
     historyPagination: {
       currentPage: number;
       totalPages: number;
+      items: Array<{ text?: string; html?: string; selected?: boolean }>;
     };
     historyError: boolean;
   }> {
@@ -268,7 +269,7 @@ export class ApplicationAdaptor {
       });
       return {
         historyRows: [],
-        historyPagination: { currentPage: 0, totalPages: 0 },
+        historyPagination: { currentPage: 0, totalPages: 0, items: [] },
         historyError: true,
       };
     }
@@ -283,11 +284,18 @@ export class ApplicationAdaptor {
       HISTORY_ITEMS_PER_PAGE * currentHistoryPage,
     );
 
+    const totalPages = this.#getTotalPages(historyRows.length);
+    const paginationItems = this.#buildHistoryPaginationItems(
+      totalPages,
+      currentHistoryPage,
+    );
+
     return {
       historyRows: visibleHistoryRows,
       historyPagination: {
         currentPage: currentHistoryPage,
-        totalPages: this.#getTotalPages(historyRows.length),
+        totalPages,
+        items: paginationItems,
       },
       historyError: false,
     };
@@ -295,6 +303,18 @@ export class ApplicationAdaptor {
 
   #getTotalPages(totalHistoryRows: number): number {
     return Math.ceil(totalHistoryRows / HISTORY_ITEMS_PER_PAGE);
+  }
+
+  #buildHistoryPaginationItems(
+    totalPages: number,
+    currentPage: number,
+  ): Array<{ text?: string; html?: string; selected?: boolean }> {
+    const items = Array.from({ length: totalPages }, (_, i) => ({
+      text: (i + 1).toString(),
+      href: `?currentHistoryPage=${i + 1}`,
+      selected: i + 1 === currentPage,
+    }));
+    return items;
   }
 
   async serveCoronersLetterDocument(
