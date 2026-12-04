@@ -1271,7 +1271,10 @@ describe("Application adaptor", () => {
       );
 
       assert.partialDeepStrictEqual(responseStub.render.firstCall.args[1], {
-        historyPages: 3,
+        historyPagination: {
+          currentPage: 1,
+          totalPages: 3,
+        },
       });
     });
 
@@ -1293,7 +1296,89 @@ describe("Application adaptor", () => {
       );
 
       assert.partialDeepStrictEqual(responseStub.render.firstCall.args[1], {
-        historyPages: 1,
+        historyPagination: {
+          currentPage: 1,
+          totalPages: 1,
+        },
+      });
+    });
+
+    it("passes at most 10 history rows to the view for a single page", async () => {
+      viewApplicationAdaptorStub.getApplication.resolves(application);
+      viewApplicationAdaptorStub.getApplicationHistory.resolves(
+        Array.from({ length: 25 }, () => ({
+          timestamp: "2026-05-21T10:00:00.000Z",
+          actor: "System",
+          eventReference: "EVT-BUS-APP-001",
+          eventData: null,
+        })),
+      );
+
+      await applicationAdaptor.renderApplicationPage(
+        requestStub,
+        responseStub,
+        "123",
+      );
+
+      const viewData = responseStub.render.firstCall
+        .args[1] as unknown as Record<string, unknown>;
+      const historyRows = viewData.historyRows as Array<unknown>;
+      assert.equal(historyRows.length, 10);
+    });
+
+    it("passes the correct number of history rows on the second page and sets the correct pagination information", async () => {
+      viewApplicationAdaptorStub.getApplication.resolves(application);
+      viewApplicationAdaptorStub.getApplicationHistory.resolves(
+        Array.from({ length: 25 }, () => ({
+          timestamp: "2026-05-21T10:00:00.000Z",
+          actor: "System",
+          eventReference: "EVT-BUS-APP-001",
+          eventData: null,
+        })),
+      );
+
+      requestStub.query = { currentHistoryPage: "2" };
+      await applicationAdaptor.renderApplicationPage(
+        requestStub,
+        responseStub,
+        "123",
+      );
+
+      const viewData = responseStub.render.firstCall
+        .args[1] as unknown as Record<string, unknown>;
+      const historyRows = viewData.historyRows as Array<unknown>;
+      assert.equal(historyRows.length, 10);
+      assert.deepStrictEqual(viewData.historyPagination, {
+        currentPage: 2,
+        totalPages: 3,
+      });
+    });
+
+    it("passes the correct number of history rows on the final page and sets the correct pagination information", async () => {
+      viewApplicationAdaptorStub.getApplication.resolves(application);
+      viewApplicationAdaptorStub.getApplicationHistory.resolves(
+        Array.from({ length: 25 }, () => ({
+          timestamp: "2026-05-21T10:00:00.000Z",
+          actor: "System",
+          eventReference: "EVT-BUS-APP-001",
+          eventData: null,
+        })),
+      );
+
+      requestStub.query = { currentHistoryPage: "3" };
+      await applicationAdaptor.renderApplicationPage(
+        requestStub,
+        responseStub,
+        "123",
+      );
+
+      const viewData = responseStub.render.firstCall
+        .args[1] as unknown as Record<string, unknown>;
+      const historyRows = viewData.historyRows as Array<unknown>;
+      assert.equal(historyRows.length, 5);
+      assert.deepStrictEqual(viewData.historyPagination, {
+        currentPage: 3,
+        totalPages: 3,
       });
     });
 

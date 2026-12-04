@@ -157,7 +157,7 @@ export class ApplicationAdaptor {
       overviewViewResult.data.application.proceeding.substantiveCostLimitation,
     );
 
-    const { historyRows, historyPages, historyError } =
+    const { historyRows, historyPagination, historyError } =
       await this.#buildHistoryView(req, laaReference);
 
     const flashMessage = this.sessionHelper?.consumeFlash(
@@ -180,7 +180,7 @@ export class ApplicationAdaptor {
       careOfRecipientDisplay,
       claims,
       historyRows,
-      historyPages,
+      historyPagination,
       historyError,
       backUrl: "/",
       ...(flashMessage && { successFlash: flashMessage }),
@@ -239,10 +239,16 @@ export class ApplicationAdaptor {
     laaReference: string,
   ): Promise<{
     historyRows: Array<Array<{ text?: string; html?: string }>>;
-    historyPages: number;
+    historyPagination: {
+      currentPage: number;
+      totalPages: number;
+    };
     historyError: boolean;
   }> {
     const { viewApplicationAdaptor, buildApplicationHistoryViewUseCase } = this;
+
+    const currentHistoryPage =
+      parseInt(req.query.currentHistoryPage as string, 10) || 1;
 
     const historyViewResult = await buildApplicationHistoryViewUseCase.execute({
       laaReference,
@@ -260,7 +266,11 @@ export class ApplicationAdaptor {
           laa_reference: laaReference,
         },
       });
-      return { historyRows: [], historyPages: 0, historyError: true };
+      return {
+        historyRows: [],
+        historyPagination: { currentPage: 0, totalPages: 0 },
+        historyError: true,
+      };
     }
 
     const historyRows = formatHistoryRows(
@@ -268,9 +278,17 @@ export class ApplicationAdaptor {
       laaReference,
     );
 
+    const visibleHistoryRows = historyRows.slice(
+      HISTORY_ITEMS_PER_PAGE * (currentHistoryPage - 1),
+      HISTORY_ITEMS_PER_PAGE * currentHistoryPage,
+    );
+
     return {
-      historyRows,
-      historyPages: this.#getTotalPages(historyRows.length),
+      historyRows: visibleHistoryRows,
+      historyPagination: {
+        currentPage: currentHistoryPage,
+        totalPages: this.#getTotalPages(historyRows.length),
+      },
       historyError: false,
     };
   }
