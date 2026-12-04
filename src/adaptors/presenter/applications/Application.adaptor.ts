@@ -13,6 +13,7 @@ import {
   CLAIM_STATUSES,
   CLAIM_STATUS_TAG_CLASSES,
   PROTECTED_APPLICATION_FINAL_STATES,
+  HISTORY_ITEMS_PER_PAGE,
 } from "#src/infrastructure/locales/constants.js";
 import { HTTP_BAD_REQUEST } from "#src/infrastructure/express/errorConstants.js";
 import { HTTP_NOT_FOUND } from "#src/infrastructure/express/errorConstants.js";
@@ -156,10 +157,8 @@ export class ApplicationAdaptor {
       overviewViewResult.data.application.proceeding.substantiveCostLimitation,
     );
 
-    const { historyRows, historyError } = await this.#buildHistoryView(
-      req,
-      laaReference,
-    );
+    const { historyRows, historyPages, historyError } =
+      await this.#buildHistoryView(req, laaReference);
 
     const flashMessage = this.sessionHelper?.consumeFlash(
       req,
@@ -181,6 +180,7 @@ export class ApplicationAdaptor {
       careOfRecipientDisplay,
       claims,
       historyRows,
+      historyPages,
       historyError,
       backUrl: "/",
       ...(flashMessage && { successFlash: flashMessage }),
@@ -239,6 +239,7 @@ export class ApplicationAdaptor {
     laaReference: string,
   ): Promise<{
     historyRows: Array<Array<{ text?: string; html?: string }>>;
+    historyPages: number;
     historyError: boolean;
   }> {
     const { viewApplicationAdaptor, buildApplicationHistoryViewUseCase } = this;
@@ -259,7 +260,7 @@ export class ApplicationAdaptor {
           laa_reference: laaReference,
         },
       });
-      return { historyRows: [], historyError: true };
+      return { historyRows: [], historyPages: 0, historyError: true };
     }
 
     const historyRows = formatHistoryRows(
@@ -267,7 +268,15 @@ export class ApplicationAdaptor {
       laaReference,
     );
 
-    return { historyRows, historyError: false };
+    return {
+      historyRows,
+      historyPages: this.#getTotalPages(historyRows.length),
+      historyError: false,
+    };
+  }
+
+  #getTotalPages(totalHistoryRows: number): number {
+    return Math.ceil(totalHistoryRows / HISTORY_ITEMS_PER_PAGE);
   }
 
   async serveCoronersLetterDocument(

@@ -1253,6 +1253,50 @@ describe("Application adaptor", () => {
       assert.equal(logErrorStub.callCount, 0);
     });
 
+    it("calculates the required number of history pages from multiple history rows", async () => {
+      viewApplicationAdaptorStub.getApplication.resolves(application);
+      viewApplicationAdaptorStub.getApplicationHistory.resolves(
+        Array.from({ length: 25 }, () => ({
+          timestamp: "2026-05-21T10:00:00.000Z",
+          actor: "System",
+          eventReference: "EVT-BUS-APP-001",
+          eventData: null,
+        })),
+      );
+
+      await applicationAdaptor.renderApplicationPage(
+        requestStub,
+        responseStub,
+        "123",
+      );
+
+      assert.partialDeepStrictEqual(responseStub.render.firstCall.args[1], {
+        historyPages: 3,
+      });
+    });
+
+    it("calculates the required number of history pages from number of history rows for a single page", async () => {
+      viewApplicationAdaptorStub.getApplication.resolves(application);
+      viewApplicationAdaptorStub.getApplicationHistory.resolves(
+        Array.from({ length: 5 }, () => ({
+          timestamp: "2026-05-21T10:00:00.000Z",
+          actor: "System",
+          eventReference: "EVT-BUS-APP-001",
+          eventData: null,
+        })),
+      );
+
+      await applicationAdaptor.renderApplicationPage(
+        requestStub,
+        responseStub,
+        "123",
+      );
+
+      assert.partialDeepStrictEqual(responseStub.render.firstCall.args[1], {
+        historyPages: 1,
+      });
+    });
+
     describe("submitHistoryNote", () => {
       let addHistoryNoteUseCaseStub: StubbedInstance<AddHistoryNoteUseCase>;
 
