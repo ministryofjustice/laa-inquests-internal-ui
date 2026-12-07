@@ -38,6 +38,45 @@ describe("ConfirmProfitCostsValidator", () => {
     assert.deepStrictEqual(errors, {});
   });
 
+  it("returns a field error when the zero VAT total exceeds 35 characters", () => {
+    const errors = validator.validateConfirmProfitCostsForm(
+      buildForm({ "zero-vat-total": "0".repeat(36) }),
+    );
+
+    assert.deepStrictEqual(errors, {
+      zeroVatTotal: {
+        text: "Total for profit costs charged at 0% VAT must be 35 characters or fewer",
+      },
+    });
+  });
+
+  it("returns a field error when the net total exceeds 35 characters", () => {
+    const errors = validator.validateConfirmProfitCostsForm(
+      buildForm({ "net-total": "0".repeat(36), "gross-total": "1" }),
+    );
+
+    assert.deepStrictEqual(errors, {
+      netTotal: {
+        text: "Net total for profit costs excluding VAT must be 35 characters or fewer",
+      },
+    });
+  });
+
+  it("returns a field error when the gross total exceeds 35 characters", () => {
+    const errors = validator.validateConfirmProfitCostsForm(
+      buildForm({
+        "net-total": "0",
+        "gross-total": "0".repeat(35) + "1",
+      }),
+    );
+
+    assert.deepStrictEqual(errors, {
+      grossTotal: {
+        text: "Gross total for profit costs including VAT must be 35 characters or fewer",
+      },
+    });
+  });
+
   it("returns a field error when the net total is not a valid number", () => {
     const errors = validator.validateConfirmProfitCostsForm(
       buildForm({ "net-total": "abc", "gross-total": "360" }),

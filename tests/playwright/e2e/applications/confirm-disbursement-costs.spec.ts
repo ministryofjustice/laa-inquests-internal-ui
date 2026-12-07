@@ -143,6 +143,78 @@ test.describe("Confirm the total disbursement costs page", () => {
     await checkAccessibility();
   });
 
+  test("rejects a zero VAT total longer than 35 characters", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    await page.goto(confirmDisbursementCostsPage);
+    const form = page.getByTestId("confirm-disbursement-costs");
+    const amount = "0".repeat(36);
+    const message =
+      "Total for disbursement costs charged at 0% VAT must be 35 characters or fewer";
+
+    await setTotals(form, { zeroVat: amount });
+    await submitForm(form, page);
+
+    await expect(page).toHaveURL(confirmDisbursementCostsPage);
+    await expect(page.locator("#zero-vat-total-error")).toContainText(message);
+    await expect(
+      page.locator(".govuk-error-summary").getByRole("link", { name: message }),
+    ).toHaveAttribute("href", "#zero-vat-total");
+    await expect(
+      form.getByLabel(confirmDisbursementCostsLocale.zeroLabel),
+    ).toHaveValue(amount);
+    await checkAccessibility();
+  });
+
+  test("rejects a net total longer than 35 characters", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    await page.goto(confirmDisbursementCostsPage);
+    const form = page.getByTestId("confirm-disbursement-costs");
+    const amount = "0".repeat(36);
+    const message =
+      "Net total for disbursement costs excluding VAT must be 35 characters or fewer";
+
+    await setTotals(form, { net: amount, gross: "1" });
+    await submitForm(form, page);
+
+    await expect(page).toHaveURL(confirmDisbursementCostsPage);
+    await expect(page.locator("#net-total-error")).toContainText(message);
+    await expect(
+      page.locator(".govuk-error-summary").getByRole("link", { name: message }),
+    ).toHaveAttribute("href", "#net-total");
+    await expect(
+      form.getByLabel(confirmDisbursementCostsLocale.netLabel),
+    ).toHaveValue(amount);
+    await checkAccessibility();
+  });
+
+  test("rejects a gross total longer than 35 characters", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    await page.goto(confirmDisbursementCostsPage);
+    const form = page.getByTestId("confirm-disbursement-costs");
+    const amount = "0".repeat(35) + "1";
+    const message =
+      "Gross total for disbursement costs including VAT must be 35 characters or fewer";
+
+    await setTotals(form, { net: "0", gross: amount });
+    await submitForm(form, page);
+
+    await expect(page).toHaveURL(confirmDisbursementCostsPage);
+    await expect(page.locator("#gross-total-error")).toContainText(message);
+    await expect(
+      page.locator(".govuk-error-summary").getByRole("link", { name: message }),
+    ).toHaveAttribute("href", "#gross-total");
+    await expect(
+      form.getByLabel(confirmDisbursementCostsLocale.grossLabel),
+    ).toHaveValue(amount);
+    await checkAccessibility();
+  });
+
   test("shows the net missing error when only the gross total is filled in", async ({
     page,
   }) => {

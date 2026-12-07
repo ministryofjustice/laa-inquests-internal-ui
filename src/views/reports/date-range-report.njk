@@ -44,9 +44,9 @@
       hint: { text: t(reportContent + '.startHint') },
       errorMessage: errorSummaries.startDate,
       items: [
-        { name: "day", classes: "govuk-input--width-2" + (" govuk-input--error" if "day" in startFields else ""), value: formValues["start-date-day"] },
-        { name: "month", classes: "govuk-input--width-2" + (" govuk-input--error" if "month" in startFields else ""), value: formValues["start-date-month"] },
-        { name: "year", classes: "govuk-input--width-4" + (" govuk-input--error" if "year" in startFields else ""), value: formValues["start-date-year"] }
+        { name: "day", attributes: { maxlength: maxDateDayLength }, classes: "govuk-input--width-2" + (" govuk-input--error" if "day" in startFields else ""), value: formValues["start-date-day"] },
+        { name: "month", attributes: { maxlength: maxDateMonthLength }, classes: "govuk-input--width-2" + (" govuk-input--error" if "month" in startFields else ""), value: formValues["start-date-month"] },
+        { name: "year", attributes: { maxlength: maxDateYearLength }, classes: "govuk-input--width-4" + (" govuk-input--error" if "year" in startFields else ""), value: formValues["start-date-year"] }
       ]
     }) }}
 
@@ -63,9 +63,9 @@
       hint: { text: t(reportContent + '.endHint') },
       errorMessage: errorSummaries.endDate,
       items: [
-        { name: "day", classes: "govuk-input--width-2" + (" govuk-input--error" if "day" in endFields else ""), value: formValues["end-date-day"] },
-        { name: "month", classes: "govuk-input--width-2" + (" govuk-input--error" if "month" in endFields else ""), value: formValues["end-date-month"] },
-        { name: "year", classes: "govuk-input--width-4" + (" govuk-input--error" if "year" in endFields else ""), value: formValues["end-date-year"] }
+        { name: "day", attributes: { maxlength: maxDateDayLength }, classes: "govuk-input--width-2" + (" govuk-input--error" if "day" in endFields else ""), value: formValues["end-date-day"] },
+        { name: "month", attributes: { maxlength: maxDateMonthLength }, classes: "govuk-input--width-2" + (" govuk-input--error" if "month" in endFields else ""), value: formValues["end-date-month"] },
+        { name: "year", attributes: { maxlength: maxDateYearLength }, classes: "govuk-input--width-4" + (" govuk-input--error" if "year" in endFields else ""), value: formValues["end-date-year"] }
       ]
     }) }}
 

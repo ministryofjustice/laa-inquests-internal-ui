@@ -76,7 +76,12 @@ export class ProcessCertificateStartDateUseCase {
 
     return {
       status: "SUCCESS",
-      data: mergedDecisionData,
+      data: {
+        ...mergedDecisionData,
+        certificateStartDateDay: day.trim(),
+        certificateStartDateMonth: month.trim(),
+        certificateStartDateYear: year.trim(),
+      },
     };
   }
 }

@@ -38,6 +38,45 @@ describe("ConfirmDisbursementCostsValidator", () => {
     assert.deepStrictEqual(errors, {});
   });
 
+  it("returns a field error when the zero VAT total exceeds 35 characters", () => {
+    const errors = validator.validateConfirmDisbursementCostsForm(
+      buildForm({ "zero-vat-total": "0".repeat(36) }),
+    );
+
+    assert.deepStrictEqual(errors, {
+      zeroVatTotal: {
+        text: "Total for disbursement costs charged at 0% VAT must be 35 characters or fewer",
+      },
+    });
+  });
+
+  it("returns a field error when the net total exceeds 35 characters", () => {
+    const errors = validator.validateConfirmDisbursementCostsForm(
+      buildForm({ "net-total": "0".repeat(36), "gross-total": "1" }),
+    );
+
+    assert.deepStrictEqual(errors, {
+      netTotal: {
+        text: "Net total for disbursement costs excluding VAT must be 35 characters or fewer",
+      },
+    });
+  });
+
+  it("returns a field error when the gross total exceeds 35 characters", () => {
+    const errors = validator.validateConfirmDisbursementCostsForm(
+      buildForm({
+        "net-total": "0",
+        "gross-total": "0".repeat(35) + "1",
+      }),
+    );
+
+    assert.deepStrictEqual(errors, {
+      grossTotal: {
+        text: "Gross total for disbursement costs including VAT must be 35 characters or fewer",
+      },
+    });
+  });
+
   it("returns no errors when 0% VAT, net and gross totals are all provided", () => {
     const errors = validator.validateConfirmDisbursementCostsForm(
       buildForm({

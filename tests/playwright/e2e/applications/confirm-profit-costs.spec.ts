@@ -166,6 +166,75 @@ test.describe("Confirm the total profit costs page", () => {
     await checkAccessibility();
   });
 
+  test("rejects a zero VAT total longer than 35 characters", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    await page.goto(confirmProfitCostsPage);
+    const form = page.getByTestId("confirm-profit-costs");
+    const amount = "0".repeat(36);
+    const message =
+      "Total for profit costs charged at 0% VAT must be 35 characters or fewer";
+
+    await setTotals(form, { zeroVat: amount });
+    await submitForm(form, page);
+
+    await expect(page).toHaveURL(confirmProfitCostsPage);
+    await expect(page.locator("#zero-vat-total-error")).toContainText(message);
+    await expect(
+      form.getByLabel(confirmProfitCostsLocale.zeroLabel),
+    ).toHaveValue(amount);
+    await checkAccessibility();
+  });
+
+  test("rejects a net total longer than 35 characters", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    await page.goto(confirmProfitCostsPage);
+    const form = page.getByTestId("confirm-profit-costs");
+    const amount = "0".repeat(36);
+    const message =
+      "Net total for profit costs excluding VAT must be 35 characters or fewer";
+
+    await setTotals(form, { net: amount, gross: "1" });
+    await submitForm(form, page);
+
+    await expect(page).toHaveURL(confirmProfitCostsPage);
+    await expect(page.locator("#net-total-error")).toContainText(message);
+    await expect(
+      page.locator(".govuk-error-summary").getByRole("link", { name: message }),
+    ).toHaveAttribute("href", "#net-total");
+    await expect(
+      form.getByLabel(confirmProfitCostsLocale.netLabel),
+    ).toHaveValue(amount);
+    await checkAccessibility();
+  });
+
+  test("rejects a gross total longer than 35 characters", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    await page.goto(confirmProfitCostsPage);
+    const form = page.getByTestId("confirm-profit-costs");
+    const amount = "0".repeat(35) + "1";
+    const message =
+      "Gross total for profit costs including VAT must be 35 characters or fewer";
+
+    await setTotals(form, { net: "0", gross: amount });
+    await submitForm(form, page);
+
+    await expect(page).toHaveURL(confirmProfitCostsPage);
+    await expect(page.locator("#gross-total-error")).toContainText(message);
+    await expect(
+      page.locator(".govuk-error-summary").getByRole("link", { name: message }),
+    ).toHaveAttribute("href", "#gross-total");
+    await expect(
+      form.getByLabel(confirmProfitCostsLocale.grossLabel),
+    ).toHaveValue(amount);
+    await checkAccessibility();
+  });
+
   test("shows an inline error on the gross total and an error page title when only the net total is entered", async ({
     page,
   }) => {
