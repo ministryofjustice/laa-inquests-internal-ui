@@ -7,6 +7,13 @@ interface HistoryPaginationLink {
   href: string;
 }
 
+interface HistoryPaginationResults {
+  count: number;
+  from: number;
+  to: number;
+  text: string;
+}
+
 export interface HistoryPagination {
   currentPage: number;
   totalPages: number;
@@ -17,6 +24,7 @@ export interface HistoryPagination {
   }>;
   previous?: HistoryPaginationLink;
   next?: HistoryPaginationLink;
+  results?: HistoryPaginationResults;
 }
 
 export interface HistoryView {
@@ -49,11 +57,20 @@ export function buildHistoryPagination(
   });
 
   const previousPageLink =
-    currentPage > 1 ? buildHistoryPaginationLink(currentPage - 1) : undefined;
+    currentPage > 1
+      ? buildHistoryPaginationLink(currentPage - 1, "Previous")
+      : undefined;
   const nextPageLink =
     currentPage < totalPages
-      ? buildHistoryPaginationLink(currentPage + 1)
+      ? buildHistoryPaginationLink(currentPage + 1, "Next")
       : undefined;
+
+  const results: HistoryPaginationResults = {
+    count: historyRows.length,
+    from: HISTORY_ITEMS_PER_PAGE * (currentPage - 1) + 1,
+    to: Math.min(HISTORY_ITEMS_PER_PAGE * currentPage, historyRows.length),
+    text: "results",
+  };
 
   return {
     historyRows: visibleHistoryRows,
@@ -63,13 +80,17 @@ export function buildHistoryPagination(
       items,
       previous: previousPageLink,
       next: nextPageLink,
+      results,
     },
   };
 }
 
-function buildHistoryPaginationLink(page: number): HistoryPaginationLink {
+function buildHistoryPaginationLink(
+  page: number,
+  text: string,
+): HistoryPaginationLink {
   return {
-    text: page.toString(),
+    text,
     href: `?currentHistoryPage=${page}#history`,
   };
 }
