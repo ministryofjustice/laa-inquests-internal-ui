@@ -390,14 +390,8 @@
             
             {{ mojPagination({
             items: historyPagination.items,
-            previous: {
-                text: "Previous",
-                href: "?currentHistoryPage=" + (historyPagination.currentPage - 1)
-            },
-            next: {
-                text: "Next",
-                href: "?currentHistoryPage=" + (historyPagination.currentPage + 1)
-            },
+            previous: historyPagination.previous,
+            next: historyPagination.next,
             results: {
                 count: historyRows.length,
                 from: 10*(historyPagination.currentPage - 1) + 1,

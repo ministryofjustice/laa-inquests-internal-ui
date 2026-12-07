@@ -13,7 +13,6 @@ import {
   CLAIM_STATUSES,
   CLAIM_STATUS_TAG_CLASSES,
   PROTECTED_APPLICATION_FINAL_STATES,
-  HISTORY_ITEMS_PER_PAGE,
 } from "#src/infrastructure/locales/constants.js";
 import { HTTP_BAD_REQUEST } from "#src/infrastructure/express/errorConstants.js";
 import { HTTP_NOT_FOUND } from "#src/infrastructure/express/errorConstants.js";
@@ -22,6 +21,10 @@ import {
   PERMISSIONS,
 } from "#src/infrastructure/config/accessControl.js";
 import { formatHistoryRows } from "#src/adaptors/presenter/applications/History.formatter.js";
+import {
+  buildHistoryPagination,
+  type HistoryView,
+} from "#src/adaptors/presenter/applications/History.pagination.js";
 import {
   getHomeAddressDisplay,
   getCorrespondenceDisplay,
@@ -237,19 +240,8 @@ export class ApplicationAdaptor {
   async #buildHistoryView(
     req: Request,
     laaReference: string,
-  ): Promise<{
-    historyRows: Array<Array<{ text?: string; html?: string }>>;
-    historyPagination: {
-      currentPage: number;
-      totalPages: number;
-      items: Array<{ text?: string; html?: string; selected?: boolean }>;
-    };
-    historyError: boolean;
-  }> {
+  ): Promise<HistoryView> {
     const { viewApplicationAdaptor, buildApplicationHistoryViewUseCase } = this;
-
-    const currentHistoryPage =
-      parseInt(req.query.currentHistoryPage as string, 10) || 1;
 
     const historyViewResult = await buildApplicationHistoryViewUseCase.execute({
       laaReference,
@@ -279,42 +271,14 @@ export class ApplicationAdaptor {
       laaReference,
     );
 
-    const visibleHistoryRows = historyRows.slice(
-      HISTORY_ITEMS_PER_PAGE * (currentHistoryPage - 1),
-      HISTORY_ITEMS_PER_PAGE * currentHistoryPage,
-    );
-
-    const totalPages = this.#getTotalPages(historyRows.length);
-    const paginationItems = this.#buildHistoryPaginationItems(
-      totalPages,
-      currentHistoryPage,
-    );
+    const { historyRows: visibleHistoryRows, historyPagination } =
+      buildHistoryPagination(historyRows, req.query.currentHistoryPage);
 
     return {
       historyRows: visibleHistoryRows,
-      historyPagination: {
-        currentPage: currentHistoryPage,
-        totalPages,
-        items: paginationItems,
-      },
+      historyPagination,
       historyError: false,
     };
-  }
-
-  #getTotalPages(totalHistoryRows: number): number {
-    return Math.ceil(totalHistoryRows / HISTORY_ITEMS_PER_PAGE);
-  }
-
-  #buildHistoryPaginationItems(
-    totalPages: number,
-    currentPage: number,
-  ): Array<{ text?: string; html?: string; selected?: boolean }> {
-    const items = Array.from({ length: totalPages }, (_, i) => ({
-      text: (i + 1).toString(),
-      href: `?currentHistoryPage=${i + 1}`,
-      selected: i + 1 === currentPage,
-    }));
-    return items;
   }
 
   async serveCoronersLetterDocument(
