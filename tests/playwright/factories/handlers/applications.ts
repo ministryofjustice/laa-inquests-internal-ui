@@ -785,9 +785,20 @@ export const applicationHandlers = [
     },
   ),
 
-  http.get(`${TEST_CONFIG.INQUESTS_API_URL}/applications/:id/history`, () => {
-    return HttpResponse.json(applicationHistory);
-  }),
+  http.get(
+    `${TEST_CONFIG.INQUESTS_API_URL}/applications/:id/history`,
+    ({ params }) => {
+      if (params.id === "INQ-EVE-NTS") {
+        // Return multiple pages of history events for this specific application ID
+        return HttpResponse.json(
+          applicationHistory
+            .concat(applicationHistory)
+            .concat(applicationHistory),
+        );
+      }
+      return HttpResponse.json(applicationHistory);
+    },
+  ),
 
   http.post(
     `${TEST_CONFIG.INQUESTS_API_URL}/applications/:id/note`,

@@ -923,16 +923,27 @@ test.describe("History tab", () => {
     ).toHaveCount(0);
   });
 
-  test("Should display pagination component as expected", async ({ page }) => {
-    await page.goto(`/applications/${laaReference}/overview`);
+  test("Should display pagination component if there are multiple history pages", async ({
+    page,
+  }) => {
+    const laaReferenceWithMultiplePagesHistory = "INQ-EVE-NTS";
+    await page.goto(
+      `/applications/${laaReferenceWithMultiplePagesHistory}/overview`,
+    );
     await page.getByRole("tab", { name: "History" }).click();
 
     const pagination = page.locator(".moj-pagination");
     await expect(pagination).toBeVisible();
-    await expect(
-      pagination.getByRole("link", { name: "Previous" }),
-    ).toBeVisible();
-    await expect(pagination.getByRole("link", { name: "Next" })).toBeVisible();
+  });
+
+  test("Should not display pagination component if there is only one page of history events", async ({
+    page,
+  }) => {
+    await page.goto(`/applications/${laaReference}/overview`);
+    await page.getByRole("tab", { name: "History" }).click();
+
+    const pagination = page.locator(".moj-pagination");
+    await expect(pagination).toHaveCount(0);
   });
 
   test.describe("Free note submission", () => {

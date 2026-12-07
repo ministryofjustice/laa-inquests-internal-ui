@@ -387,13 +387,14 @@
                 ],
                 rows: historyRows
             }) }}
-            
-            {{ mojPagination({
-            items: historyPagination.items,
-            previous: historyPagination.previous,
-            next: historyPagination.next,
-            results: historyPagination.results
-            }) }}
+            {% if historyPagination.totalPages > 1 %}
+                {{ mojPagination({
+                items: historyPagination.items,
+                previous: historyPagination.previous,
+                next: historyPagination.next,
+                results: historyPagination.results
+                }) }}
+            {% endif %}
         {% endif %}
 
         <div class="govuk-grid-row">
