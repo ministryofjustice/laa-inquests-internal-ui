@@ -2,9 +2,23 @@ import { expect } from "chai";
 
 import { formatHistoryRows } from "#src/adaptors/presenter/applications/History.formatter.js";
 import { HISTORY_EVENT_REFERENCE } from "#src/infrastructure/locales/constants.js";
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
+import { copy } from "#tests/unit/helpers/copy.js";
+
+const eventCopy = (
+  key: string,
+  values: Record<string, string | number> = {},
+): string => copy(`pages.applicationOverview.history.events.${key}`, values);
+
+const claimLink = (claimReference: string): string =>
+  `<a href="/applications/INQ-001/claims/${claimReference}">${claimReference}</a>`;
 
 describe("HistoryFormatter", () => {
   const laaReference = "INQ-001";
+
+  before(() => {
+    initializeI18nextSync();
+  });
 
   describe("escapeHtmlValue()", () => {
     it("formats numeric values correctly", () => {
@@ -23,7 +37,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        '<strong>Certificate created</strong><br /><a href="/applications/12345/certificate">View certificate</a>',
+        `<strong>${eventCopy("certificateCreated")}</strong><br /><a href="/applications/12345/certificate">${copy("pages.applicationOverview.details.viewCertificate")}</a>`,
       );
     });
 
@@ -43,7 +57,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        '<strong>POA claim <a href="/applications/INQ-001/claims/ABC123">ABC123</a> auto-approved</strong>',
+        `<strong>${eventCopy("poaClaimAutoApproved", { claimReference: claimLink("ABC123") })}</strong>`,
       );
     });
 
@@ -63,7 +77,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        "<strong>This update cannot be displayed due to an error.</strong>",
+        `<strong>${eventCopy("formatError")}</strong>`,
       );
     });
 
@@ -85,7 +99,7 @@ describe("HistoryFormatter", () => {
       expect(row?.[0]?.text).to.contain("17 Aug 2026");
       expect(row?.[1]?.text).to.equal("Caseworker");
       expect(row?.[2]?.html).to.equal(
-        "<strong>This update cannot be displayed due to an error.</strong>",
+        `<strong>${eventCopy("formatError")}</strong>`,
       );
     });
 
@@ -113,10 +127,10 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row1?.[2]?.html).to.equal(
-        "<strong>This update cannot be displayed due to an error.</strong>",
+        `<strong>${eventCopy("formatError")}</strong>`,
       );
       expect(row2?.[2]?.html).to.equal(
-        '<strong>POA claim <a href="/applications/INQ-001/claims/ABC123">ABC123</a> auto-approved</strong>',
+        `<strong>${eventCopy("poaClaimAutoApproved", { claimReference: claimLink("ABC123") })}</strong>`,
       );
     });
   });
@@ -138,7 +152,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        "<strong>Caseworker note added</strong><br />This is a case note",
+        `<strong>${eventCopy("caseworkerNoteAdded")}</strong><br />This is a case note`,
       );
     });
 
@@ -158,7 +172,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        "<strong>Caseworker note added</strong><br />First line<br /><br />Second line<br />Third line",
+        `<strong>${eventCopy("caseworkerNoteAdded")}</strong><br />First line<br /><br />Second line<br />Third line`,
       );
     });
 
@@ -202,7 +216,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        '<strong>Payment on account claim received: <a href="/applications/INQ-001/claims/INQC-0010-0010">INQC-0010-0010</a></strong>',
+        `<strong>${eventCopy("claimReceived", { claimType: "Payment on account", claimReference: claimLink("INQC-0010-0010") })}</strong>`,
       );
     });
 
@@ -224,7 +238,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        '<strong>Final bill claim rejected: <a href="/applications/INQ-001/claims/INQC-0010-0010">INQC-0010-0010</a></strong>',
+        `<strong>${eventCopy("claimRejected", { claimType: "Final bill", claimReference: claimLink("INQC-0010-0010") })}</strong>`,
       );
     });
 
@@ -247,7 +261,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        '<strong>Final bill claim rejected</strong><p class="govuk-body govuk-!-margin-top-2">Insufficient supporting information</p>',
+        `<strong>${eventCopy("claimRejectedWithReason", { claimType: "Final bill" })}</strong><p class="govuk-body govuk-!-margin-top-2">Insufficient supporting information</p>`,
       );
     });
 
@@ -267,7 +281,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        '<strong>POA claim <a href="/applications/INQ-001/claims/ABC123">ABC123</a> auto-rejected</strong>',
+        `<strong>${eventCopy("poaClaimAutoRejected", { claimReference: claimLink("ABC123") })}</strong>`,
       );
     });
 
@@ -287,7 +301,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        "<strong>This update cannot be displayed due to an error.</strong>",
+        `<strong>${eventCopy("formatError")}</strong>`,
       );
     });
 
@@ -308,7 +322,7 @@ describe("HistoryFormatter", () => {
       );
 
       expect(row?.[2]?.html).to.equal(
-        "<strong>This update cannot be displayed due to an error.</strong>",
+        `<strong>${eventCopy("formatError")}</strong>`,
       );
     });
 
@@ -374,6 +388,135 @@ describe("HistoryFormatter", () => {
       expect(row?.[2]?.html).to.contain(
         'href="/applications/INQ-001/claims/..%2Fx%3Fa%3D1%23&#39;%20onmouseover%3D&#39;alert(1)"',
       );
+    });
+  });
+
+  describe("Application decision event formatting", () => {
+    const decisionRow = (eventData: Record<string, unknown>) =>
+      formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "Caseworker",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_APP_002,
+            eventData,
+          },
+        ],
+        laaReference,
+      )[0];
+
+    it("describes a granted application whatever the case of the decision", () => {
+      expect(decisionRow({ meritsDecision: "GRANTED" })?.[2]?.html).to.equal(
+        `<strong>${eventCopy("applicationGranted")}</strong>`,
+      );
+    });
+
+    it("describes a refused application with the refusal reason and justification", () => {
+      expect(
+        decisionRow({
+          meritsDecision: "REFUSED",
+          refusalReason: "NOT_IN_SCOPE",
+          refusalJustification: "Outside of scope",
+        })?.[2]?.html,
+      ).to.equal(
+        `<strong>${eventCopy("applicationRefused")}</strong><br />Not in scope<br />Outside of scope`,
+      );
+    });
+
+    it("uses a generic description for an unrecognised decision instead of showing the code", () => {
+      expect(decisionRow({ meritsDecision: "WITHDRAWN" })?.[2]?.html).to.equal(
+        `<strong>${eventCopy("applicationDecisionUnknown")}</strong>`,
+      );
+    });
+  });
+
+  describe("Claim assessment event formatting", () => {
+    const assessmentRow = (claimDecision: string) =>
+      formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "Caseworker",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_002,
+            eventData: {
+              claimType: "FINAL_BILL",
+              claimDecision,
+              claimReference: "INQC-0010-0010",
+            },
+          },
+        ],
+        laaReference,
+      )[0];
+
+    it("describes an approved claim", () => {
+      expect(assessmentRow("APPROVED")?.[2]?.html).to.equal(
+        `<strong>${eventCopy("claimApproved", { claimType: "Final bill", claimReference: claimLink("INQC-0010-0010") })}</strong>`,
+      );
+    });
+
+    it("uses a generic description for an unrecognised claim decision instead of showing the code", () => {
+      expect(assessmentRow("PAID")?.[2]?.html).to.equal(
+        `<strong>${eventCopy("claimAssessed", { claimType: "Final bill", claimReference: claimLink("INQC-0010-0010") })}</strong>`,
+      );
+    });
+  });
+
+  describe("Interested parties event formatting", () => {
+    it("lists the old and new interested parties", () => {
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "Caseworker",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_APP_004,
+            eventData: {
+              oldPublicBodies: ["Cabinet Office"],
+              newPublicBodies: ["Cabinet Office", "Ministry of Justice"],
+            },
+          },
+        ],
+        laaReference,
+      );
+
+      expect(row?.[2]?.html).to.equal(
+        `<strong>${eventCopy("interestedPartiesUpdated", { oldPublicBodies: "Cabinet Office", newPublicBodies: "Cabinet Office, Ministry of Justice" })}</strong>`,
+      );
+    });
+  });
+
+  describe("Communication event formatting", () => {
+    const communicationEvents: Array<[string, string]> = [
+      [
+        HISTORY_EVENT_REFERENCE.EVT_COM_APP_001,
+        "applicationSubmissionConfirmationSent",
+      ],
+      [HISTORY_EVENT_REFERENCE.EVT_COM_APP_002, "applicationGrantedEmailSent"],
+      [HISTORY_EVENT_REFERENCE.EVT_COM_APP_003, "applicationGrantedLetterSent"],
+      [HISTORY_EVENT_REFERENCE.EVT_COM_APP_004, "applicationRefusedEmailSent"],
+      [
+        HISTORY_EVENT_REFERENCE.EVT_COM_CLM_001,
+        "claimSubmissionConfirmationSent",
+      ],
+      [HISTORY_EVENT_REFERENCE.EVT_COM_CLM_002, "claimApprovedEmailSent"],
+      [HISTORY_EVENT_REFERENCE.EVT_COM_CLM_003, "claimRejectionEmailSent"],
+    ];
+
+    communicationEvents.forEach(([eventReference, key]) => {
+      it(`describes ${eventReference} from ${key}`, () => {
+        const [row] = formatHistoryRows(
+          [
+            {
+              timestamp: "2026-08-17T08:35:24.110277Z",
+              actor: "System",
+              eventReference,
+              eventData: null,
+            },
+          ],
+          laaReference,
+        );
+
+        expect(row?.[2]?.html).to.equal(`<strong>${eventCopy(key)}</strong>`);
+      });
     });
   });
 });

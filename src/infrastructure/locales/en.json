@@ -229,6 +229,11 @@
     "applicationOverview": {
       "invalidRequest": "Invalid application request.",
       "pageTitle": "Application {reference}",
+      "address": {
+        "noFixedAbode": "No fixed abode",
+        "notProvided": "Not provided",
+        "providerOfficeAddress": "Provider office address"
+      },
       "makeAssessmentButton": "Make assessment",
       "tabs": {
         "applicationDetails": "Application details",
@@ -300,6 +305,33 @@
         "noteHint": "This information is for internal use only",
         "addNoteButton": "Add to application history",
         "noteSuccessBanner": "Note added to application history",
+        "paginationPrevious": "Previous",
+        "paginationNext": "Next",
+        "paginationResults": "results",
+        "events": {
+          "applicationReceived": "Application received",
+          "applicationGranted": "Application granted",
+          "applicationRefused": "Application refused",
+          "applicationDecisionUnknown": "Application decision recorded",
+          "certificateCreated": "Certificate created",
+          "interestedPartiesUpdated": "Interested parties updated from {oldPublicBodies} to {newPublicBodies}",
+          "caseworkerNoteAdded": "Caseworker note added",
+          "claimReceived": "{claimType} claim received: {claimReference}",
+          "claimApproved": "{claimType} claim approved: {claimReference}",
+          "claimRejected": "{claimType} claim rejected: {claimReference}",
+          "claimRejectedWithReason": "{claimType} claim rejected",
+          "claimAssessed": "{claimType} claim assessed: {claimReference}",
+          "poaClaimAutoApproved": "POA claim {claimReference} auto-approved",
+          "poaClaimAutoRejected": "POA claim {claimReference} auto-rejected",
+          "applicationSubmissionConfirmationSent": "Application submission confirmation sent",
+          "applicationGrantedEmailSent": "Application granted email sent",
+          "applicationGrantedLetterSent": "Application granted letter sent",
+          "applicationRefusedEmailSent": "Application refused email sent",
+          "claimSubmissionConfirmationSent": "Claim submission confirmation sent",
+          "claimApprovedEmailSent": "Claim approved email sent",
+          "claimRejectionEmailSent": "Claim rejection email sent",
+          "formatError": "This update cannot be displayed due to an error."
+        },
         "validationErrors": {
           "empty": "Note must be 1 character or more",
           "tooLong": "Note must be 10,000 characters or less",

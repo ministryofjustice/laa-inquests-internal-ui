@@ -2,6 +2,7 @@ import {
   formatAddressToHtml,
   escapeHtml,
 } from "#src/utils/addressFormatter.js";
+import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import {
   APPLICATION_TYPES,
   CATEGORIES_OF_LAW,
@@ -64,11 +65,11 @@ export function mapCategoryOfLawForDisplay(categoryOfLaw: string): string {
 
 export function getHomeAddressDisplay(application: Application): string {
   if (application.client.hasNoFixedAbode === true) {
-    return "No fixed abode";
+    return t("pages.applicationOverview.address.noFixedAbode");
   }
 
   if (!application.client.homeAddress) {
-    return "Not provided";
+    return t("pages.applicationOverview.address.notProvided");
   }
 
   return formatAddressToHtml(application.client.homeAddress);
@@ -154,7 +155,9 @@ export function getCorrespondenceDisplay(
     application.client.correspondenceAddressSource === "USE_PROVIDER_ADDRESS"
   ) {
     return {
-      clientCorrespondenceAddressDisplay: "Provider office address",
+      clientCorrespondenceAddressDisplay: t(
+        "pages.applicationOverview.address.providerOfficeAddress",
+      ),
       careOfRecipientDisplay,
     };
   }
@@ -173,7 +176,9 @@ export function getCorrespondenceDisplay(
       });
 
       return {
-        clientCorrespondenceAddressDisplay: "Not provided",
+        clientCorrespondenceAddressDisplay: t(
+          "pages.applicationOverview.address.notProvided",
+        ),
         careOfRecipientDisplay,
       };
     }
@@ -200,7 +205,7 @@ export function getCorrespondenceDisplay(
   return {
     clientCorrespondenceAddressDisplay: application.client.correspondenceAddress
       ? formatAddressToHtml(application.client.correspondenceAddress)
-      : "Not provided",
+      : t("pages.applicationOverview.address.notProvided"),
     careOfRecipientDisplay,
   };
 }

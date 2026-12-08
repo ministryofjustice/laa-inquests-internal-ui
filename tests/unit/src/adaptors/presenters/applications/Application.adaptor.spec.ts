@@ -21,6 +21,8 @@ import { AddHistoryNoteUseCase } from "#src/use-cases/applications/history/AddHi
 import { AddHistoryNoteValidator } from "#src/adaptors/presenter/applications/AddHistoryNote.validator.js";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 import {
   INTERNAL_CASEWORKER_ROLES,
   PERMISSION_ROLE_MAP,
@@ -28,6 +30,10 @@ import {
 } from "#src/infrastructure/config/accessControl.js";
 
 describe("Application adaptor", () => {
+  before(() => {
+    initializeI18nextSync();
+  });
+
   let applicationAdaptor: ApplicationAdaptor;
   let responseStub: StubbedInstance<Response>;
   let requestStub: StubbedInstance<Request>;
@@ -378,7 +384,9 @@ describe("Application adaptor", () => {
 
       const renderArgs = responseStub.render.getCall(0).args;
       assert.partialDeepStrictEqual(renderArgs[1], {
-        clientCorrespondenceAddressDisplay: "Provider office address",
+        clientCorrespondenceAddressDisplay: copy(
+          "pages.applicationOverview.address.providerOfficeAddress",
+        ),
       });
     });
 
@@ -433,8 +441,12 @@ describe("Application adaptor", () => {
 
       const renderArgs = responseStub.render.getCall(0).args;
       assert.partialDeepStrictEqual(renderArgs[1], {
-        clientHomeAddressDisplay: "No fixed abode",
-        clientCorrespondenceAddressDisplay: "Provider office address",
+        clientHomeAddressDisplay: copy(
+          "pages.applicationOverview.address.noFixedAbode",
+        ),
+        clientCorrespondenceAddressDisplay: copy(
+          "pages.applicationOverview.address.providerOfficeAddress",
+        ),
       });
     });
 
@@ -915,7 +927,7 @@ describe("Application adaptor", () => {
       assert.equal(historyRows.length, 1);
       assert.equal(
         historyRows[0][2].html,
-        "<strong>Application received</strong>",
+        `<strong>${copy("pages.applicationOverview.history.events.applicationReceived")}</strong>`,
       );
     });
 
@@ -943,7 +955,7 @@ describe("Application adaptor", () => {
       >;
       assert.equal(
         historyRows[0][2].html,
-        '<strong>Certificate created</strong><br /><a href="/applications/1/certificate">View certificate</a>',
+        `<strong>${copy("pages.applicationOverview.history.events.certificateCreated")}</strong><br /><a href="/applications/1/certificate">${copy("pages.applicationOverview.details.viewCertificate")}</a>`,
       );
     });
 
@@ -974,7 +986,7 @@ describe("Application adaptor", () => {
       >;
       assert.equal(
         historyRows[0][2].html,
-        "<strong>Interested parties updated from Cabinet Office to Cabinet Office, Ministry of Justice</strong>",
+        `<strong>${copy("pages.applicationOverview.history.events.interestedPartiesUpdated", { oldPublicBodies: "Cabinet Office", newPublicBodies: "Cabinet Office, Ministry of Justice" })}</strong>`,
       );
     });
 
@@ -1145,7 +1157,7 @@ describe("Application adaptor", () => {
       >;
       assert.equal(
         historyRows[0][2].html,
-        "<strong>This update cannot be displayed due to an error.</strong>",
+        `<strong>${copy("pages.applicationOverview.history.events.formatError")}</strong>`,
       );
     });
 
@@ -1219,7 +1231,7 @@ describe("Application adaptor", () => {
       assert.equal(historyRows.length, 3);
       assert.equal(
         historyRows[0][2].html,
-        "<strong>Application received</strong>",
+        `<strong>${copy("pages.applicationOverview.history.events.applicationReceived")}</strong>`,
       );
       assert.equal(
         historyRows[1][2].html,
@@ -1227,7 +1239,7 @@ describe("Application adaptor", () => {
       );
       assert.equal(
         historyRows[2][2].html,
-        '<strong>Certificate created</strong><br /><a href="/applications/1/certificate">View certificate</a>',
+        `<strong>${copy("pages.applicationOverview.history.events.certificateCreated")}</strong><br /><a href="/applications/1/certificate">${copy("pages.applicationOverview.details.viewCertificate")}</a>`,
       );
     });
 

@@ -1,5 +1,7 @@
 import { strict as assert } from "assert";
 import { buildHistoryPagination } from "#src/adaptors/presenter/applications/History.pagination.js";
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 
 function createHistoryRows(count: number): Array<Array<{ text: string }>> {
   return Array.from({ length: count }, (_, index) => [
@@ -8,6 +10,10 @@ function createHistoryRows(count: number): Array<Array<{ text: string }>> {
 }
 
 describe("History pagination", () => {
+  before(() => {
+    initializeI18nextSync();
+  });
+
   describe("page metadata", () => {
     it("calculates the total number of pages", () => {
       const { historyPagination } = buildHistoryPagination(
@@ -117,7 +123,7 @@ describe("History pagination", () => {
       );
 
       assert.deepStrictEqual(historyPagination.next, {
-        text: "Next",
+        text: copy("pages.applicationOverview.history.paginationNext"),
         href: "?currentHistoryPage=2#history",
       });
       assert.equal(historyPagination.previous, undefined);
@@ -130,7 +136,7 @@ describe("History pagination", () => {
       );
 
       assert.deepStrictEqual(historyPagination.previous, {
-        text: "Previous",
+        text: copy("pages.applicationOverview.history.paginationPrevious"),
         href: "?currentHistoryPage=2#history",
       });
       assert.equal(historyPagination.next, undefined);
@@ -148,7 +154,7 @@ describe("History pagination", () => {
         count: 25,
         from: 1,
         to: 10,
-        text: "results",
+        text: copy("pages.applicationOverview.history.paginationResults"),
       });
     });
 
@@ -162,7 +168,7 @@ describe("History pagination", () => {
         count: 25,
         from: 11,
         to: 20,
-        text: "results",
+        text: copy("pages.applicationOverview.history.paginationResults"),
       });
     });
 
@@ -176,7 +182,7 @@ describe("History pagination", () => {
         count: 25,
         from: 21,
         to: 25,
-        text: "results",
+        text: copy("pages.applicationOverview.history.paginationResults"),
       });
     });
   });

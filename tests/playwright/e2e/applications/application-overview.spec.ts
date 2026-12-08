@@ -17,6 +17,7 @@ const overviewLabels = copyGroup("pages.applicationOverview.labels");
 const overviewTabs = copyGroup("pages.applicationOverview.tabs");
 const overviewHeadings = copyGroup("pages.applicationOverview.headings");
 const overviewCards = copyGroup("pages.applicationOverview.cards");
+const historyCopy = copyGroup("pages.applicationOverview.history");
 
 test.describe("Application overview page", () => {
   test.beforeEach(async ({ page }) => {
@@ -888,13 +889,17 @@ test.describe("History tab", () => {
     const historyTable = page.locator("#history table");
     await expect(historyTable).toBeVisible();
     await expect(
-      historyTable.getByRole("columnheader", { name: "Date and time" }),
+      historyTable.getByRole("columnheader", {
+        name: historyCopy.dateTimeColumn,
+      }),
     ).toBeVisible();
     await expect(
-      historyTable.getByRole("columnheader", { name: "Who" }),
+      historyTable.getByRole("columnheader", { name: historyCopy.whoColumn }),
     ).toBeVisible();
     await expect(
-      historyTable.getByRole("columnheader", { name: "Update" }),
+      historyTable.getByRole("columnheader", {
+        name: historyCopy.updateColumn,
+      }),
     ).toBeVisible();
   });
 
@@ -917,6 +922,40 @@ test.describe("History tab", () => {
     expect(cellBox!.width).toBeLessThanOrEqual(panelBox!.width);
   });
 
+  test("describes application events in the update column", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    await page.goto(`/applications/${laaReference}/overview`);
+
+    await page.getByRole("tab", { name: overviewTabs.history }).click();
+
+    const historyPanel = page.locator("#history");
+    await expect(
+      historyPanel.locator("strong", {
+        hasText: copy(
+          "pages.applicationOverview.history.events.applicationReceived",
+        ),
+      }),
+    ).toBeVisible();
+    await expect(
+      historyPanel.locator("strong", {
+        hasText: copy(
+          "pages.applicationOverview.history.events.applicationGranted",
+        ),
+      }),
+    ).toBeVisible();
+    await expect(
+      historyPanel.locator("strong", {
+        hasText: copy(
+          "pages.applicationOverview.history.events.caseworkerNoteAdded",
+        ),
+      }),
+    ).toBeVisible();
+
+    await checkAccessibility();
+  });
+
   test("renders the claim reference as a hyperlink in a claim history event", async ({
     page,
   }) => {
@@ -926,7 +965,10 @@ test.describe("History tab", () => {
 
     const historyPanel = page.locator("#history");
     await expect(historyPanel).toContainText(
-      "Payment on account claim received:",
+      copy("pages.applicationOverview.history.events.claimReceived", {
+        claimType: "Payment on account",
+        claimReference: "INQC-0010-0010",
+      }),
     );
 
     const claimLink = historyPanel.getByRole("link", {
@@ -950,7 +992,9 @@ test.describe("History tab", () => {
       .locator("tr")
       .filter({ hasText: "Insufficient supporting information" });
     await expect(rejectedClaimRow.locator("strong")).toHaveText(
-      "Final bill claim rejected",
+      copy("pages.applicationOverview.history.events.claimRejectedWithReason", {
+        claimType: "Final bill",
+      }),
     );
     const rejectionReason = rejectedClaimRow.locator("p.govuk-body");
     await expect(rejectionReason).toHaveText(
@@ -973,6 +1017,13 @@ test.describe("History tab", () => {
 
     const pagination = page.locator(".moj-pagination");
     await expect(pagination).toBeVisible();
+    await expect(pagination).toContainText(historyCopy.paginationResults);
+    await expect(
+      pagination.getByRole("link", { name: historyCopy.paginationNext }),
+    ).toBeVisible();
+    await expect(
+      pagination.getByRole("link", { name: historyCopy.paginationPrevious }),
+    ).toHaveCount(0);
   });
 
   test("Should not display pagination component if there is only one page of history events", async ({
