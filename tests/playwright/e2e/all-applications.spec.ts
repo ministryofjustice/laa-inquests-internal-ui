@@ -1,6 +1,7 @@
 import { test, expect } from "../fixtures/index.js";
 import { validateMojHeader } from "#tests/playwright/utils/govuk-validators.js";
 import { CASEWORKER_DISPLAY_NAME } from "#tests/playwright/constants/Caseworker.js";
+import { copy } from "#tests/playwright/utils/copy.js";
 
 test.describe("All Applications page", () => {
   test.beforeEach(async ({ page }) => {
@@ -66,6 +67,9 @@ test.describe("All Applications page", () => {
     await homePage.waitForLoad();
 
     await expect(homePage.heading).toBeVisible();
+    await expect(homePage.heading).toHaveText(
+      copy("pages.home.applicationsTable.heading"),
+    );
     const serviceName = await homePage.getServiceName();
     expect(serviceName).toBeTruthy();
 

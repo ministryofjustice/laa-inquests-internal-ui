@@ -163,3 +163,7 @@ logger.logInfo({
 ```
 
 The bad example violates naming conventions and redaction requirements.
+
+## Copy
+
+Log `message:` strings are not user-facing and stay in code; never log or render copy from `en.json` as a log message. See the `localisation` skill.

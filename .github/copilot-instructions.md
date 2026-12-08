@@ -72,8 +72,12 @@ Use Axios injected via the constructor. Never instantiate Axios inside an adapto
 
 - TypeScript throughout. Use ES modules (`import`/`export`), never `require()`.
 - Always use the `#src/` path alias. Always include `.js` extensions in imports. Use `import type` for type-only imports.
-- All user-facing strings in `src/infrastructure/locales/en.json`. Never hardcode UI copy in TypeScript.
-- Magic numbers and strings → `src/infrastructure/locales/constants.ts`.
+- All user-facing strings in `src/infrastructure/locales/en.json`. Never hardcode UI copy in TypeScript, templates, client JS or `constants.ts`. Follow the `localisation` skill:
+  - Limits, regexes and codes stay in `constants.ts`; messages that quote a limit use a `{placeholder}` filled from the constant.
+  - API errors reach the presenter as a code and are mapped to `en.json` (unknown → localised fallback); never show raw API text.
+  - UI-only checks (validators, thin form-validation use cases) may call `t()` directly, at call time, never at module load.
+  - Tests read expected text via `copy()` / `copyGroup()`, not retyped literals.
+- Magic numbers and strings that are not UI copy → `src/infrastructure/locales/constants.ts`.
 - No `console.log` in production code. Use the infrastructure logger.
 - Validation errors must render the form with `errorSummaries` — never throw.
 - Always handle rejected promises explicitly.

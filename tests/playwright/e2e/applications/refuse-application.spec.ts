@@ -276,7 +276,7 @@ test.describe.serial("Refuse application journey", () => {
       },
     );
     await expect(
-      meritsAssessmentRow.getByText("Refused", {
+      meritsAssessmentRow.getByText(en.pages.decision.merits.refusedStatus, {
         exact: true,
       }),
     ).toBeVisible();
@@ -433,7 +433,7 @@ test.describe.serial("Refuse application journey", () => {
     await sharedPage.waitForLoadState("domcontentloaded");
     await expect(sharedPage).toHaveURL(overviewPage);
     const meritsTag = sharedPage.locator("#application-details .govuk-tag");
-    await expect(meritsTag).toHaveText("Refused");
+    await expect(meritsTag).toHaveText(en.pages.decision.merits.refusedStatus);
     await expect(
       sharedPage.locator("#application-details .govuk-tag", {
         hasText: "Submitted",
@@ -441,7 +441,7 @@ test.describe.serial("Refuse application journey", () => {
     ).toHaveCount(0);
     await expect(sharedPage.locator("h1 + .govuk-tag")).toHaveCount(0);
     await sharedPage.reload();
-    await expect(meritsTag).toHaveText("Refused");
+    await expect(meritsTag).toHaveText(en.pages.decision.merits.refusedStatus);
     await expect(
       sharedPage.locator("#application-details .govuk-tag", {
         hasText: "Submitted",

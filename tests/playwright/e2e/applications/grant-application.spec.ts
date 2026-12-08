@@ -310,7 +310,9 @@ test.describe.serial("Grant application journey", () => {
       },
     );
     await expect(
-      meritsAssessmentRow.getByText("Granted", { exact: true }),
+      meritsAssessmentRow.getByText(en.pages.decision.merits.grantedStatus, {
+        exact: true,
+      }),
     ).toBeVisible();
     await validateGovPage(sharedPage, {
       headerText: confirmationLocale.header,
@@ -511,7 +513,7 @@ test.describe.serial("Grant application journey", () => {
 
     const meritsTag = sharedPage.locator("#application-details .govuk-tag");
     const certificateTag = sharedPage.locator("h1 + .govuk-tag");
-    await expect(meritsTag).toHaveText("Granted");
+    await expect(meritsTag).toHaveText(en.pages.decision.merits.grantedStatus);
     await expect(certificateTag).toHaveText("Live");
     await expect(
       sharedPage.locator("#application-details .govuk-tag", {
@@ -519,7 +521,7 @@ test.describe.serial("Grant application journey", () => {
       }),
     ).toHaveCount(0);
     await sharedPage.reload();
-    await expect(meritsTag).toHaveText("Granted");
+    await expect(meritsTag).toHaveText(en.pages.decision.merits.grantedStatus);
     await expect(certificateTag).toHaveText("Live");
     await expect(
       sharedPage.locator("#application-details .govuk-tag", {

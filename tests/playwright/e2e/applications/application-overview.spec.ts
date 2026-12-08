@@ -95,7 +95,11 @@ test.describe("Application overview page", () => {
     }
 
     for (const example of [
-      { reference: "INQ-YYY-006", status: "Granted", colour: "green" },
+      {
+        reference: "INQ-YYY-006",
+        status: en.pages.decision.merits.grantedStatus,
+        colour: "green",
+      },
       { reference: "INQ-YYY-010", status: "Submitted", colour: "blue" },
     ]) {
       const row = table.getByRole("row").filter({ hasText: example.reference });
@@ -170,8 +174,8 @@ test.describe("Application overview page", () => {
   });
 
   for (const [reference, decision] of [
-    ["INQ-YYY-006", "Granted"],
-    ["INQ-YYY-012", "Refused"],
+    ["INQ-YYY-006", en.pages.decision.merits.grantedStatus],
+    ["INQ-YYY-012", en.pages.decision.merits.refusedStatus],
   ]) {
     test(`does not show the duplicate warning or table for a ${decision} application`, async ({
       page,
@@ -213,7 +217,9 @@ test.describe("Application overview page", () => {
     await expect(
       row.getByRole("link", { name: "INQ-YYY-012", exact: true }),
     ).toHaveAttribute("href", "/applications/INQ-YYY-012/overview");
-    await expect(row.locator(".govuk-tag")).toHaveText("Refused");
+    await expect(row.locator(".govuk-tag")).toHaveText(
+      en.pages.decision.merits.refusedStatus,
+    );
 
     await checkAccessibility();
   });

@@ -46,3 +46,7 @@ Should be tested with unit tests that mock out all of the adapters that are used
 For technical failures, assert that the exact application exception instance is
 propagated unchanged. For expected outcomes, assert the returned result and that
 invalid input prevents outbound calls.
+
+## Copy
+
+Use cases do not own user-facing copy. They return typed results or codes; presenters map them to `en.json` text. See the `localisation` skill.

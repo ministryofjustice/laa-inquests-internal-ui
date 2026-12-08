@@ -1,5 +1,10 @@
 import { strict as assert } from "assert";
 import { test, expect } from "../fixtures/index.js";
+import {
+  cookieBannerTitle,
+  cookiePreferencesSetText,
+  copy,
+} from "#tests/playwright/utils/copy.js";
 
 const MILLISECONDS_IN_A_SECOND = 1000;
 
@@ -74,7 +79,7 @@ test.describe("View cookies page", () => {
 
     await expect(
       page.locator("div.govuk-notification-banner", {
-        hasText: "You’ve set your cookie preferences.",
+        hasText: cookiePreferencesSetText(),
       }),
     ).toBeVisible();
   });
@@ -84,7 +89,7 @@ test.describe("View cookies page", () => {
       page,
     }) => {
       const banner = page.getByRole("region", {
-        name: "Cookies on manage inquest legal aid",
+        name: cookieBannerTitle(),
       });
       await page.goto(cookiesUrl);
       await expect(banner).toBeVisible();
@@ -107,11 +112,11 @@ test.describe("View cookies page", () => {
 
     await expect(
       page.locator("div.govuk-notification-banner", {
-        hasText: "You’ve set your cookie preferences.",
+        hasText: cookiePreferencesSetText(),
       }),
     ).toBeVisible();
     await page
-      .getByRole("link", { name: "Go back to the page you were looking at" })
+      .getByRole("link", { name: copy("pages.cookies.goBackLink") })
       .click();
     await expect(page).toHaveURL("/reports");
   });
@@ -175,7 +180,7 @@ test.describe("View cookies page", () => {
 
     await expect(
       page.locator("div.govuk-notification-banner", {
-        hasText: "You’ve set your cookie preferences.",
+        hasText: cookiePreferencesSetText(),
       }),
     ).not.toBeVisible();
   });

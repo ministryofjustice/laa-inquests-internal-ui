@@ -1,21 +1,23 @@
 {% extends "base.njk" %}
 {%- from "moj/components/ticket-panel/macro.njk" import mojTicketPanel -%}
 
-{% set title = "What do you need to do?" %}
-{% set pageTitle = title %}
+{% set pageTitle = t('pages.home.title') %}
 
 {% block content %}
 <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ pageTitle }}</h1>
-<p class="govuk-body">Your available options will depend on your role.<p>
+<p class="govuk-body">{{ t('pages.home.intro') }}</p>
 
 {% set options = [] %}
 {% if hasPermission(permissions.SEARCH_APPLICATIONS) %}
     {% set options = (options.concat(
         {
-            html: ' <h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a href="/applications/search" class="govuk-link govuk-link--no-visited-state">Find an application or certificate</a></h2>
-            <p class="govuk-body">Search using a reference starting INQ</p>',
+            html: '<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a href="/applications/search" class="govuk-link govuk-link--no-visited-state">'
+              ~ (t('pages.home.options.applications.heading') | escape)
+              ~ '</a></h2><p class="govuk-body">'
+              ~ (t('pages.home.options.applications.description') | escape)
+              ~ '</p>',
             attributes: {
-            "aria-label": "Applications"
+            "aria-label": t('pages.home.options.applications.ariaLabel')
             },
             classes: "moj-ticket-panel__content--blue"
         }
@@ -24,10 +26,13 @@
 {% if hasPermission(permissions.VIEW_CLAIMS_TAB) %}
     {% set options = (options.concat(
         {
-            html: ' <h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a href="/claims/search" class="govuk-link govuk-link--no-visited-state">Find a claim</a></h2>
-            <p class="govuk-body">Search using a claim reference starting INQC</p>',
+            html: '<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a href="/claims/search" class="govuk-link govuk-link--no-visited-state">'
+              ~ (t('pages.home.options.claims.heading') | escape)
+              ~ '</a></h2><p class="govuk-body">'
+              ~ (t('pages.home.options.claims.description') | escape)
+              ~ '</p>',
             attributes: {
-            "aria-label": "Claims"
+            "aria-label": t('pages.home.options.claims.ariaLabel')
             },
             classes: "moj-ticket-panel__content--blue"
         }
@@ -36,10 +41,13 @@
 {% if hasPermission(permissions.VIEW_REPORTS_PAGE) %}
     {% set options = (options.concat(
         {
-            html: ' <h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a href="/reports" class="govuk-link govuk-link--no-visited-state">Download reports</a></h2>
-            <p class="govuk-body">Find and download reports for claims, applications, and management information</p>',
+            html: '<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a href="/reports" class="govuk-link govuk-link--no-visited-state">'
+              ~ (t('pages.home.options.reports.heading') | escape)
+              ~ '</a></h2><p class="govuk-body">'
+              ~ (t('pages.home.options.reports.description') | escape)
+              ~ '</p>',
             attributes: {
-            "aria-label": "Reports"
+            "aria-label": t('pages.home.options.reports.ariaLabel')
             },
             classes: "moj-ticket-panel__content--blue"
         }

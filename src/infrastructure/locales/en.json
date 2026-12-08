@@ -11,12 +11,14 @@
     "no": "No",
     "error": "Error",
     "warning": "Warning",
-    "errorSummaryTitle": "There is a problem"
+    "errorSummaryTitle": "There is a problem",
+    "continue": "Continue"
   },
   "navigation": {
     "mainNav": {},
     "header": {
       "organisationLabel": "Legal Aid Agency",
+      "accountNameFallback": "Account name",
       "accountNavigationLabel": "Account",
       "signOut": "Sign out"
     },
@@ -43,7 +45,8 @@
       "confirmationPrefix": "You can",
       "changeSettings": "change your cookie settings",
       "confirmationSuffix": "at any time.",
-      "hide": "Hide cookie message"
+      "hide": "Hide cookie message",
+      "title": "Cookies on {serviceName}"
     },
     "errorSummary": {
       "title": "There is a problem"
@@ -52,11 +55,31 @@
   "pages": {
     "home": {
       "defaultHeading": "Default page template",
+      "title": "What do you need to do?",
+      "intro": "Your available options will depend on your role.",
+      "options": {
+        "applications": {
+          "ariaLabel": "Applications",
+          "heading": "Find an application or certificate",
+          "description": "Search using a reference starting INQ"
+        },
+        "claims": {
+          "ariaLabel": "Claims",
+          "heading": "Find a claim",
+          "description": "Search using a claim reference starting INQC"
+        },
+        "reports": {
+          "ariaLabel": "Reports",
+          "heading": "Download reports",
+          "description": "Find and download reports for claims, applications, and management information"
+        }
+      },
       "developerBanner": {
         "title": "Warning",
         "text": "This page is not production ready and is intended for developers."
       },
       "applicationsTable": {
+        "heading": "Inquests",
         "caption": "All applications",
         "reference": "Reference",
         "createdDate": "Created Date",
@@ -163,6 +186,7 @@
     },
     "error": {
       "pageTitle": "Sorry, there is a problem with the service – {SERVICE_NAME} – GOV.UK",
+      "serviceProblemHeading": "Sorry, there is a problem with the service",
       "pageNotFound": "Page not found",
       "applicationNotFound": {
         "title": "Application not found",
@@ -423,7 +447,6 @@
         "intro2": "The information you need to complete this section is in the claim cost breakdown spreadsheet the provider has uploaded as supporting evidence.",
         "vat0Heading": "Disbursement costs at 0% VAT",
         "zeroLabel": "Total for disbursement costs charged at 0% VAT",
-        "zeroHint": "",
         "vat20Heading": "Disbursement costs at 20% VAT",
         "netLabel": "Net total for disbursement costs excluding VAT",
         "netHint": "This is only for costs where VAT applies",
@@ -522,6 +545,8 @@
       "merits": {
         "header": "Make a decision",
         "submittedStatus": "Submitted",
+        "grantedStatus": "Granted",
+        "refusedStatus": "Refused",
         "unavailableStatus": "Status unavailable",
         "extraDetail": "Use this section to provide more details about your decision. This will be shared with the provider and recorded in application history.",
         "proceedingsOverview": {
@@ -564,6 +589,8 @@
     },
     "cookies": {
       "title": "Cookies",
+      "preferencesSet": "You’ve set your cookie preferences. {goBackLink}.",
+      "goBackLink": "Go back to the page you were looking at",
       "description": "Cookies are small files saved on your phone, tablet or computer when you visit a website.",
       "purpose": "We use cookies to make this site work and collect information about how you use our service.",
       "essential": {

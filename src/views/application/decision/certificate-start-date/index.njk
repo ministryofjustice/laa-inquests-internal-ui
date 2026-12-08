@@ -11,7 +11,7 @@
 {% block pageContent %}
 {% if errorSummaries.certificateStartDateOption or errorSummaries.certificateStartDate %}
   {{ govukErrorSummary({
-    titleText: t('errorSummaryTitle'),
+    titleText: t('common.errorSummaryTitle'),
     errorList: [
       {
           text: errorSummaries.certificateStartDateOption.text,
@@ -90,7 +90,7 @@
   }) }}
 
   {{ govukButton({
-    text: "Continue"
+    text: t('common.continue')
   }) }}
 </form>
 {% endblock pageContent %}
