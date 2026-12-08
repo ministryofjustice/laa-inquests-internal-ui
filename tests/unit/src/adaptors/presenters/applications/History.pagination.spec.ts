@@ -47,6 +47,24 @@ describe("History pagination", () => {
         },
       ]);
     });
+
+    it("returns currentPage as the first page when requested page is not a number or is zero", () => {
+      const { historyPagination } = buildHistoryPagination(
+        createHistoryRows(11),
+        "not-a-number",
+      );
+
+      assert.equal(historyPagination.currentPage, 1);
+    });
+
+    it("returns currentPage as the last page when requested page is greater than total pages", () => {
+      const { historyPagination } = buildHistoryPagination(
+        createHistoryRows(11),
+        "3",
+      );
+
+      assert.equal(historyPagination.currentPage, 2);
+    });
   });
 
   describe("visible history rows", () => {
