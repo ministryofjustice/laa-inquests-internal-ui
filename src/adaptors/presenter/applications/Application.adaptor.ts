@@ -22,6 +22,10 @@ import {
 } from "#src/infrastructure/config/accessControl.js";
 import { formatHistoryRows } from "#src/adaptors/presenter/applications/History.formatter.js";
 import {
+  buildHistoryPagination,
+  type HistoryView,
+} from "#src/adaptors/presenter/applications/History.pagination.js";
+import {
   getHomeAddressDisplay,
   getCorrespondenceDisplay,
   mapApplication,
@@ -156,10 +160,8 @@ export class ApplicationAdaptor {
       overviewViewResult.data.application.proceeding.substantiveCostLimitation,
     );
 
-    const { historyRows, historyError } = await this.#buildHistoryView(
-      req,
-      laaReference,
-    );
+    const { historyRows, historyPagination, historyError } =
+      await this.#buildHistoryView(req, laaReference);
 
     const flashMessage = this.sessionHelper?.consumeFlash(
       req,
@@ -181,6 +183,7 @@ export class ApplicationAdaptor {
       careOfRecipientDisplay,
       claims,
       historyRows,
+      historyPagination,
       historyError,
       backUrl: "/",
       ...(flashMessage && { successFlash: flashMessage }),
@@ -237,10 +240,7 @@ export class ApplicationAdaptor {
   async #buildHistoryView(
     req: Request,
     laaReference: string,
-  ): Promise<{
-    historyRows: Array<Array<{ text?: string; html?: string }>>;
-    historyError: boolean;
-  }> {
+  ): Promise<HistoryView> {
     const { viewApplicationAdaptor, buildApplicationHistoryViewUseCase } = this;
 
     const historyViewResult = await buildApplicationHistoryViewUseCase.execute({
@@ -259,7 +259,11 @@ export class ApplicationAdaptor {
           laa_reference: laaReference,
         },
       });
-      return { historyRows: [], historyError: true };
+      return {
+        historyRows: [],
+        historyPagination: { currentPage: 0, totalPages: 0, items: [] },
+        historyError: true,
+      };
     }
 
     const historyRows = formatHistoryRows(
@@ -267,7 +271,14 @@ export class ApplicationAdaptor {
       laaReference,
     );
 
-    return { historyRows, historyError: false };
+    const { historyRows: visibleHistoryRows, historyPagination } =
+      buildHistoryPagination(historyRows, req.query.currentHistoryPage);
+
+    return {
+      historyRows: visibleHistoryRows,
+      historyPagination,
+      historyError: false,
+    };
   }
 
   async serveCoronersLetterDocument(

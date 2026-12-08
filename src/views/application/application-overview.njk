@@ -13,6 +13,8 @@
 {% from "macros/link.njk" import link %}
 {% from "macros/responsiveTable.njk" import appResponsiveTable %}
 {% from "moj/components/alert/macro.njk" import mojAlert %}
+{%- from "moj/components/pagination/macro.njk" import mojPagination -%}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
 {% set pageTitle = "Application " + application.laaReference %}
 
@@ -371,10 +373,6 @@
         {% elif historyRows.length === 0 %}
             <p class="govuk-body">{{ t('pages.applicationOverview.history.noHistory') }}</p>
         {% else %}
-            {{ govukWarningText({
-                text: "Search this page using Ctrl+F",
-                iconFallbackText: "Warning"
-            }) }}
             {{ govukTable({
                 caption: t('pages.applicationOverview.history.tableCaption'),
                 captionClasses: "govuk-visually-hidden",
@@ -385,6 +383,14 @@
                 ],
                 rows: historyRows
             }) }}
+            {% if historyPagination.totalPages > 1 %}
+                {{ mojPagination({
+                items: historyPagination.items,
+                previous: historyPagination.previous,
+                next: historyPagination.next,
+                results: historyPagination.results
+                }) }}
+            {% endif %}
         {% endif %}
 
         <div class="govuk-grid-row">
