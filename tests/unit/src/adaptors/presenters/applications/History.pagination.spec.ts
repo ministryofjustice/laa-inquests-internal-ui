@@ -80,7 +80,7 @@ describe("History pagination", () => {
     it("returns at most ten rows for the selected page", () => {
       const { historyRows } = buildHistoryPagination(
         createHistoryRows(25),
-        undefined,
+        "1",
       );
 
       assert.equal(historyRows.length, 10);
@@ -99,12 +99,13 @@ describe("History pagination", () => {
     });
 
     it("returns the remaining rows for the final page", () => {
-      const { historyRows } = buildHistoryPagination(
+      const { historyRows, historyPagination } = buildHistoryPagination(
         createHistoryRows(25),
         "3",
       );
 
       assert.deepStrictEqual(historyRows, createHistoryRows(25).slice(20));
+      assert.equal(historyPagination.currentPage, 3);
     });
   });
 
