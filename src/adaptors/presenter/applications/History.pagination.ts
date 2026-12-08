@@ -2,6 +2,14 @@ import { HISTORY_ITEMS_PER_PAGE } from "#src/infrastructure/locales/constants.js
 
 type HistoryRow = Array<{ text?: string; html?: string }>;
 
+type HistoryPaginationItem =
+  | {
+      text: string;
+      href: string;
+      selected: boolean;
+    }
+  | { ellipsis: boolean };
+
 interface HistoryPaginationLink {
   text: string;
   href: string;
@@ -17,11 +25,7 @@ interface HistoryPaginationResults {
 export interface HistoryPagination {
   currentPage: number;
   totalPages: number;
-  items: Array<{
-    text: string;
-    href: string;
-    selected: boolean;
-  }|{ellipsis: boolean}>;
+  items: HistoryPaginationItem[];
   previous?: HistoryPaginationLink;
   next?: HistoryPaginationLink;
   results?: HistoryPaginationResults;
@@ -47,7 +51,7 @@ export function buildHistoryPagination(
 
   const totalPages = Math.ceil(historyRows.length / HISTORY_ITEMS_PER_PAGE);
 
-  const items = buildHistoryPaginationItems(totalPages, currentPage)
+  const items = buildHistoryPaginationItems(totalPages, currentPage);
 
   const previousPageLink =
     currentPage > 1
@@ -91,36 +95,33 @@ function buildHistoryPaginationLink(
 function buildHistoryPaginationItems(
   totalPages: number,
   currentPage: number,
-): Array<{ text: string; href: string; selected: boolean }|{ ellipsis: boolean}> {
-  const pagesToList = new Array(...new Set([1, currentPage - 1, currentPage, currentPage + 1, totalPages])).filter(
-    page => page > 0 && page <= totalPages
-  ).sort()
-  const items = []
-  let previousPage = 0
+): HistoryPaginationItem[] {
+  const pagesToList = [
+    ...new Set([1, currentPage - 1, currentPage, currentPage + 1, totalPages]),
+  ]
+    .filter((page) => page > 0 && page <= totalPages)
+    .sort((a, b) => a - b);
+  const items: HistoryPaginationItem[] = [];
+  let previousPage: number | null = null;
+
   for (const page of pagesToList) {
-    if (page - previousPage == 2) {
-      const numericallyPrecedingPage = page - 1
-        items.push(
-          {
-            text: (numericallyPrecedingPage).toString(),
-            href: `?currentHistoryPage=${numericallyPrecedingPage}#history`,
-            selected: numericallyPrecedingPage === currentPage,
-          }
-        )
-      } else if (page - previousPage > 2) {
-        items.push(
-          {ellipsis: true}
-        )
-      }
-    items.push(
-      {
-        text: page.toString(),
-        href: `?currentHistoryPage=${page}#history`,
-        selected: page === currentPage,
-      }
-    )
-    previousPage = page
+    if (previousPage !== null && page - previousPage === 2) {
+      const numericallyPrecedingPage = page - 1;
+      items.push({
+        text: `${numericallyPrecedingPage}`,
+        href: `?currentHistoryPage=${numericallyPrecedingPage}#history`,
+        selected: numericallyPrecedingPage === currentPage,
+      });
+    } else if (previousPage !== null && page - previousPage > 2) {
+      items.push({ ellipsis: true });
+    }
+    items.push({
+      text: `${page}`,
+      href: `?currentHistoryPage=${page}#history`,
+      selected: page === currentPage,
+    });
+    previousPage = page;
   }
 
-  return items
+  return items;
 }
