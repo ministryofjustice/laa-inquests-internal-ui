@@ -823,22 +823,6 @@ test.describe("People tab", () => {
 });
 
 test.describe("History tab", () => {
-  test("should have the searching guidance warning text", async ({
-    page,
-    checkAccessibility,
-  }) => {
-    await page.goto(`/applications/${laaReference}/overview`);
-
-    await page.getByRole("tab", { name: "History" }).click();
-
-    const historyPanel = page.locator("#history");
-    await expect(historyPanel.locator(".govuk-warning-text")).toContainText(
-      "Search this page using Ctrl+F",
-    );
-
-    await checkAccessibility();
-  });
-
   test("should have a history table with the correct columns", async ({
     page,
   }) => {

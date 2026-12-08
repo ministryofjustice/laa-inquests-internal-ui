@@ -373,10 +373,6 @@
         {% elif historyRows.length === 0 %}
             <p class="govuk-body">{{ t('pages.applicationOverview.history.noHistory') }}</p>
         {% else %}
-            {{ govukWarningText({
-                text: "Search this page using Ctrl+F",
-                iconFallbackText: "Warning"
-            }) }}
             {{ govukTable({
                 caption: t('pages.applicationOverview.history.tableCaption'),
                 captionClasses: "govuk-visually-hidden",
