@@ -15,30 +15,30 @@
             </div>
             <div class="govuk-grid-column-two-thirds">
                 <p class="govuk-body">
-                    <strong>Client:</strong> {{certificateDetails.clientName}}
+                    <strong>{{ t('pages.applicationCertificate.header.client') }}</strong> {{certificateDetails.clientName}}
                     <br/>
-                    <strong>LAA Reference number:</strong> {{certificateDetails.laaReference}}
+                    <strong>{{ t('pages.applicationCertificate.header.laaReference') }}</strong> {{certificateDetails.laaReference}}
                     <br/>
-                    <strong>Date created:</strong> {{certificateDetails.dateCreated}}
+                    <strong>{{ t('pages.applicationCertificate.header.dateCreated') }}</strong> {{certificateDetails.dateCreated}}
                 </p>
             </div>
             <section class="overview">
                 <div class="govuk-grid-column-two-thirds">
-                    <h2 class="govuk-heading-m">Overview</h2>
+                    <h2 class="govuk-heading-m">{{ t('pages.applicationCertificate.headings.overview') }}</h2>
                 </div>
                 <div class="govuk-grid-column-two-thirds">
                     <div class="certificate-details-table">
                         {{ govukSummaryList({
                             card: {
                                 title: {
-                                    text: "Certificate details"
+                                    text: t('pages.applicationCertificate.headings.certificateDetails')
                                 },
                                 classes: "govuk-!-margin-bottom-0"
                             },
                             rows: [
                             {
                                 key: {
-                                    text: "Client name"
+                                    text: t('pages.applicationCertificate.labels.clientName')
                                 },
                                 value: {
                                     text: certificateDetails.clientName
@@ -46,7 +46,7 @@
                             },
                             {
                                 key: {
-                                    text: "Client address"
+                                    text: t('pages.applicationCertificate.labels.clientAddress')
                                 },
                                 value: {
                                     html: certificateDetails.clientAddress
@@ -54,7 +54,7 @@
                             },
                             {
                                 key: {
-                                    text: "Firm name"
+                                    text: t('pages.applicationCertificate.labels.firmName')
                                 },
                                 value: {
                                     text: certificateDetails.firmName
@@ -62,7 +62,7 @@
                             },
                             {
                                 key: {
-                                    text: "Office address"
+                                    text: t('pages.applicationCertificate.labels.officeAddress')
                                 },
                                 value: {
                                     html: certificateDetails.officeAddress
@@ -70,7 +70,7 @@
                             },
                             {
                                 key: {
-                                    text: "Opponent details"
+                                    text: t('pages.applicationCertificate.labels.opponentDetails')
                                 },
                                 value: {
                                     html: certificateDetails.opponentDetails
@@ -78,7 +78,7 @@
                             },
                             {
                                 key: {
-                                    text: "Guardian name"
+                                    text: t('pages.applicationCertificate.labels.guardianName')
                                 },
                                 value: {
                                     text: certificateDetails.guardianName
@@ -86,7 +86,7 @@
                             },
                             {
                                 key: {
-                                    text: "Guardian address"
+                                    text: t('pages.applicationCertificate.labels.guardianAddress')
                                 },
                                 value: {
                                     text: certificateDetails.guardianAddress
@@ -97,7 +97,7 @@
                 </div>
                 <div class="govuk-grid-column-two-thirds">
                     {{ govukInsetText({
-                        text: "This is to certify that the status of the certificate is as specified in the Certificate summary. Its scope is specified in the proceedings listed and is subject to the limitations and conditions."
+                        text: t('pages.applicationCertificate.notices.certifies')
                     }) }}
                 </div>
                 <div class="govuk-grid-column-two-thirds">
@@ -105,14 +105,14 @@
                         {{ govukSummaryList({
                         card: {
                             title: {
-                                text: "Certificate summary"
+                                text: t('pages.applicationCertificate.headings.certificateSummary')
                             },
                             classes: "govuk-!-margin-bottom-0"
                         },
                         rows: [
                         {
                             key: {
-                                text: "Certificate type"
+                                text: t('pages.applicationCertificate.labels.certificateType')
                             },
                             value: {
                                 text: certificateDetails.certificateType
@@ -120,7 +120,7 @@
                         },
                         {
                             key: {
-                                text: "Status"
+                                text: t('pages.applicationCertificate.labels.status')
                             },
                             value: {
                                 text: certificateDetails.status
@@ -128,7 +128,7 @@
                         },
                         {
                             key: {
-                                text: "Effective date"
+                                text: t('pages.applicationCertificate.labels.effectiveDate')
                             },
                             value: {
                                 text: certificateDetails.effectiveDate
@@ -136,23 +136,23 @@
                         },
                         {
                             key: {
-                                text: "End date"
+                                text: t('pages.applicationCertificate.labels.endDate')
                             },
                             value: {
-                                text: certificateDetails.endDate or "Not applicable"
+                                text: certificateDetails.endDate or t('pages.applicationCertificate.labels.notApplicable')
                             }
                         },
                         {
                             key: {
-                                text: "Reinstatement date"
+                                text: t('pages.applicationCertificate.labels.reinstatementDate')
                             },
                             value: {
-                                text: "Not applicable"
+                                text: t('pages.applicationCertificate.labels.notApplicable')
                             }
                         },
                         {
                             key: {
-                                text: "Cost limitation"
+                                text: t('pages.applicationCertificate.labels.costLimitation')
                             },
                             value: {
                                 text: certificateDetails.costLimitation
@@ -160,15 +160,15 @@
                         },
                         {
                             key: {
-                                text: "Cost limitation effective date"
+                                text: t('pages.applicationCertificate.labels.costLimitationEffectiveDate')
                             },
                             value: {
-                                text: certificateDetails.costLimitationEffectiveDate or "Not applicable"
+                                text: certificateDetails.costLimitationEffectiveDate or t('pages.applicationCertificate.labels.notApplicable')
                             }
                         },
                         {
                             key: {
-                                text: "Certificate limitation"
+                                text: t('pages.applicationCertificate.labels.certificateLimitation')
                             },
                             value: {
                                 text: certificateDetails.certificateLimitation
@@ -181,17 +181,17 @@
             <section class="scope">
                 <div class="govuk-grid-column-two-thirds">
                     {{ govukInsetText({
-                        text: "This certificate imposes both scope and financially implications on the work to be done under it. Providers should check the limitations imposed carefully and apply for an amendment where appropriate."
+                        text: t('pages.applicationCertificate.notices.limitations')
                     }) }}
                 </div>
                 <div class="govuk-grid-column-two-thirds">
                     {{ govukWarningText({
-                        text: "Payment will not be made for work undertaken outside the scope specified or in excess of the cost limit.",
-                        iconFallbackText: "Warning"
+                        text: t('pages.applicationCertificate.notices.payment'),
+                        iconFallbackText: t('common.warning')
                     }) }}
                 </div>
                 <div class="govuk-grid-column-two-thirds">
-                    <h2 class="govuk-heading-m">Scope</h2>
+                    <h2 class="govuk-heading-m">{{ t('pages.applicationCertificate.headings.scope') }}</h2>
                 </div>
                 <div class="govuk-grid-column-two-thirds">
                     <div class="certificate-proceeding">
@@ -204,7 +204,7 @@
                         rows: [
                             {
                                 key: {
-                                    text: "Description"
+                                    text: t('pages.applicationCertificate.labels.description')
                                 },
                                 value: {
                                     text: certificateDetails.proceedingDescription
@@ -212,7 +212,7 @@
                             },
                             {
                                 key: {
-                                    text: "Category of law"
+                                    text: t('pages.applicationCertificate.labels.categoryOfLaw')
                                 },
                                 value: {
                                     text: certificateDetails.categoryOfLaw
@@ -220,7 +220,7 @@
                             },
                             {
                                 key: {
-                                    text: "Current proceeding status"
+                                    text: t('pages.applicationCertificate.labels.currentProceedingStatus')
                                 },
                                 value: {
                                     text: certificateDetails.currentProceedingStatus
@@ -228,7 +228,7 @@
                             },
                             {
                                 key: {
-                                    text: "Date work can be commenced on the above proceeding"
+                                    text: t('pages.applicationCertificate.labels.dateWorkCanCommence')
                                 },
                                 value: {
                                     text: certificateDetails.dateWorkCanCommence
@@ -236,15 +236,15 @@
                             },
                             {
                                 key: {
-                                    text: "Proceeding end date"
+                                    text: t('pages.applicationCertificate.labels.proceedingEndDate')
                                 },
                                 value: {
-                                    text: certificateDetails.endDate or "Not applicable"
+                                    text: certificateDetails.endDate or t('pages.applicationCertificate.labels.notApplicable')
                                 }
                             },
                             {
                                 key: {
-                                    text: "Client involvement type"
+                                    text: t('pages.applicationCertificate.labels.clientInvolvementType')
                                 },
                                 value: {
                                     text: certificateDetails.clientInvolvementType
@@ -252,7 +252,7 @@
                             },
                             {
                                 key: {
-                                    text: "Level of service"
+                                    text: t('pages.applicationCertificate.labels.levelOfService')
                                 },
                                 value: {
                                     text: certificateDetails.levelOfService
@@ -260,7 +260,7 @@
                             },
                             {
                                 key: {
-                                    text: "Date current level of service effective"
+                                    text: t('pages.applicationCertificate.labels.dateCurrentLevelOfServiceEffective')
                                 },
                                 value: {
                                     text: certificateDetails.dateCurrentLevelOfServiceEffective
@@ -268,7 +268,7 @@
                             },
                             {
                                 key: {
-                                    text: "Previous level of service"
+                                    text: t('pages.applicationCertificate.labels.previousLevelOfService')
                                 },
                                 value: {
                                     text: certificateDetails.previousLevelOfService
@@ -276,7 +276,7 @@
                             },
                             {
                                 key: {
-                                    text: "Date previous level of service effective"
+                                    text: t('pages.applicationCertificate.labels.datePreviousLevelOfServiceEffective')
                                 },
                                 value: {
                                     text: certificateDetails.datePreviousLevelOfServiceEffective
@@ -284,7 +284,7 @@
                             },
                             {
                                 key: {
-                                    text: "Limitation"
+                                    text: t('pages.applicationCertificate.labels.limitation')
                                 },
                                 value: {
                                     html: (certificateDetails.scopeLimitationHeading | escape) ~ "<br/><br/>" ~ (certificateDetails.scopeLimitationDescription | escape)
@@ -292,7 +292,7 @@
                             },
                             {
                                 key: {
-                                    text: "Effective date"
+                                    text: t('pages.applicationCertificate.labels.effectiveDate')
                                 },
                                 value: {
                                     text: certificateDetails.effectiveDate
@@ -300,10 +300,10 @@
                             },
                             {
                                 key: {
-                                    text: "End date"
+                                    text: t('pages.applicationCertificate.labels.endDate')
                                 },
                                 value: {
-                                    text: certificateDetails.endDate or "Not applicable"
+                                    text: certificateDetails.endDate or t('pages.applicationCertificate.labels.notApplicable')
                                 }
                             }
                         ]

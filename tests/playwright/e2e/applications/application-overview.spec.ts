@@ -5,6 +5,7 @@ import {
 } from "#src/infrastructure/config/accessControl.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { test, expect } from "../../fixtures/index.js";
+import { copy, copyGroup } from "../../utils/copy.js";
 import {
   validateGovPage,
   validateHeader,
@@ -12,6 +13,10 @@ import {
 } from "../../utils/govuk-validators.js";
 
 const laaReference = "INQ-YYY-001";
+const overviewLabels = copyGroup("pages.applicationOverview.labels");
+const overviewTabs = copyGroup("pages.applicationOverview.tabs");
+const overviewHeadings = copyGroup("pages.applicationOverview.headings");
+const overviewCards = copyGroup("pages.applicationOverview.cards");
 
 test.describe("Application overview page", () => {
   test.beforeEach(async ({ page }) => {
@@ -24,7 +29,9 @@ test.describe("Application overview page", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await expect(page).toHaveTitle(/Manage inquest legal aid – GOV.UK$/);
+    await expect(page).toHaveTitle(
+      `${copy("pages.applicationOverview.pageTitle", { reference: laaReference })} – Manage inquest legal aid – GOV.UK`,
+    );
     await validateGovPage(page, { headerText: laaReference, backUrl: "/" });
 
     await checkAccessibility();
@@ -287,7 +294,9 @@ test.describe("Application overview page", () => {
 
       await page
         .locator("#application-details")
-        .getByRole("button", { name: "Make assessment" })
+        .getByRole("button", {
+          name: copy("pages.applicationOverview.makeAssessmentButton"),
+        })
         .click();
       await expect(page).toHaveURL(
         `/applications/${applicationReference}/decision`,
@@ -317,7 +326,9 @@ test.describe("Application overview page", () => {
 
     await page
       .locator("#application-details")
-      .getByRole("button", { name: "Make assessment" })
+      .getByRole("button", {
+        name: copy("pages.applicationOverview.makeAssessmentButton"),
+      })
       .click();
     const decisionTag = page
       .getByTestId("make-a-decision")
@@ -341,7 +352,9 @@ test.describe("Application overview page", () => {
 
     await page
       .locator("#application-details")
-      .getByRole("button", { name: "Make assessment" })
+      .getByRole("button", {
+        name: copy("pages.applicationOverview.makeAssessmentButton"),
+      })
       .click();
     const decisionTag = page
       .getByTestId("make-a-decision")
@@ -356,10 +369,14 @@ test.describe("Application overview page", () => {
     await page.waitForLoadState("domcontentloaded");
 
     await expect(
-      page.getByRole("tab", { name: "Application details" }),
+      page.getByRole("tab", { name: overviewTabs.applicationDetails }),
     ).toBeVisible();
-    await expect(page.getByRole("tab", { name: "People" })).toBeVisible();
-    await expect(page.getByRole("tab", { name: "History" })).toBeVisible();
+    await expect(
+      page.getByRole("tab", { name: overviewTabs.people }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("tab", { name: overviewTabs.history }),
+    ).toBeVisible();
     await expect(page.getByRole("tab", { name: "Claims" })).toBeVisible();
   });
 });
@@ -411,7 +428,9 @@ test.describe("Application overview RBAC behaviour", () => {
       await page.goto(`/auth/test-login?overrideRoles=${role}`);
       await page.goto(`/applications/${laaReference}/overview`);
       await expect(
-        page.getByRole("button", { name: "Make assessment" }),
+        page.getByRole("button", {
+          name: copy("pages.applicationOverview.makeAssessmentButton"),
+        }),
       ).toBeVisible();
     }
   });
@@ -425,7 +444,9 @@ test.describe("Application overview RBAC behaviour", () => {
         await page.goto(`/auth/test-login?overrideRoles=${role}`);
         await page.goto(`/applications/${laaReference}/overview`);
         await expect(
-          page.getByRole("button", { name: "Make assessment" }),
+          page.getByRole("button", {
+            name: copy("pages.applicationOverview.makeAssessmentButton"),
+          }),
         ).not.toBeVisible();
       }
     }
@@ -439,22 +460,24 @@ test.describe("Application details tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "Application details" }).click();
+    await page
+      .getByRole("tab", { name: overviewTabs.applicationDetails })
+      .click();
 
-    await validateHeader(page, "Overview", 2);
+    await validateHeader(page, overviewHeadings.overview, 2);
     const applicationDetailsPanel = page.locator("#application-details");
     const overviewSummaryList = applicationDetailsPanel.locator(
       ".govuk-summary-list",
-      { hasText: "Application type" },
+      { hasText: overviewLabels.applicationType },
     );
     await expect(
-      overviewSummaryList.getByText("Application type"),
+      overviewSummaryList.getByText(overviewLabels.applicationType),
     ).toBeVisible();
     await expect(
-      overviewSummaryList.getByText("Certificate type"),
+      overviewSummaryList.getByText(overviewLabels.certificateType),
     ).toBeVisible();
     await expect(
-      overviewSummaryList.getByText("Merits application"),
+      overviewSummaryList.getByText(overviewLabels.meritsApplication),
     ).toBeVisible();
 
     await checkAccessibility();
@@ -462,7 +485,9 @@ test.describe("Application details tab", () => {
 
   test("should have the proceedings content", async ({ page }) => {
     await page.goto(`/applications/${laaReference}/overview`);
-    await page.getByRole("tab", { name: "Application details" }).click();
+    await page
+      .getByRole("tab", { name: overviewTabs.applicationDetails })
+      .click();
 
     const applicationDetailsPanel = page.locator("#application-details");
     const inquestCard = applicationDetailsPanel
@@ -472,29 +497,37 @@ test.describe("Application details tab", () => {
     await expect(
       applicationDetailsPanel.getByRole("heading", {
         level: 2,
-        name: "Proceeding",
+        name: overviewHeadings.proceeding,
         exact: true,
       }),
     ).toBeVisible();
-    await expect(inquestCard.getByText("Client role")).toBeVisible();
-    await expect(inquestCard.getByText("Level of service")).toBeVisible();
-    await expect(inquestCard.getByText("Scope limitation")).toBeVisible();
-    await expect(inquestCard.getByText("Cost limit")).toBeVisible();
+    await expect(
+      inquestCard.getByText(overviewLabels.clientRole),
+    ).toBeVisible();
+    await expect(
+      inquestCard.getByText(overviewLabels.levelOfService),
+    ).toBeVisible();
+    await expect(
+      inquestCard.getByText(overviewLabels.scopeLimitation),
+    ).toBeVisible();
+    await expect(inquestCard.getByText(overviewLabels.costLimit)).toBeVisible();
   });
 
   test("should have the uploaded evidence content", async ({ page }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "Application details" }).click();
+    await page
+      .getByRole("tab", { name: overviewTabs.applicationDetails })
+      .click();
 
-    await validateHeader(page, "Uploaded evidence", 2);
+    await validateHeader(page, overviewHeadings.uploadedEvidence, 2);
     const applicationDetailsPanel = page.locator("#application-details");
     const evidenceCard = applicationDetailsPanel.locator(
       ".govuk-summary-card",
-      { hasText: "Supporting evidence" },
+      { hasText: overviewCards.supportingEvidence },
     );
     await expect(
-      evidenceCard.locator("dt", { hasText: "Coroners letter" }),
+      evidenceCard.locator("dt", { hasText: overviewLabels.coronersLetter }),
     ).toBeVisible();
     await expect(evidenceCard.getByRole("link")).toHaveText(/.+/);
   });
@@ -504,11 +537,15 @@ test.describe("Application details tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "Application details" }).click();
+    await page
+      .getByRole("tab", { name: overviewTabs.applicationDetails })
+      .click();
 
     const makeAssessmentButton = page
       .locator("#application-details")
-      .getByRole("button", { name: "Make assessment" });
+      .getByRole("button", {
+        name: copy("pages.applicationOverview.makeAssessmentButton"),
+      });
     await expect(makeAssessmentButton).toBeVisible();
     await expect(makeAssessmentButton).toHaveAttribute(
       "href",
@@ -529,14 +566,16 @@ test.describe("Application details tab", () => {
 
     const makeAssessmentButton = page
       .locator("#application-details")
-      .getByRole("button", { name: "Make assessment" });
+      .getByRole("button", {
+        name: copy("pages.applicationOverview.makeAssessmentButton"),
+      });
     await expect(makeAssessmentButton).not.toBeVisible();
   });
 
   test("should open the coroners letter in the same tab", async ({ page }) => {
     await page.goto(`/applications/${laaReference}/overview`);
     const evidenceCard = page.locator(".govuk-summary-card", {
-      hasText: "Supporting evidence",
+      hasText: overviewCards.supportingEvidence,
     });
     const coronersLetterLink = evidenceCard.getByRole("link");
 
@@ -560,9 +599,11 @@ test.describe("Application people tab RBAC behaviour", () => {
     for (const role of allowedRoles) {
       await page.goto(`/auth/test-login?overrideRoles=${role}`);
       await page.goto(`/applications/${laaReference}/overview`);
-      await page.getByRole("tab", { name: "People" }).click();
+      await page.getByRole("tab", { name: overviewTabs.people }).click();
       await expect(
-        page.getByRole("button", { name: "Make assessment" }),
+        page.getByRole("button", {
+          name: copy("pages.applicationOverview.makeAssessmentButton"),
+        }),
       ).toBeVisible();
     }
   });
@@ -577,9 +618,11 @@ test.describe("Application people tab RBAC behaviour", () => {
       if (!allowedRoles.includes(role)) {
         await page.goto(`/auth/test-login?overrideRoles=${role}`);
         await page.goto(`/applications/${laaReference}/overview`);
-        await page.getByRole("tab", { name: "People" }).click();
+        await page.getByRole("tab", { name: overviewTabs.people }).click();
         await expect(
-          page.getByRole("button", { name: "Make assessment" }),
+          page.getByRole("button", {
+            name: copy("pages.applicationOverview.makeAssessmentButton"),
+          }),
         ).not.toBeVisible();
       }
     }
@@ -593,18 +636,18 @@ test.describe("Application people tab RBAC behaviour", () => {
     await page.goto(`/auth/test-login?overrideRoles=${role}`);
     await page.goto(`/applications/${grantedlaaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
     const peoplePanel = page.locator("#people");
     const interestedPartiesCard = peoplePanel
       .locator(".govuk-summary-card")
       .filter({
         has: page.locator(".govuk-summary-card__title", {
-          hasText: "Interested parties",
+          hasText: overviewCards.interestedParties,
         }),
       });
     const changeLink = interestedPartiesCard.getByRole("link", {
-      name: "Change",
+      name: copy("common.change"),
     });
 
     await expect(changeLink).toBeVisible();
@@ -622,18 +665,18 @@ test.describe("Application people tab RBAC behaviour", () => {
     await page.goto(`/auth/test-login?overrideRoles=${role}`);
     await page.goto(`/applications/${grantedlaaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
     const peoplePanel = page.locator("#people");
     const interestedPartiesCard = peoplePanel
       .locator(".govuk-summary-card")
       .filter({
         has: page.locator(".govuk-summary-card__title", {
-          hasText: "Interested parties",
+          hasText: overviewCards.interestedParties,
         }),
       });
     const changeLink = interestedPartiesCard.getByRole("link", {
-      name: "Change",
+      name: copy("common.change"),
     });
 
     await expect(changeLink).not.toBeVisible();
@@ -647,24 +690,28 @@ test.describe("People tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
     const peoplePanel = page.locator("#people");
     const clientCard = peoplePanel.locator(".govuk-summary-card").filter({
-      has: page.locator(".govuk-summary-card__title", { hasText: "Client" }),
+      has: page.locator(".govuk-summary-card__title", {
+        hasText: overviewCards.client,
+      }),
     });
     await expect(
-      clientCard.locator("dt").getByText("Address", { exact: true }),
+      clientCard
+        .locator("dt")
+        .getByText(overviewLabels.address, { exact: true }),
     ).toBeVisible();
     await validateSummaryCardKeys(clientCard, [
-      "First name",
-      "Last name",
-      "Last name at birth",
-      "Date of birth",
-      "National Insurance number",
-      "Correspondence address",
-      "Relationship to deceased",
-      "Previous inquest reference number",
+      overviewLabels.firstName,
+      overviewLabels.lastName,
+      overviewLabels.lastNameAtBirth,
+      overviewLabels.dateOfBirth,
+      overviewLabels.nationalInsuranceNumber,
+      overviewLabels.correspondenceAddress,
+      overviewLabels.relationshipToDeceased,
+      overviewLabels.previousInquestReference,
     ]);
     await expect(
       clientCard.getByText("Birthname", { exact: true }),
@@ -679,44 +726,44 @@ test.describe("People tab", () => {
   test("should have the deceased content", async ({ page }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
     const peoplePanel = page.locator("#people");
     const deceasedCard = peoplePanel.locator(".govuk-summary-card").filter({
       has: page.locator(".govuk-summary-card__title", {
-        hasText: "Deceased",
+        hasText: overviewCards.deceased,
       }),
     });
     await validateSummaryCardKeys(deceasedCard, [
-      "First name",
-      "Last name",
-      "Date of death",
-      "Date of birth",
-      "Coroner's reference",
-      "Additional inquest info",
+      overviewLabels.firstName,
+      overviewLabels.lastName,
+      overviewLabels.dateOfDeath,
+      overviewLabels.dateOfBirth,
+      overviewLabels.coronersReference,
+      overviewLabels.additionalInquestInfo,
     ]);
   });
 
   test("should have the provider content", async ({ page }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
     const peoplePanel = page.locator("#people");
     const providerCard = peoplePanel.locator(".govuk-summary-card").filter({
       has: page.locator(".govuk-summary-card__title", {
-        hasText: "Provider",
+        hasText: overviewCards.provider,
       }),
     });
     await validateSummaryCardKeys(providerCard, [
-      "Firm name",
-      "Account number",
-      "Office address",
-      "Email address",
+      overviewLabels.firmName,
+      overviewLabels.accountNumber,
+      overviewLabels.officeAddress,
+      overviewLabels.emailAddress,
     ]);
     const officeAddressRow = providerCard
       .locator(".govuk-summary-list__row")
-      .filter({ hasText: "Office address" });
+      .filter({ hasText: overviewLabels.officeAddress });
 
     await expect(
       officeAddressRow.locator(".govuk-summary-list__value"),
@@ -729,14 +776,14 @@ test.describe("People tab", () => {
   test("should have the interested parties content", async ({ page }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
     const peoplePanel = page.locator("#people");
     const interestedPartiesCard = peoplePanel
       .locator(".govuk-summary-card")
       .filter({
         has: page.locator(".govuk-summary-card__title", {
-          hasText: "Interested parties",
+          hasText: overviewCards.interestedParties,
         }),
       });
 
@@ -749,18 +796,18 @@ test.describe("People tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
     const peoplePanel = page.locator("#people");
     const interestedPartiesCard = peoplePanel
       .locator(".govuk-summary-card")
       .filter({
         has: page.locator(".govuk-summary-card__title", {
-          hasText: "Interested parties",
+          hasText: overviewCards.interestedParties,
         }),
       });
     const changeLink = interestedPartiesCard.getByRole("link", {
-      name: "Change",
+      name: copy("common.change"),
     });
 
     await expect(changeLink).toBeHidden();
@@ -772,18 +819,18 @@ test.describe("People tab", () => {
     const grantedlaaReference = "INQ-YYY-005";
     await page.goto(`/applications/${grantedlaaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
     const peoplePanel = page.locator("#people");
     const interestedPartiesCard = peoplePanel
       .locator(".govuk-summary-card")
       .filter({
         has: page.locator(".govuk-summary-card__title", {
-          hasText: "Interested parties",
+          hasText: overviewCards.interestedParties,
         }),
       });
     const changeLink = interestedPartiesCard.getByRole("link", {
-      name: "Change",
+      name: copy("common.change"),
     });
 
     await expect(changeLink).toBeVisible();
@@ -798,11 +845,11 @@ test.describe("People tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "People" }).click();
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
 
-    const makeAssessmentButton = page
-      .locator("#people")
-      .getByRole("button", { name: "Make assessment" });
+    const makeAssessmentButton = page.locator("#people").getByRole("button", {
+      name: copy("pages.applicationOverview.makeAssessmentButton"),
+    });
     await expect(makeAssessmentButton).toBeVisible();
     await expect(makeAssessmentButton).toHaveAttribute(
       "href",
@@ -823,7 +870,9 @@ test.describe("People tab", () => {
 
     const makeAssessmentButton = page
       .locator("#application-details")
-      .getByRole("button", { name: "Make assessment" });
+      .getByRole("button", {
+        name: copy("pages.applicationOverview.makeAssessmentButton"),
+      });
     await expect(makeAssessmentButton).not.toBeVisible();
   });
 });
@@ -834,7 +883,7 @@ test.describe("History tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "History" }).click();
+    await page.getByRole("tab", { name: overviewTabs.history }).click();
 
     const historyTable = page.locator("#history table");
     await expect(historyTable).toBeVisible();
@@ -854,7 +903,7 @@ test.describe("History tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "History" }).click();
+    await page.getByRole("tab", { name: overviewTabs.history }).click();
 
     const historyPanel = page.locator("#history");
     const noteCell = historyPanel.getByText("A".repeat(20), { exact: false });
@@ -873,7 +922,7 @@ test.describe("History tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "History" }).click();
+    await page.getByRole("tab", { name: overviewTabs.history }).click();
 
     const historyPanel = page.locator("#history");
     await expect(historyPanel).toContainText(
@@ -894,7 +943,7 @@ test.describe("History tab", () => {
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
 
-    await page.getByRole("tab", { name: "History" }).click();
+    await page.getByRole("tab", { name: overviewTabs.history }).click();
 
     const historyPanel = page.locator("#history");
     const rejectedClaimRow = historyPanel
@@ -920,7 +969,7 @@ test.describe("History tab", () => {
     await page.goto(
       `/applications/${laaReferenceWithMultiplePagesHistory}/overview`,
     );
-    await page.getByRole("tab", { name: "History" }).click();
+    await page.getByRole("tab", { name: overviewTabs.history }).click();
 
     const pagination = page.locator(".moj-pagination");
     await expect(pagination).toBeVisible();
@@ -930,7 +979,7 @@ test.describe("History tab", () => {
     page,
   }) => {
     await page.goto(`/applications/${laaReference}/overview`);
-    await page.getByRole("tab", { name: "History" }).click();
+    await page.getByRole("tab", { name: overviewTabs.history }).click();
 
     const pagination = page.locator(".moj-pagination");
     await expect(pagination).toHaveCount(0);
@@ -940,7 +989,9 @@ test.describe("History tab", () => {
     test.describe("stale note errors", () => {
       test.beforeEach(async ({ page }) => {
         await page.goto(`/applications/${laaReference}/overview`);
-        await page.getByRole("tab", { name: "History", exact: true }).click();
+        await page
+          .getByRole("tab", { name: overviewTabs.history, exact: true })
+          .click();
         await page
           .locator("#history")
           .getByRole("button", { name: "Add to application history" })
@@ -951,11 +1002,15 @@ test.describe("History tab", () => {
         );
         await expect(page.locator("#note-text-error")).toBeVisible();
         await expect(
-          page.getByRole("tab", { name: "History", exact: true }),
+          page.getByRole("tab", { name: overviewTabs.history, exact: true }),
         ).toHaveAttribute("aria-selected", "true");
       });
 
-      for (const tabName of ["Application details", "People", "Claims"]) {
+      for (const tabName of [
+        overviewTabs.applicationDetails,
+        overviewTabs.people,
+        copy("pages.applicationOverview.claims.tabLabel"),
+      ]) {
         test(`clears the note error when switching to ${tabName}`, async ({
           page,
           checkAccessibility,
@@ -973,7 +1028,9 @@ test.describe("History tab", () => {
           await expect(page.locator(".govuk-error-summary")).toHaveCount(0);
           await checkAccessibility();
 
-          await page.getByRole("tab", { name: "History", exact: true }).click();
+          await page
+            .getByRole("tab", { name: overviewTabs.history, exact: true })
+            .click();
           await expect(page.locator(".govuk-error-summary")).toHaveCount(0);
           await expect(page.locator("#note-text-error")).toHaveCount(0);
           await expect(noteTextarea).not.toHaveClass(/govuk-textarea--error/);
@@ -1002,11 +1059,13 @@ test.describe("History tab", () => {
         page,
         checkAccessibility,
       }) => {
-        await page.getByRole("tab", { name: "History", exact: true }).focus();
+        await page
+          .getByRole("tab", { name: overviewTabs.history, exact: true })
+          .focus();
         await page.keyboard.press("ArrowLeft");
 
         await expect(
-          page.getByRole("tab", { name: "People", exact: true }),
+          page.getByRole("tab", { name: overviewTabs.people, exact: true }),
         ).toBeFocused();
         await expect(page.locator(".govuk-error-summary")).toHaveCount(0);
         await checkAccessibility();
@@ -1022,11 +1081,13 @@ test.describe("History tab", () => {
         page,
         checkAccessibility,
       }) => {
-        await page.getByRole("tab", { name: "People", exact: true }).click();
+        await page
+          .getByRole("tab", { name: overviewTabs.people, exact: true })
+          .click();
         await page.goBack();
 
         await expect(
-          page.getByRole("tab", { name: "History", exact: true }),
+          page.getByRole("tab", { name: overviewTabs.history, exact: true }),
         ).toHaveAttribute("aria-selected", "true");
         await expect(page.locator(".govuk-error-summary")).toHaveCount(0);
         await expect(page.locator("#note-text-error")).toHaveCount(0);
@@ -1035,7 +1096,7 @@ test.describe("History tab", () => {
         await page.goForward();
 
         await expect(
-          page.getByRole("tab", { name: "People", exact: true }),
+          page.getByRole("tab", { name: overviewTabs.people, exact: true }),
         ).toHaveAttribute("aria-selected", "true");
         await expect(page.locator(".govuk-error-summary")).toHaveCount(0);
         await checkAccessibility();
@@ -1048,7 +1109,9 @@ test.describe("History tab", () => {
 
       test.beforeEach(async ({ page }) => {
         await page.goto(`/applications/${laaReference}/overview`);
-        await page.getByRole("tab", { name: "History", exact: true }).click();
+        await page
+          .getByRole("tab", { name: overviewTabs.history, exact: true })
+          .click();
         await page
           .locator("#note-text")
           .fill("Note added before changing tabs");
@@ -1063,11 +1126,15 @@ test.describe("History tab", () => {
             .filter({ hasText: noteSuccessText }),
         ).toBeVisible();
         await expect(
-          page.getByRole("tab", { name: "History", exact: true }),
+          page.getByRole("tab", { name: overviewTabs.history, exact: true }),
         ).toHaveAttribute("aria-selected", "true");
       });
 
-      for (const tabName of ["Application details", "People", "Claims"]) {
+      for (const tabName of [
+        overviewTabs.applicationDetails,
+        overviewTabs.people,
+        copy("pages.applicationOverview.claims.tabLabel"),
+      ]) {
         test(`clears the note success banner when switching to ${tabName}`, async ({
           page,
           checkAccessibility,
@@ -1076,14 +1143,23 @@ test.describe("History tab", () => {
             .locator(".govuk-notification-banner--success")
             .filter({ hasText: noteSuccessText });
 
-          await page.getByRole("tab", { name: "History", exact: true }).click();
+          await page
+            .getByRole("tab", { name: overviewTabs.history, exact: true })
+            .click();
           await expect(noteSuccessBanner).toBeVisible();
+          await expect(
+            noteSuccessBanner.getByRole("heading", {
+              name: copy("common.success"),
+            }),
+          ).toBeVisible();
           await page.getByRole("tab", { name: tabName, exact: true }).click();
 
           await expect(noteSuccessBanner).toHaveCount(0);
           await checkAccessibility();
 
-          await page.getByRole("tab", { name: "History", exact: true }).click();
+          await page
+            .getByRole("tab", { name: overviewTabs.history, exact: true })
+            .click();
           await expect(noteSuccessBanner).toHaveCount(0);
           await expect(page.locator("#note-text")).toBeVisible();
           await checkAccessibility();
@@ -1098,10 +1174,12 @@ test.describe("History tab", () => {
           .locator(".govuk-notification-banner--success")
           .filter({ hasText: noteSuccessText });
 
-        await page.getByRole("tab", { name: "History", exact: true }).focus();
+        await page
+          .getByRole("tab", { name: overviewTabs.history, exact: true })
+          .focus();
         await page.keyboard.press("ArrowLeft");
         await expect(
-          page.getByRole("tab", { name: "People", exact: true }),
+          page.getByRole("tab", { name: overviewTabs.people, exact: true }),
         ).toBeFocused();
         await expect(noteSuccessBanner).toHaveCount(0);
         await checkAccessibility();
@@ -1120,17 +1198,19 @@ test.describe("History tab", () => {
           .locator(".govuk-notification-banner--success")
           .filter({ hasText: noteSuccessText });
 
-        await page.getByRole("tab", { name: "People", exact: true }).click();
+        await page
+          .getByRole("tab", { name: overviewTabs.people, exact: true })
+          .click();
         await page.goBack();
         await expect(
-          page.getByRole("tab", { name: "History", exact: true }),
+          page.getByRole("tab", { name: overviewTabs.history, exact: true }),
         ).toHaveAttribute("aria-selected", "true");
         await expect(noteSuccessBanner).toHaveCount(0);
         await checkAccessibility();
 
         await page.goForward();
         await expect(
-          page.getByRole("tab", { name: "People", exact: true }),
+          page.getByRole("tab", { name: overviewTabs.people, exact: true }),
         ).toHaveAttribute("aria-selected", "true");
         await expect(noteSuccessBanner).toHaveCount(0);
         await checkAccessibility();
@@ -1142,7 +1222,7 @@ test.describe("History tab", () => {
     }) => {
       await page.goto(`/applications/${laaReference}/overview`);
 
-      await page.getByRole("tab", { name: "History" }).click();
+      await page.getByRole("tab", { name: overviewTabs.history }).click();
 
       const addNoteButton = page
         .locator("#history")
@@ -1157,7 +1237,7 @@ test.describe("History tab", () => {
     test("should successfully submit a plain text note", async ({ page }) => {
       await page.goto(`/applications/${laaReference}/overview`);
 
-      await page.getByRole("tab", { name: "History" }).click();
+      await page.getByRole("tab", { name: overviewTabs.history }).click();
 
       const noteTextarea = page.locator("#note-text");
       await noteTextarea.fill("This is a plain text case note");
@@ -1182,7 +1262,7 @@ test.describe("History tab", () => {
     }) => {
       await page.goto(`/applications/${laaReference}/overview`);
 
-      await page.getByRole("tab", { name: "History" }).click();
+      await page.getByRole("tab", { name: overviewTabs.history }).click();
 
       const noteTextarea = page.locator("#note-text");
       await noteTextarea.fill("a".repeat(10005));
@@ -1227,7 +1307,9 @@ test.describe("History tab", () => {
       checkAccessibility,
     }) => {
       await page.goto(`/applications/${laaReference}/overview`);
-      await page.getByRole("tab", { name: "History", exact: true }).click();
+      await page
+        .getByRole("tab", { name: overviewTabs.history, exact: true })
+        .click();
 
       const noteTextarea = page.locator("#note-text");
       const addNoteButton = page
@@ -1247,8 +1329,12 @@ test.describe("History tab", () => {
         "You have 0 characters remaining",
       );
 
-      await page.getByRole("tab", { name: "People", exact: true }).click();
-      await page.getByRole("tab", { name: "History", exact: true }).click();
+      await page
+        .getByRole("tab", { name: overviewTabs.people, exact: true })
+        .click();
+      await page
+        .getByRole("tab", { name: overviewTabs.history, exact: true })
+        .click();
       await expect(page.locator("#note-text-error")).toHaveCount(0);
       await expect(noteTextarea).not.toHaveClass(/govuk-textarea--error/v);
       await checkAccessibility();
@@ -1259,7 +1345,9 @@ test.describe("History tab", () => {
       checkAccessibility,
     }) => {
       await page.goto(`/applications/${laaReference}/overview`);
-      await page.getByRole("tab", { name: "History", exact: true }).click();
+      await page
+        .getByRole("tab", { name: overviewTabs.history, exact: true })
+        .click();
 
       const noteTextarea = page.locator("#note-text");
       const addNoteButton = page
@@ -1299,7 +1387,7 @@ test.describe("History tab", () => {
     }) => {
       await page.goto(`/applications/${laaReference}/overview`);
 
-      await page.getByRole("tab", { name: "History" }).click();
+      await page.getByRole("tab", { name: overviewTabs.history }).click();
 
       const htmlNote = '<b>bold</b> & "quoted" <em>text</em>';
       const noteTextarea = page.locator("#note-text");
@@ -1343,7 +1431,7 @@ test.describe("Link Items", () => {
     });
 
     await test.step("updates the links when another tab is selected", async () => {
-      await page.getByRole("tab", { name: "History" }).click();
+      await page.getByRole("tab", { name: overviewTabs.history }).click();
 
       await expect(page.locator("#history-link")).toBeHidden();
       await expect(page.locator("#application-details-link")).toBeVisible();

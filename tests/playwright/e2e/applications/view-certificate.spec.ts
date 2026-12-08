@@ -1,5 +1,6 @@
 import { validateGovPage } from "#tests/playwright/utils/govuk-validators.js";
 import { test, expect } from "../../fixtures/index.js";
+import { copy, copyGroup } from "../../utils/copy.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import {
   FAILED_CERTIFICATE_REFERENCE,
@@ -17,6 +18,10 @@ import {
 
 const laaReference = "INQ-YYY-001";
 const certificateLocale = en.pages.applicationCertificate;
+const certificateHeader = copyGroup("pages.applicationCertificate.header");
+const certificateHeadings = copyGroup("pages.applicationCertificate.headings");
+const certificateLabels = copyGroup("pages.applicationCertificate.labels");
+const certificateNotices = copyGroup("pages.applicationCertificate.notices");
 
 const applicationOverviewUrl = `/applications/${laaReference}/overview`;
 const applicationCertificateUrl = `/applications/${laaReference}/certificate`;
@@ -45,12 +50,14 @@ test.describe("View certificate page", () => {
   test("should have the correct header", async ({ page }) => {
     await page.goto(applicationCertificateUrl);
 
-    await expect(page.locator("strong", { hasText: "Client:" })).toBeVisible();
     await expect(
-      page.locator("strong", { hasText: "LAA Reference number:" }),
+      page.locator("strong", { hasText: certificateHeader.client }),
     ).toBeVisible();
     await expect(
-      page.locator("strong", { hasText: "Date created:" }),
+      page.locator("strong", { hasText: certificateHeader.laaReference }),
+    ).toBeVisible();
+    await expect(
+      page.locator("strong", { hasText: certificateHeader.dateCreated }),
     ).toBeVisible();
   });
 
@@ -58,36 +65,42 @@ test.describe("View certificate page", () => {
     await page.goto(applicationCertificateUrl);
 
     const overviewHeader = page.getByRole("heading", {
-      name: "Overview",
+      name: certificateHeadings.overview,
       level: 2,
     });
     await expect(overviewHeader).toBeVisible();
 
-    const certificateDetailsTitle = page.getByText("Certificate details");
+    const certificateDetailsTitle = page.getByText(
+      certificateHeadings.certificateDetails,
+    );
     await expect(certificateDetailsTitle).toBeVisible();
 
     const certificateOverviewTable = page.locator(".govuk-summary-list", {
-      hasText: "Client name",
+      hasText: certificateLabels.clientName,
     });
 
     await expect(
-      certificateOverviewTable.getByText("Client name"),
+      certificateOverviewTable.getByText(certificateLabels.clientName),
     ).toBeVisible();
     await expect(
-      certificateOverviewTable.getByText("Client address"),
-    ).toBeVisible();
-    await expect(certificateOverviewTable.getByText("Firm name")).toBeVisible();
-    await expect(
-      certificateOverviewTable.getByText("Office address", { exact: true }),
+      certificateOverviewTable.getByText(certificateLabels.clientAddress),
     ).toBeVisible();
     await expect(
-      certificateOverviewTable.getByText("Opponent details"),
+      certificateOverviewTable.getByText(certificateLabels.firmName),
     ).toBeVisible();
     await expect(
-      certificateOverviewTable.getByText("Guardian name"),
+      certificateOverviewTable.getByText(certificateLabels.officeAddress, {
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(
-      certificateOverviewTable.getByText("Guardian address"),
+      certificateOverviewTable.getByText(certificateLabels.opponentDetails),
+    ).toBeVisible();
+    await expect(
+      certificateOverviewTable.getByText(certificateLabels.guardianName),
+    ).toBeVisible();
+    await expect(
+      certificateOverviewTable.getByText(certificateLabels.guardianAddress),
     ).toBeVisible();
   });
 
@@ -95,68 +108,89 @@ test.describe("View certificate page", () => {
     await page.goto(applicationCertificateUrl);
 
     const summaryHeader = page.getByRole("heading", {
-      name: "Certificate summary",
+      name: certificateHeadings.certificateSummary,
       level: 2,
     });
     await expect(summaryHeader).toBeVisible();
 
-    const certificateSummaryTitle = page.getByText("Certificate summary", {
-      exact: true,
-    });
+    const certificateSummaryTitle = page.getByText(
+      certificateHeadings.certificateSummary,
+      {
+        exact: true,
+      },
+    );
     await expect(certificateSummaryTitle).toBeVisible();
 
     const certificateSummaryTable = page.locator(".govuk-summary-list", {
-      hasText: "Certificate type",
+      hasText: certificateLabels.certificateType,
     });
 
     await expect(
-      certificateSummaryTable.getByText("Certificate type"),
+      certificateSummaryTable.getByText(certificateLabels.certificateType),
     ).toBeVisible();
     await expect(
-      certificateSummaryTable.getByText("Status", { exact: true }),
+      certificateSummaryTable.getByText(certificateLabels.status, {
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(
-      certificateSummaryTable.getByText("Effective date", { exact: true }),
-    ).toBeVisible();
-    await expect(certificateSummaryTable.getByText("End date")).toBeVisible();
-    await expect(
-      certificateSummaryTable.getByText("Reinstatement date"),
+      certificateSummaryTable.getByText(certificateLabels.effectiveDate, {
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(
-      certificateSummaryTable.getByText("Cost limitation", { exact: true }),
+      certificateSummaryTable.getByText(certificateLabels.endDate),
     ).toBeVisible();
     await expect(
-      certificateSummaryTable.getByText("Cost limitation effective date"),
+      certificateSummaryTable.getByText(certificateLabels.reinstatementDate),
     ).toBeVisible();
     await expect(
-      certificateSummaryTable.getByText("Certificate limitation"),
+      certificateSummaryTable.getByText(certificateLabels.costLimitation, {
+        exact: true,
+      }),
     ).toBeVisible();
+    await expect(
+      certificateSummaryTable.getByText(
+        certificateLabels.costLimitationEffectiveDate,
+      ),
+    ).toBeVisible();
+    await expect(
+      certificateSummaryTable.getByText(
+        certificateLabels.certificateLimitation,
+      ),
+    ).toBeVisible();
+    await expect(
+      certificateSummaryTable
+        .locator(".govuk-summary-list__row")
+        .filter({ hasText: certificateLabels.reinstatementDate }),
+    ).toContainText(certificateLabels.notApplicable);
   });
 
   test("should display correct insert text", async ({ page }) => {
     await page.goto(applicationCertificateUrl);
 
     const certificateInfoInsertText = page.getByText(
-      "This is to certify that the status of the certificate is as specified in the Certificate summary. Its scope is specified in the proceedings listed and is subject to the limitations and conditions.",
+      certificateNotices.certifies,
     );
     await expect(certificateInfoInsertText).toBeVisible();
 
     const certificateLimitationsInsertText = page.getByText(
-      "This certificate imposes both scope and financially implications on the work to be done under it. Providers should check the limitations imposed carefully and apply for an amendment where appropriate.",
+      certificateNotices.limitations,
     );
     await expect(certificateLimitationsInsertText).toBeVisible();
 
-    const scopeInsertText = page.getByText(
-      "Payment will not be made for work undertaken outside the scope specified or in excess of the cost limit.",
-    );
+    const scopeInsertText = page.getByText(certificateNotices.payment);
     await expect(scopeInsertText).toBeVisible();
+    await expect(
+      page.locator(".govuk-warning-text .govuk-visually-hidden"),
+    ).toHaveText(copy("common.warning"));
   });
 
   test("should have scope table", async ({ page }) => {
     await page.goto(applicationCertificateUrl);
 
     const scopeHeader = page.getByRole("heading", {
-      name: "Scope",
+      name: certificateHeadings.scope,
       level: 2,
     });
     await expect(scopeHeader).toBeVisible();
@@ -167,33 +201,43 @@ test.describe("View certificate page", () => {
     await expect(scopeTableHeading).toBeVisible();
 
     const scopeTable = page.locator(".govuk-summary-list", {
-      hasText: "Description",
+      hasText: certificateLabels.description,
     });
 
     await expect(
-      scopeTable.getByText("Description", { exact: true }),
+      scopeTable.getByText(certificateLabels.description, { exact: true }),
     ).toBeVisible();
-    await expect(scopeTable.getByText("Category of law")).toBeVisible();
     await expect(
-      scopeTable.getByText("Current proceeding status"),
+      scopeTable.getByText(certificateLabels.categoryOfLaw),
+    ).toBeVisible();
+    await expect(
+      scopeTable.getByText(certificateLabels.currentProceedingStatus),
+    ).toBeVisible();
+    await expect(
+      scopeTable.getByText(certificateLabels.dateWorkCanCommence),
+    ).toBeVisible();
+    await expect(
+      scopeTable.getByText(certificateLabels.proceedingEndDate),
+    ).toBeVisible();
+    await expect(
+      scopeTable.getByText(certificateLabels.clientInvolvementType),
+    ).toBeVisible();
+    await expect(
+      scopeTable.getByText(certificateLabels.levelOfService, { exact: true }),
     ).toBeVisible();
     await expect(
       scopeTable.getByText(
-        "Date work can be commenced on the above proceeding",
+        certificateLabels.dateCurrentLevelOfServiceEffective,
       ),
     ).toBeVisible();
-    await expect(scopeTable.getByText("Proceeding end date")).toBeVisible();
-    await expect(scopeTable.getByText("Client involvement type")).toBeVisible();
     await expect(
-      scopeTable.getByText("Level of service", { exact: true }),
+      scopeTable.getByText(certificateLabels.limitation),
     ).toBeVisible();
     await expect(
-      scopeTable.getByText("Date current level of service effective"),
+      scopeTable.getByText(certificateLabels.effectiveDate),
     ).toBeVisible();
-    await expect(scopeTable.getByText("Limitation")).toBeVisible();
-    await expect(scopeTable.getByText("Effective date")).toBeVisible();
     await expect(
-      scopeTable.getByText("End date", { exact: true }),
+      scopeTable.getByText(certificateLabels.endDate, { exact: true }),
     ).toBeVisible();
   });
 
