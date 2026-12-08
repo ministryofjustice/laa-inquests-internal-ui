@@ -357,6 +357,80 @@ describe("HistoryFormatter", () => {
       );
     });
 
+    it("renders all auto-rejection reasons beneath the existing claim link", () => {
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "System",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004,
+            eventData: {
+              claimReference: "ABC123",
+              rejectionReasons: [
+                "MAX_POA_CLAIMS_EXCEEDED",
+                "PROFIT_COST_POA_CLAIM_SUBMITTED_TOO_EARLY",
+                "CLAIM_EXCEEDS_SUBSTANTIVE_COST_LIMIT",
+                "MAX_COUNSEL_POA_CLAIMS_EXCEEDED",
+                "COUNSEL_FEE_POA_CLAIM_SUBMITTED_TOO_EARLY",
+              ],
+            },
+          },
+        ],
+        laaReference,
+      );
+
+      expect(row?.[2]?.html).to.equal(
+        '<strong>POA claim <a href="/applications/INQ-001/claims/ABC123">ABC123</a> auto-rejected</strong>' +
+          '<p class="govuk-body govuk-!-margin-top-2">' +
+          "Provider has already claimed 4 profit cost payments on account for this certificate in the last 12 months.<br />" +
+          "Profit cost payment on account was submitted less than 3 months after the certificate was granted.<br />" +
+          "The payment on account exceeds the certificate&#39;s substantive cost limit.<br />" +
+          "Counsel has already claimed 4 payments on account for this certificate in the last 12 months.<br />" +
+          "Counsel fee payment on account was submitted less than 3 months after the certificate was granted.</p>",
+      );
+    });
+
+    it("safely displays an unrecognised auto-rejection reason", () => {
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "System",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004,
+            eventData: {
+              claimReference: "ABC123",
+              rejectionReasons: ["<script>unknown</script>"],
+            },
+          },
+        ],
+        laaReference,
+      );
+
+      expect(row?.[2]?.html).to.contain("&lt;script&gt;unknown&lt;/script&gt;");
+      expect(row?.[2]?.html).not.to.contain("<script>");
+    });
+
+    it("reports invalid auto-rejection reason data", () => {
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "System",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004,
+            eventData: {
+              claimReference: "ABC123",
+              rejectionReasons: ["MAX_POA_CLAIMS_EXCEEDED", null],
+            },
+          },
+        ],
+        laaReference,
+      );
+
+      expect(row?.[2]?.html).to.equal(
+        "<strong>This update cannot be displayed due to an error.</strong>",
+      );
+    });
+
     it("errors when the claim reference is absent from the claim submitted event", () => {
       const [row] = formatHistoryRows(
         [
