@@ -48,7 +48,7 @@ describe("History pagination", () => {
       ]);
     });
 
-    it("returns currentPage as the first page when requested page is not a number or is zero", () => {
+    it("returns currentPage as the first page when requested page is not a number", () => {
       const { historyPagination } = buildHistoryPagination(
         createHistoryRows(11),
         "not-a-number",
@@ -64,6 +64,15 @@ describe("History pagination", () => {
       );
 
       assert.equal(historyPagination.currentPage, 2);
+    });
+
+    it("returns currentPage as the first page when requested page is less than 1", () => {
+      const { historyPagination } = buildHistoryPagination(
+        createHistoryRows(11),
+        "-2",
+      );
+
+      assert.equal(historyPagination.currentPage, 1);
     });
   });
 

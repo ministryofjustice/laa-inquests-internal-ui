@@ -42,11 +42,14 @@ export function buildHistoryPagination(
   requestedPage: unknown,
 ): Pick<HistoryView, "historyRows" | "historyPagination"> {
   const totalPages = Math.ceil(historyRows.length / HISTORY_ITEMS_PER_PAGE);
+
+  const parsedRequestedPage =
+    typeof requestedPage === "string" ? parseInt(requestedPage, 10) : 1;
   const currentPage =
-    typeof requestedPage === "string"
-      ? (parseInt(requestedPage, 10) || 1) > totalPages
+    parsedRequestedPage > 1
+      ? parsedRequestedPage > totalPages
         ? totalPages
-        : parseInt(requestedPage, 10) || 1
+        : parsedRequestedPage
       : 1;
 
   const visibleHistoryRows = historyRows.slice(
