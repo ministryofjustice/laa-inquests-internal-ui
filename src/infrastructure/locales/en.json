@@ -315,7 +315,11 @@
       "pageHeading": "Search for an application or certificate",
       "legalAidReferenceLabel": "Enter a legal aid reference",
       "continueButton": "Continue",
-      "legalAidReferenceHint": "For example: INQ-Y68-B7G"
+      "legalAidReferenceHint": "For example: INQ-Y68-B7G",
+      "error": {
+        "required": "Enter a legal aid reference",
+        "format": "Enter a legal aid reference number in the correct format"
+      }
     },
     "claimSearch": {
       "pageTitle": "Search for a claim",

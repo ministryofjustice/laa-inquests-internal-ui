@@ -1,7 +1,13 @@
 import { SearchApplicationValidator } from "#src/adaptors/presenter/applications/SearchApplication/SearchApplication.validator.js";
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { assert } from "chai";
+import { copy } from "#tests/unit/helpers/copy.js";
 
 describe("SearchApplicationValidator", () => {
+  before(() => {
+    initializeI18nextSync();
+  });
+
   describe("validateSearchApplicationForm", () => {
     it("returns no errors on happy path", () => {
       const validator = new SearchApplicationValidator();
@@ -14,7 +20,7 @@ describe("SearchApplicationValidator", () => {
       const errors = validator.validateSearchApplicationForm(null);
       const expected = {
         applicationReference: {
-          text: "Enter a legal aid reference",
+          text: copy("pages.applicationSearch.error.required"),
         },
       };
       assert.deepInclude(errors, expected);
@@ -25,7 +31,7 @@ describe("SearchApplicationValidator", () => {
       const errors = validator.validateSearchApplicationForm("");
       const expected = {
         applicationReference: {
-          text: "Enter a legal aid reference",
+          text: copy("pages.applicationSearch.error.required"),
         },
       };
       assert.deepInclude(errors, expected);
@@ -39,7 +45,7 @@ describe("SearchApplicationValidator", () => {
         const errors = validator.validateSearchApplicationForm(reference);
         const expected = {
           applicationReference: {
-            text: "Enter a legal aid reference number in the correct format",
+            text: copy("pages.applicationSearch.error.format"),
           },
         };
         assert.deepInclude(errors, expected);
