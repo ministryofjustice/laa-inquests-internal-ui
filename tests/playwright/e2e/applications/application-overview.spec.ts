@@ -829,22 +829,6 @@ test.describe("People tab", () => {
 });
 
 test.describe("History tab", () => {
-  test("should have the searching guidance warning text", async ({
-    page,
-    checkAccessibility,
-  }) => {
-    await page.goto(`/applications/${laaReference}/overview`);
-
-    await page.getByRole("tab", { name: "History" }).click();
-
-    const historyPanel = page.locator("#history");
-    await expect(historyPanel.locator(".govuk-warning-text")).toContainText(
-      "Search this page using Ctrl+F",
-    );
-
-    await checkAccessibility();
-  });
-
   test("should have a history table with the correct columns", async ({
     page,
   }) => {
@@ -927,6 +911,29 @@ test.describe("History tab", () => {
     await expect(
       historyPanel.getByRole("link", { name: "INQC-0020-0020" }),
     ).toHaveCount(0);
+  });
+
+  test("Should display pagination component if there are multiple history pages", async ({
+    page,
+  }) => {
+    const laaReferenceWithMultiplePagesHistory = "INQ-EVE-NTS";
+    await page.goto(
+      `/applications/${laaReferenceWithMultiplePagesHistory}/overview`,
+    );
+    await page.getByRole("tab", { name: "History" }).click();
+
+    const pagination = page.locator(".moj-pagination");
+    await expect(pagination).toBeVisible();
+  });
+
+  test("Should not display pagination component if there is only one page of history events", async ({
+    page,
+  }) => {
+    await page.goto(`/applications/${laaReference}/overview`);
+    await page.getByRole("tab", { name: "History" }).click();
+
+    const pagination = page.locator(".moj-pagination");
+    await expect(pagination).toHaveCount(0);
   });
 
   test.describe("Free note submission", () => {
