@@ -1,7 +1,7 @@
 import { test, expect } from "../fixtures/index.js";
 import { validateMojHeader } from "#tests/playwright/utils/govuk-validators.js";
 import { CASEWORKER_DISPLAY_NAME } from "#tests/playwright/constants/Caseworker.js";
-import { copy } from "#tests/playwright/utils/copy.js";
+import { codeLabel, copy } from "#tests/playwright/utils/copy.js";
 
 test.describe("All Applications page", () => {
   test.beforeEach(async ({ page }) => {
@@ -97,6 +97,10 @@ test.describe("All Applications page", () => {
     await expect(table.locator("thead th").nth(1)).toHaveText("Created Date");
     await expect(table.locator("thead th").nth(2)).toHaveText("Status");
     await expect(table.locator("thead th").nth(3)).toHaveText("Decision");
+
+    await expect(
+      table.locator("tbody tr").first().locator("td").nth(2),
+    ).toHaveText(codeLabel("applicationStatus", "LIVE"));
 
     const firstReferenceLink = table
       .locator("tbody tr")

@@ -13,7 +13,57 @@
     "warning": "Warning",
     "errorSummaryTitle": "There is a problem",
     "continue": "Continue",
-    "success": "Success"
+    "success": "Success",
+    "codes": {
+      "applicationType": {
+        "INITIAL": "Initial application"
+      },
+      "applicationStatus": {
+        "LIVE": "Live"
+      },
+      "certificateType": {
+        "SUBSTANTIVE": "Substantive"
+      },
+      "clientRole": {
+        "RESPONDENT": "Respondent"
+      },
+      "levelOfService": {
+        "FULL_REPRESENTATION": "Full representation"
+      },
+      "scopeLimitation": {
+        "FINAL_HEARING": "Final hearing"
+      },
+      "categoryOfLaw": {
+        "INQUESTS": "Inquests"
+      },
+      "claimType": {
+        "PAYMENT_ON_ACCOUNT": "Payment on account",
+        "FINAL_BILL": "Final bill",
+        "NIL_BILL": "Nil bill"
+      },
+      "claimStatus": {
+        "SUBMITTED": "Submitted",
+        "ACCEPTED": "Accepted",
+        "PAY_IN_FULL": "Pay in full",
+        "REJECTED": "Rejected",
+        "REJECTED_WITH_AMENDMENT": "Rejected with amendment",
+        "REJECT": "Reject",
+        "GRANT": "Grant",
+        "PENDING": "Pending"
+      },
+      "inquestOutcome": {
+        "ACCIDENT_OR_MISADVENTURE": "Accident or misadventure",
+        "ALCOHOL_OR_DRUGS_RELATED": "Alcohol or drugs related",
+        "INDUSTRIAL_DISEASE": "Industrial disease",
+        "NARRATIVE_CONCLUSION": "Narrative conclusion",
+        "NATURAL_CAUSES": "Natural causes",
+        "OPEN_CONCLUSION": "Open conclusion",
+        "ROAD_TRAFFIC_COLLISION": "Road traffic collision",
+        "STILLBIRTH": "Stillbirth",
+        "SUICIDE": "Suicide",
+        "UNLAWFUL_OR_LAWFUL_KILLING": "Unlawful or lawful killing"
+      }
+    }
   },
   "navigation": {
     "mainNav": {},

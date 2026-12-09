@@ -1,3 +1,4 @@
+import { codeLabel } from "../../utils/copy.js";
 import type { Page } from "@playwright/test";
 import { test, expect } from "../../fixtures/index.js";
 import { validateHeader } from "../../utils/govuk-validators.js";
@@ -71,18 +72,20 @@ test.describe("Claims tab - with claims", () => {
     });
     await expect(row).toContainText("10 August 2026");
     await expect(row).toContainText("£1,200");
-    await expect(row).toContainText("Submitted");
-    await expect(row).toContainText("Payment on account");
+    await expect(row).toContainText(codeLabel("claimStatus", "SUBMITTED"));
+    await expect(row).toContainText(
+      codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
+    );
     await expect(row.locator("td")).toHaveText([
       "INQC-0010-0010",
       "10 August 2026",
-      "Payment on account",
+      codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
       "£1,200",
-      "Submitted",
+      codeLabel("claimStatus", "SUBMITTED"),
     ]);
     const statusTag = row.locator("td").nth(4).locator(".govuk-tag");
     await expect(statusTag).toHaveCount(1);
-    await expect(statusTag).toHaveText("Submitted");
+    await expect(statusTag).toHaveText(codeLabel("claimStatus", "SUBMITTED"));
     await expect(statusTag).toHaveClass("govuk-tag govuk-tag--blue");
     await expect(
       row.getByRole("link", { name: "INQC-0010-0010" }),
@@ -126,18 +129,20 @@ test.describe("Claims tab - with claims", () => {
     const row = table.locator("tbody tr").first();
     await expect(row).toContainText("01 July 2026");
     await expect(row).toContainText("£2,000");
-    await expect(row).toContainText("Pay in full");
-    await expect(row).toContainText("Payment on account");
+    await expect(row).toContainText(codeLabel("claimStatus", "PAY_IN_FULL"));
+    await expect(row).toContainText(
+      codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
+    );
     await expect(row.locator("td")).toHaveText([
       "INQC-0020-0020",
       "01 July 2026",
-      "Payment on account",
+      codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
       "£2,000",
-      "Pay in full",
+      codeLabel("claimStatus", "PAY_IN_FULL"),
     ]);
     const statusTag = row.locator("td").nth(4).locator(".govuk-tag");
     await expect(statusTag).toHaveCount(1);
-    await expect(statusTag).toHaveText("Pay in full");
+    await expect(statusTag).toHaveText(codeLabel("claimStatus", "PAY_IN_FULL"));
     await expect(statusTag).toHaveClass("govuk-tag govuk-tag--green");
     await expect(
       row.getByRole("link", { name: "INQC-0020-0020" }),
@@ -161,14 +166,14 @@ test.describe("Claims tab - with claims", () => {
     await expect(row.locator("td")).toHaveText([
       "INQC-0017-0017",
       "01 June 2026",
-      "Payment on account",
+      codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
       "£1,200",
-      "Rejected",
+      codeLabel("claimStatus", "REJECTED"),
     ]);
 
     const statusTag = row.locator("td").nth(4).locator(".govuk-tag");
     await expect(statusTag).toHaveCount(1);
-    await expect(statusTag).toHaveText("Rejected");
+    await expect(statusTag).toHaveText(codeLabel("claimStatus", "REJECTED"));
     await expect(statusTag).toHaveClass("govuk-tag govuk-tag--red");
     await expect(
       row.getByRole("link", { name: "INQC-0017-0017" }),

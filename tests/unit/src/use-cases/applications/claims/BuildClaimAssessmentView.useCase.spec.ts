@@ -67,7 +67,7 @@ describe("BuildClaimAssessmentViewUseCase", () => {
     },
   };
 
-  it("shows Submitted when a submitted claim has not been assessed", async () => {
+  it("returns the SUBMITTED code when a submitted claim has not been assessed", async () => {
     const applicationPortStub = stubInterface<ApplicationPort>();
     const claimsPortStub = stubInterface<ClaimsPort>();
 
@@ -91,11 +91,11 @@ describe("BuildClaimAssessmentViewUseCase", () => {
 
     assert.equal(result.status, "SUCCESS");
     if (result.status === "SUCCESS") {
-      assert.equal(result.data.claimStatus, "Submitted");
+      assert.equal(result.data.claimStatus, "SUBMITTED");
     }
   });
 
-  it("shows Submitted when the claim has no decision or status", async () => {
+  it("returns the SUBMITTED code when the claim has no decision or status", async () => {
     const applicationPortStub = stubInterface<ApplicationPort>();
     const claimsPortStub = stubInterface<ClaimsPort>();
 
@@ -119,7 +119,7 @@ describe("BuildClaimAssessmentViewUseCase", () => {
 
     assert.equal(result.status, "SUCCESS");
     if (result.status === "SUCCESS") {
-      assert.equal(result.data.claimStatus, "Submitted");
+      assert.equal(result.data.claimStatus, "SUBMITTED");
     }
   });
 
@@ -146,10 +146,10 @@ describe("BuildClaimAssessmentViewUseCase", () => {
     assert.deepEqual(result.data, {
       laaReference: "5",
       claimReference: "INQC-0011-0011",
-      claimStatus: "Reject",
+      claimStatus: "REJECT",
       isAssessed: true,
       overview: {
-        paymentType: "Payment on account",
+        claimType: "PAYMENT_ON_ACCOUNT",
         paymentAmount: "£1,200",
         substantiveCertificate: "£10,000",
         totalRemaining: "£8,800",
@@ -603,15 +603,15 @@ describe("BuildClaimAssessmentViewUseCase", () => {
       ],
       counsel: {
         numberInstructed: "2",
-        hasBeenPaid: "Yes",
+        hasBeenPaid: true,
         lastWorkingDate: "02 May 2026",
       },
       inquestDetails: {
-        outcome: "Accident or misadventure, Unlawful or lawful killing",
-        alternativeFundingPostInquest: "Yes",
+        outcomes: ["ACCIDENT_OR_MISADVENTURE", "UNLAWFUL_OR_LAWFUL_KILLING"],
+        alternativeFundingPostInquest: true,
       },
       alternativeFundingDetails: {
-        recoveryCostsMade: "No",
+        recoveryCostsMade: false,
         previousPreCertificateCosts: "£250",
         payingParty: "Ministry of Justice",
       },

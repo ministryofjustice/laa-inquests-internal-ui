@@ -3,64 +3,40 @@ import {
   escapeHtml,
 } from "#src/utils/addressFormatter.js";
 import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
-import {
-  APPLICATION_TYPES,
-  CATEGORIES_OF_LAW,
-  CERTIFICATE_TYPES,
-  CLIENT_ROLES,
-  LEVELS_OF_SERVICE,
-  SCOPE_OF_LIMITATIONS,
-} from "#src/infrastructure/locales/constants.js";
 import type {
   Application,
   Proceeding,
 } from "#src/adaptors/models/application.types.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
-import en from "#src/infrastructure/locales/en.json" with { type: "json" };
+import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
 import { formatCurrency } from "#src/utils/formatter.js";
 
-/* eslint-disable @typescript-eslint/prefer-destructuring -- deeply nested constant */
-const PROVIDER_FIRM_NAME_UNAVAILABLE_MESSAGE =
-  en.pages.applicationOverview.people.provider.fallbackFirmName;
-/* eslint-enable @typescript-eslint/prefer-destructuring */
-
 export function mapCertificateTypeForDisplay(certificateType: string): string {
-  return (
-    (CERTIFICATE_TYPES as Record<string, string>)[certificateType] ??
-    certificateType
-  );
+  return labelForCode("certificateType", certificateType);
 }
 
 export function mapClientInvolvementTypeForDisplay(
   clientInvolvementType: string,
 ): string {
-  return (
-    (CLIENT_ROLES as Record<string, string>)[clientInvolvementType] ??
-    clientInvolvementType
-  );
+  return labelForCode("clientRole", clientInvolvementType);
 }
 
 export function mapLevelOfServiceForDisplay(levelOfService: string): string {
-  return (
-    (LEVELS_OF_SERVICE as Record<string, string>)[levelOfService] ??
-    levelOfService
-  );
+  return labelForCode("levelOfService", levelOfService);
 }
 
 export function mapScopeLimitationHeadingForDisplay(
   scopeLimitationHeading: string,
 ): string {
-  return (
-    (SCOPE_OF_LIMITATIONS as Record<string, string>)[scopeLimitationHeading] ??
-    scopeLimitationHeading
-  );
+  return labelForCode("scopeLimitation", scopeLimitationHeading);
 }
 
 export function mapCategoryOfLawForDisplay(categoryOfLaw: string): string {
-  return (
-    (CATEGORIES_OF_LAW as Record<string, string>)[categoryOfLaw] ??
-    categoryOfLaw
-  );
+  return labelForCode("categoryOfLaw", categoryOfLaw);
+}
+
+export function mapApplicationStatusForDisplay(status: string): string {
+  return labelForCode("applicationStatus", status);
 }
 
 export function getHomeAddressDisplay(application: Application): string {
@@ -76,10 +52,10 @@ export function getHomeAddressDisplay(application: Application): string {
 }
 
 export function mapApplication(application: Application): Application {
-  const applicationType =
-    (APPLICATION_TYPES as Record<string, string>)[
-      application.applicationType
-    ] ?? application.applicationType;
+  const applicationType = labelForCode(
+    "applicationType",
+    application.applicationType,
+  );
 
   const provider = application.provider
     ? {
@@ -97,7 +73,7 @@ export function mapApplication(application: Application): Application {
 
 export function mapProviderFirmName(firmName: string | null): string {
   if (!firmName || firmName.trim().length === 0) {
-    return PROVIDER_FIRM_NAME_UNAVAILABLE_MESSAGE;
+    return t("pages.applicationOverview.people.provider.fallbackFirmName");
   }
 
   return firmName;

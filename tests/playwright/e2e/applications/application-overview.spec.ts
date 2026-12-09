@@ -5,7 +5,7 @@ import {
 } from "#src/infrastructure/config/accessControl.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { test, expect } from "../../fixtures/index.js";
-import { copy, copyGroup } from "../../utils/copy.js";
+import { codeLabel, copy, copyGroup } from "../../utils/copy.js";
 import {
   validateGovPage,
   validateHeader,
@@ -966,7 +966,7 @@ test.describe("History tab", () => {
     const historyPanel = page.locator("#history");
     await expect(historyPanel).toContainText(
       copy("pages.applicationOverview.history.events.claimReceived", {
-        claimType: "Payment on account",
+        claimType: codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
         claimReference: "INQC-0010-0010",
       }),
     );
@@ -993,7 +993,7 @@ test.describe("History tab", () => {
       .filter({ hasText: "Insufficient supporting information" });
     await expect(rejectedClaimRow.locator("strong")).toHaveText(
       copy("pages.applicationOverview.history.events.claimRejectedWithReason", {
-        claimType: "Final bill",
+        claimType: codeLabel("claimType", "FINAL_BILL"),
       }),
     );
     const rejectionReason = rejectedClaimRow.locator("p.govuk-body");

@@ -62,3 +62,8 @@ export function cookiePreferencesSetText(): string {
     goBackLink: copy("pages.cookies.goBackLink"),
   });
 }
+
+/** Label for an API code, read from `common.codes.<group>.<CODE>`. */
+export function codeLabel(group: string, code: string): string {
+  return copy(`common.codes.${group}.${code}`);
+}

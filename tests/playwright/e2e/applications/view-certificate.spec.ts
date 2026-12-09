@@ -1,6 +1,6 @@
 import { validateGovPage } from "#tests/playwright/utils/govuk-validators.js";
 import { test, expect } from "../../fixtures/index.js";
-import { copy, copyGroup } from "../../utils/copy.js";
+import { codeLabel, copy, copyGroup } from "../../utils/copy.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import {
   FAILED_CERTIFICATE_REFERENCE,
@@ -164,6 +164,11 @@ test.describe("View certificate page", () => {
         .locator(".govuk-summary-list__row")
         .filter({ hasText: certificateLabels.reinstatementDate }),
     ).toContainText(certificateLabels.notApplicable);
+    await expect(
+      certificateSummaryTable
+        .locator(".govuk-summary-list__row")
+        .filter({ hasText: certificateLabels.status }),
+    ).toContainText(codeLabel("applicationStatus", "LIVE"));
   });
 
   test("should display correct insert text", async ({ page }) => {

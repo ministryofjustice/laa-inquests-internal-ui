@@ -1,3 +1,4 @@
+import { codeLabel } from "../../utils/copy.js";
 import { BrowserContext, Page } from "playwright";
 import { test, expect } from "../../fixtures/index.js";
 import { TEST_CONFIG } from "../../playwright.config.js";
@@ -114,7 +115,9 @@ test.describe.serial("Check your answers page", () => {
         }),
       },
     );
-    await expect(claimDecisionsRow.getByText("Pay in full")).toBeVisible();
+    await expect(
+      claimDecisionsRow.getByText(codeLabel("claimStatus", "PAY_IN_FULL")),
+    ).toBeVisible();
     await expect(
       claimDecisionsRow.getByRole("link", { name: /change/i }),
     ).toHaveAttribute("href", `${assessClaimPage}?from=check-your-answers`);
@@ -344,7 +347,7 @@ test.describe.serial("Check your answers page", () => {
       sharedPage.getByRole("heading", {
         name: paidInFullSuccessLocale.panel.replace(
           "{claimType}",
-          "Final bill",
+          codeLabel("claimType", "FINAL_BILL"),
         ),
       }),
     ).toBeVisible();

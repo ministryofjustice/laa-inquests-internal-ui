@@ -34,6 +34,7 @@ import type { GrantDecisionResult } from "#src/use-cases/applications/decision/G
 import type { RefuseDecisionResult } from "#src/use-cases/applications/decision/RefuseDecision.useCase.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { completeStepAndRedirect } from "../../utils/journeyStepHelper.js";
+import { refusalReasonLabel } from "#src/adaptors/presenter/utils/codeLabel.js";
 import { JOURNEY_TYPES } from "#src/infrastructure/config/journeySequences.js";
 
 interface DecisionUseCases {
@@ -392,7 +393,7 @@ export class ApplicationDecisionAdaptor {
     const {
       proceeding,
       overallDecision,
-      refusalReasonLabel,
+      refusalReason,
       justification,
       certificateStartDate,
     } = prepareConfirmationViewResult.data;
@@ -402,7 +403,10 @@ export class ApplicationDecisionAdaptor {
       laaReference,
       proceeding,
       overallDecision,
-      refusalReasonLabel,
+      refusalReasonLabel:
+        refusalReason === undefined
+          ? undefined
+          : refusalReasonLabel(refusalReason),
       justification,
       certificateStartDate,
     });

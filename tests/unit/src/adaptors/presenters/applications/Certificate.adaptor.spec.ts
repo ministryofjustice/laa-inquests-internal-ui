@@ -5,8 +5,8 @@ import type { Request, Response } from "express";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { BuildCertificateViewUseCase } from "#src/use-cases/applications/overview/BuildCertificateView.useCase.js";
 import { CertificateAdaptor } from "#src/adaptors/presenter/applications/Certificate.adaptor.js";
-import { APPLICATION_STATUSES } from "#src/infrastructure/locales/constants.js";
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 import {
   APPLICATION_ERROR_TYPES,
   ApplicationError,
@@ -28,7 +28,7 @@ describe("CertificateAdaptor", () => {
     laaReference: "123",
     createdAt: "2026-05-21T08:46:36.793278",
     updatedAt: "2026-05-21T08:46:36.793294",
-    status: APPLICATION_STATUSES.LIVE,
+    status: "LIVE",
     usedDelegatedFunctions: true,
     applicationType: "INITIAL",
     autoGrant: true,
@@ -118,7 +118,7 @@ describe("CertificateAdaptor", () => {
     guardianName: "Not applicable",
     guardianAddress: "Not applicable",
     certificateType: "SUBSTANTIVE",
-    status: APPLICATION_STATUSES.LIVE,
+    status: "LIVE",
     effectiveDate: "2025-09-05",
     endDate: "Not applicable",
     reinstatementDate: "Not applicable",
@@ -128,7 +128,7 @@ describe("CertificateAdaptor", () => {
     proceedingName: "Description of proceeding",
     proceedingDescription: "Description of proceeding",
     categoryOfLaw: "INQUESTS",
-    currentProceedingStatus: APPLICATION_STATUSES.LIVE,
+    currentProceedingStatus: "LIVE",
     dateWorkCanCommence: "2025-09-05",
     proceedingEndDate: "Not applicable",
     clientInvolvementType: "Applicant",
@@ -227,10 +227,16 @@ describe("CertificateAdaptor", () => {
           dateWorkCanCommence: "05 September 2025",
           dateCurrentLevelOfServiceEffective: "05 September 2025",
           costLimitation: "£10,000",
-          certificateType: "Substantive",
-          categoryOfLaw: "Inquests",
-          levelOfService: "Full representation",
-          scopeLimitationHeading: "Final hearing",
+          status: copy("common.codes.applicationStatus.LIVE"),
+          currentProceedingStatus: copy("common.codes.applicationStatus.LIVE"),
+          certificateType: copy("common.codes.certificateType.SUBSTANTIVE"),
+          categoryOfLaw: copy("common.codes.categoryOfLaw.INQUESTS"),
+          levelOfService: copy(
+            "common.codes.levelOfService.FULL_REPRESENTATION",
+          ),
+          scopeLimitationHeading: copy(
+            "common.codes.scopeLimitation.FINAL_HEARING",
+          ),
         },
       });
     });

@@ -1,3 +1,4 @@
+import { codeLabel } from "../../utils/copy.js";
 import { BrowserContext, Page } from "playwright";
 import { test, expect } from "../../fixtures/index.js";
 import { TEST_CONFIG } from "../../playwright.config.js";
@@ -84,7 +85,9 @@ test.describe.serial("Refuse application journey", () => {
         meritsLocale.proceedingsOverview.certificateTypeTitle,
       ),
     ).toBeVisible();
-    await expect(firstCard.getByText("Substantive")).toBeVisible();
+    await expect(
+      firstCard.getByText(codeLabel("certificateType", "SUBSTANTIVE")),
+    ).toBeVisible();
     await expect(
       firstCard.getByText(
         meritsLocale.proceedingsOverview.meritsAssessmentTitle,
@@ -265,7 +268,9 @@ test.describe.serial("Refuse application journey", () => {
     await expect(
       summaryCard.getByText(confirmationLocale.certificateTypeTitle),
     ).toBeVisible();
-    await expect(summaryCard.getByText("Substantive")).toBeVisible();
+    await expect(
+      summaryCard.getByText(codeLabel("certificateType", "SUBSTANTIVE")),
+    ).toBeVisible();
 
     const meritsAssessmentRow = summaryCard.locator(
       ".govuk-summary-list__row",

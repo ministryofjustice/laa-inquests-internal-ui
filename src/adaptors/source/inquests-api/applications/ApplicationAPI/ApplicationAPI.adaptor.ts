@@ -13,7 +13,6 @@ import {
   PublicBodySchema,
 } from "../../../../models/application.schema.js";
 import { REFUSAL_REASON_MAP } from "../../../../models/application.types.js";
-import { APPLICATION_STATUSES } from "#src/infrastructure/locales/constants.js";
 import {
   buildInquestsApiHeaders,
   patchInquestsApi,
@@ -92,7 +91,7 @@ export class ApplicationAPIAdaptor {
       .map((application) => ({
         laaReference: application.laa_reference,
         createdAt: application.created_at,
-        status: mapApplicationStatusForDisplay(application.status),
+        status: application.status,
         overallDecision: application.overall_decision,
       }))
       .map((application) => {
@@ -283,15 +282,7 @@ export class ApplicationAPIAdaptor {
 
       const { data: certificate } = certificateResult;
 
-      return {
-        ...certificate,
-        status:
-          mapApplicationStatusForDisplay(certificate.status) ??
-          certificate.status,
-        currentProceedingStatus:
-          mapApplicationStatusForDisplay(certificate.currentProceedingStatus) ??
-          certificate.currentProceedingStatus,
-      };
+      return certificate;
     } catch (error) {
       if (error instanceof ApplicationError) {
         throw error;
@@ -430,12 +421,4 @@ export class ApplicationAPIAdaptor {
       },
     });
   }
-}
-
-function mapApplicationStatusForDisplay(status: string | null): string | null {
-  if (!status) {
-    return status;
-  }
-
-  return (APPLICATION_STATUSES as Record<string, string>)[status] ?? status;
 }

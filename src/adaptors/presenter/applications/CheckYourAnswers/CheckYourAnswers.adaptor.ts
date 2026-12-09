@@ -16,6 +16,7 @@ import {
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { JOURNEY_TYPES } from "#src/infrastructure/config/journeySequences.js";
 import { completeStepAndRedirect } from "#src/adaptors/presenter/utils/journeyStepHelper.js";
+import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
 
 const SESSION_NAMESPACE = "claimApproval";
 
@@ -114,6 +115,7 @@ export class CheckYourAnswersAdaptor {
     res.render("application/claims/check-your-answers/index", {
       backUrl: `/applications/${laaReference}/claims/${claimReference}/confirm-disbursement-costs`,
       ...result.data,
+      claimDecision: labelForCode("claimStatus", result.data.claimDecision),
       ...(errorSummaries === undefined ? {} : { errorSummaries }),
     });
   }
@@ -260,7 +262,10 @@ export class CheckYourAnswersAdaptor {
 
     res.render("application/claims/paid-in-full/index", {
       laaReference,
-      claimType: claimPaidInFullViewResult.data.claimType,
+      claimType: labelForCode(
+        "claimType",
+        claimPaidInFullViewResult.data.claimType,
+      ),
     });
   }
 

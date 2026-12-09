@@ -8,7 +8,6 @@ import {
   HistoryEventSchema,
 } from "#src/adaptors/models/application.schema.js";
 import {
-  APPLICATION_STATUSES,
   GRANTED_DECISION,
   REFUSED_DECISION,
   SUBMITTED_DECISION,
@@ -247,9 +246,6 @@ export async function getApplication(
     return {
       ...application,
       overallDecision: hasRecognisedMeritsStatus ? overallDecision : null,
-      status:
-        (APPLICATION_STATUSES as Record<string, string>)[application.status] ??
-        application.status,
     };
   } catch (error) {
     throwTechnicalFailure(

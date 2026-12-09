@@ -1,3 +1,4 @@
+import { copy } from "#tests/unit/helpers/copy.js";
 import { strict as assert } from "assert";
 import sinon from "sinon";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
@@ -57,7 +58,7 @@ describe("ClaimAssessmentAdaptor", () => {
 
     buildClaimRejectionViewUseCaseStub.execute.resolves({
       status: "SUCCESS",
-      data: { claimType: "Payment on account" },
+      data: { claimType: "PAYMENT_ON_ACCOUNT" },
     });
 
     buildClaimAssessmentViewUseCaseStub.execute.resolves({
@@ -65,10 +66,10 @@ describe("ClaimAssessmentAdaptor", () => {
       data: {
         laaReference: "INQ-YYY-YYY",
         claimReference: "INQC-0010-0010",
-        claimStatus: "Reject",
+        claimStatus: "REJECT",
         isAssessed: false,
         overview: {
-          paymentType: "Payment on account",
+          claimType: "PAYMENT_ON_ACCOUNT",
           paymentAmount: "£1,200",
           substantiveCertificate: "£10,000",
           totalRemaining: "£10,000",
@@ -147,7 +148,7 @@ describe("ClaimAssessmentAdaptor", () => {
       backUrl: "/applications/INQ-YYY-YYY/overview",
       laaReference: "INQ-YYY-YYY",
       claimReference: "INQC-0010-0010",
-      claimStatus: "Reject",
+      claimStatus: copy("common.codes.claimStatus.REJECT"),
       claimCostBreakdown: {
         fileName: "final_bill_costs.xlsx",
         downloadHref: "#",
@@ -161,10 +162,10 @@ describe("ClaimAssessmentAdaptor", () => {
       data: {
         laaReference: "INQ-YYY-YYY",
         claimReference: "INQC-0010-0010",
-        claimStatus: "Pay in full",
+        claimStatus: "PAY_IN_FULL",
         isAssessed: false,
         overview: {
-          paymentType: "Payment on account",
+          claimType: "PAYMENT_ON_ACCOUNT",
           paymentAmount: "£1,200",
           substantiveCertificate: "£10,000",
           totalRemaining: "£8,800",
@@ -191,7 +192,7 @@ describe("ClaimAssessmentAdaptor", () => {
 
     assert.partialDeepStrictEqual(responseStub.render.getCall(0).args[1], {
       claimStatusTag: {
-        text: "Pay in full",
+        text: copy("pages.claimAssessment.statusTags.payInFull"),
         classes: "govuk-tag--green",
       },
     });
@@ -207,7 +208,7 @@ describe("ClaimAssessmentAdaptor", () => {
 
     assert.partialDeepStrictEqual(responseStub.render.getCall(0).args[1], {
       claimStatusTag: {
-        text: "Rejected",
+        text: copy("pages.claimAssessment.statusTags.rejected"),
         classes: "govuk-tag--red",
       },
     });
@@ -219,10 +220,10 @@ describe("ClaimAssessmentAdaptor", () => {
       data: {
         laaReference: "INQ-YYY-YYY",
         claimReference: "INQC-0010-0010",
-        claimStatus: "Pay in full",
+        claimStatus: "PAY_IN_FULL",
         isAssessed: true,
         overview: {
-          paymentType: "Payment on account",
+          claimType: "PAYMENT_ON_ACCOUNT",
           paymentAmount: "£1,200",
           substantiveCertificate: "£10,000",
           totalRemaining: "£8,800",
@@ -255,9 +256,9 @@ describe("ClaimAssessmentAdaptor", () => {
     assert.partialDeepStrictEqual(responseStub.render.getCall(0).args[1], {
       backUrl: "/applications/INQ-YYY-YYY/overview",
       claimReference: "INQC-0010-0010",
-      claimStatus: "Pay in full",
+      claimStatus: copy("common.codes.claimStatus.PAY_IN_FULL"),
       claimStatusTag: {
-        text: "Pay in full",
+        text: copy("pages.claimAssessment.statusTags.payInFull"),
         classes: "govuk-tag--green",
       },
     });
@@ -595,7 +596,7 @@ describe("ClaimAssessmentAdaptor", () => {
       );
       assert.deepStrictEqual(responseStub.render.getCall(0).args[1], {
         laaReference: "INQ-YYY-YYY",
-        claimType: "Payment on account",
+        claimType: copy("common.codes.claimType.PAYMENT_ON_ACCOUNT"),
       });
     });
 

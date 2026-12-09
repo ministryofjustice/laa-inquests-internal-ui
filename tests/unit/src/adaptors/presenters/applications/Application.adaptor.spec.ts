@@ -5,10 +5,7 @@ import type { Request, Response } from "express";
 import { ApplicationAdaptor } from "#src/adaptors/presenter/applications/Application.adaptor.js";
 import type { ApplicationPort } from "#src/ports/inquests-api/applications/ApplicationAPI/ApplicationAPI.port.js";
 import type { ClaimsPort } from "#src/ports/inquests-api/claims/ClaimsAPI/ClaimsAPI.port.js";
-import {
-  APPLICATION_STATUSES,
-  GRANTED_DECISION,
-} from "#src/infrastructure/locales/constants.js";
+import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { BuildCertificateViewUseCase } from "#src/use-cases/applications/overview/BuildCertificateView.useCase.js";
 import { BuildApplicationClaimsViewUseCase } from "#src/use-cases/applications/claims/BuildApplicationClaimsView.useCase.js";
@@ -49,7 +46,7 @@ describe("Application adaptor", () => {
     laaReference: "123",
     createdAt: "2026-05-21T08:46:36.793278",
     updatedAt: "2026-05-21T08:46:36.793294",
-    status: APPLICATION_STATUSES.LIVE,
+    status: "LIVE",
     usedDelegatedFunctions: true,
     applicationType: "INITIAL",
     autoGrant: true,
@@ -139,7 +136,7 @@ describe("Application adaptor", () => {
     guardianName: "Not applicable",
     guardianAddress: "Not applicable",
     certificateType: "SUBSTANTIVE",
-    status: APPLICATION_STATUSES.LIVE,
+    status: "LIVE",
     effectiveDate: "2025-09-05",
     endDate: "Not applicable",
     reinstatementDate: "Not applicable",
@@ -149,7 +146,7 @@ describe("Application adaptor", () => {
     proceedingName: "Description of proceeding",
     proceedingDescription: "Description of proceeding",
     categoryOfLaw: "INQUESTS",
-    currentProceedingStatus: APPLICATION_STATUSES.LIVE,
+    currentProceedingStatus: "LIVE",
     dateWorkCanCommence: "2025-09-05",
     proceedingEndDate: "Not applicable",
     clientInvolvementType: "Applicant",
@@ -251,13 +248,15 @@ describe("Application adaptor", () => {
       assert.partialDeepStrictEqual(renderArgs[1], {
         application: {
           laaReference: "123",
-          applicationType: "Initial application",
+          applicationType: copy("common.codes.applicationType.INITIAL"),
         },
         proceeding: {
           proceedingName: "An individual has died in police custody",
-          certificateType: "Substantive",
-          clientInvolvementType: "Respondent",
-          levelOfService: "Full representation",
+          certificateType: copy("common.codes.certificateType.SUBSTANTIVE"),
+          clientInvolvementType: copy("common.codes.clientRole.RESPONDENT"),
+          levelOfService: copy(
+            "common.codes.levelOfService.FULL_REPRESENTATION",
+          ),
           substantiveCostLimitation: "£10,000",
         },
         backUrl: "/",
@@ -624,12 +623,12 @@ describe("Application adaptor", () => {
             {
               date: "10 August 2026",
               total: "£1,200",
-              status: "Submitted",
+              status: copy("common.codes.claimStatus.SUBMITTED"),
               statusTag: {
-                text: "Submitted",
+                text: copy("common.codes.claimStatus.SUBMITTED"),
                 classes: "govuk-tag--blue",
               },
-              claimType: "Payment on account",
+              claimType: copy("common.codes.claimType.PAYMENT_ON_ACCOUNT"),
               href: "/applications/123/claims/INQC-0010-0010",
             },
           ],
@@ -637,23 +636,23 @@ describe("Application adaptor", () => {
             {
               date: "01 July 2026",
               total: "£2,000",
-              status: "Pay in full",
+              status: copy("common.codes.claimStatus.PAY_IN_FULL"),
               statusTag: {
-                text: "Pay in full",
+                text: copy("common.codes.claimStatus.PAY_IN_FULL"),
                 classes: "govuk-tag--green",
               },
-              claimType: "Payment on account",
+              claimType: copy("common.codes.claimType.PAYMENT_ON_ACCOUNT"),
               href: "/applications/123/claims/INQC-0020-0020",
             },
             {
               date: "10 August 2026",
               total: "£1,200",
-              status: "Rejected",
+              status: copy("common.codes.claimStatus.REJECTED"),
               statusTag: {
-                text: "Rejected",
+                text: copy("common.codes.claimStatus.REJECTED"),
                 classes: "govuk-tag--red",
               },
-              claimType: "Payment on account",
+              claimType: copy("common.codes.claimType.PAYMENT_ON_ACCOUNT"),
               href: "/applications/123/claims/INQC-0017-0017",
             },
           ],

@@ -1,5 +1,9 @@
 import { escapeHtml } from "#src/utils/addressFormatter.js";
 import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
+import {
+  labelForCode,
+  refusalReasonLabel,
+} from "#src/adaptors/presenter/utils/codeLabel.js";
 import { HISTORY_EVENT_REFERENCE } from "#src/infrastructure/locales/constants.js";
 import { formatDateTime } from "#src/utils/dateFormatter.js";
 import type { HistoryEvent } from "#src/adaptors/models/application.types.js";
@@ -17,8 +21,8 @@ const APPLICATION_DECISION_HEADING_KEYS = new Map([
 ]);
 
 const CLAIM_DECISION_HEADING_KEYS = new Map([
-  ["approved", "claimApproved"],
-  ["rejected", "claimRejected"],
+  ["APPROVED", "claimApproved"],
+  ["REJECTED", "claimRejected"],
 ]);
 
 /**
@@ -60,8 +64,8 @@ export const HISTORY_EVENT_FORMATTERS: Partial<Record<string, EventFormatter>> =
         return { heading };
       }
 
-      const formattedRefusalReason = formatEnum(
-        escapeHtmlValue(eventData?.refusalReason),
+      const formattedRefusalReason = escapeHtml(
+        refusalReasonLabel(textValue(eventData?.refusalReason)),
       );
       const formattedRefusalJustification = escapeHtmlValue(
         eventData?.refusalJustification,
@@ -102,7 +106,7 @@ export const HISTORY_EVENT_FORMATTERS: Partial<Record<string, EventFormatter>> =
       detail: formatCaseworkerNote(eventData?.noteText),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_001]: (eventData, laaReference) => {
-      const claimType = formatEnum(escapeHtmlValue(eventData?.claimType));
+      const claimType = formatClaimType(eventData?.claimType);
       const claimReference = claimReferenceLink(
         laaReference,
         eventData?.claimReference,
@@ -112,14 +116,12 @@ export const HISTORY_EVENT_FORMATTERS: Partial<Record<string, EventFormatter>> =
       };
     },
     [HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_002]: (eventData, laaReference) => {
-      const claimType = formatEnum(escapeHtmlValue(eventData?.claimType));
-      const decision = formatEnum(
-        escapeHtmlValue(eventData?.claimDecision),
-      ).toLowerCase();
+      const claimType = formatClaimType(eventData?.claimType);
+      const decision = textValue(eventData?.claimDecision).toUpperCase();
       const rejectionReason = formatClaimRejectionReason(
         eventData?.decisionJustification,
       );
-      if (decision === "rejected" && rejectionReason !== undefined) {
+      if (decision === "REJECTED" && rejectionReason !== undefined) {
         return {
           heading: eventText("claimRejectedWithReason", { claimType }),
           detail: rejectionReason,
@@ -187,16 +189,24 @@ function formatClaimRejectionReason(reason: unknown): string | undefined {
   return escapeHtml(reason);
 }
 
-function escapeHtmlValue(value: unknown): string {
+function textValue(value: unknown): string {
   if (typeof value === "string") {
-    return escapeHtml(value);
+    return value;
   }
 
   if (typeof value === "number") {
-    return escapeHtml(String(value));
+    return String(value);
   }
 
   throw new Error(`Couldn't format history event eventData`);
+}
+
+function escapeHtmlValue(value: unknown): string {
+  return escapeHtml(textValue(value));
+}
+
+function formatClaimType(claimType: unknown): string {
+  return escapeHtml(labelForCode("claimType", textValue(claimType)));
 }
 
 function encodedPathSegment(value: unknown): string {
@@ -216,13 +226,6 @@ function claimReferenceLink(
 
 function formatCaseworkerNote(noteText: unknown): string {
   return escapeHtmlValue(noteText).replaceAll(/\r\n|\r|\n/gv, "<br />");
-}
-
-function formatEnum(enumValue: string): string {
-  return enumValue
-    .replaceAll("_", " ")
-    .toLowerCase()
-    .replace(/^./v, (char) => char.toUpperCase());
 }
 
 function formatHistoryEventUpdate(

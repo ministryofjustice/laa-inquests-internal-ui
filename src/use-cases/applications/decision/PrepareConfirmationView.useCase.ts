@@ -9,16 +9,10 @@ interface PrepareConfirmationViewInput {
 interface PrepareConfirmationViewData {
   proceeding: DecisionSessionData;
   overallDecision?: string;
-  refusalReasonLabel?: string;
+  refusalReason?: string;
   justification?: string;
   certificateStartDate?: string;
 }
-
-const refusalReasonLabels: Record<string, string> = {
-  "not-in-scope": "Not in scope",
-  "insufficient-information": "Insufficient information",
-  "duplicate-case": "Duplicate case",
-};
 
 export class PrepareConfirmationViewUseCase {
   execute(
@@ -31,9 +25,7 @@ export class PrepareConfirmationViewUseCase {
       data: {
         proceeding: decisionSessionData,
         overallDecision: decisionSessionData.overallDecision,
-        refusalReasonLabel:
-          refusalReasonLabels[decisionSessionData.refusalReason ?? ""] ??
-          decisionSessionData.refusalReason,
+        refusalReason: decisionSessionData.refusalReason,
         justification: decisionSessionData.justification,
         certificateStartDate: formatDateFromParts(
           decisionSessionData.certificateStartDateDay,

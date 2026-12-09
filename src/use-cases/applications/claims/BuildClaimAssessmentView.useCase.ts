@@ -1,17 +1,14 @@
 import type { ClaimDetail } from "#src/adaptors/models/claim.types.js";
 import {
   ASSESSED_CLAIM_DECISIONS,
-  CLAIM_DECISION_STATUSES,
-  CLAIM_STATUSES,
+  CLAIM_STATUS_CODES,
   DISPOSITION,
-  INQUEST_OUTCOMES,
   PLACEHOLDER_VALUE,
 } from "#src/infrastructure/locales/constants.js";
 import type { ApplicationPort } from "#src/ports/inquests-api/applications/ApplicationAPI/ApplicationAPI.port.js";
 import type { ClaimsPort } from "#src/ports/inquests-api/claims/ClaimsAPI/ClaimsAPI.port.js";
 import { formatDate } from "#src/utils/dateFormatter.js";
 import { formatCurrency, formatFileSize } from "#src/utils/formatter.js";
-import { mapClaimType } from "#src/utils/claim.js";
 
 interface BuildClaimAssessmentViewInput {
   laaReference: string;
@@ -32,15 +29,15 @@ export interface ClaimAssessmentFinalOrNilBillDetails {
   supportingEvidence: ClaimAssessmentEvidenceRow[];
   counsel?: {
     numberInstructed: string;
-    hasBeenPaid: string;
+    hasBeenPaid: boolean | null;
     lastWorkingDate: string;
   };
   inquestDetails?: {
-    outcome: string;
-    alternativeFundingPostInquest: string;
+    outcomes: string[];
+    alternativeFundingPostInquest: boolean | null;
   };
   alternativeFundingDetails?: {
-    recoveryCostsMade: string;
+    recoveryCostsMade: boolean | null;
     previousPreCertificateCosts: string;
     payingParty: string;
   };
@@ -71,7 +68,7 @@ export interface ClaimAssessmentViewData {
   claimStatus: string;
   isAssessed: boolean;
   overview: {
-    paymentType: string;
+    claimType: string;
     paymentAmount: string;
     substantiveCertificate: string;
     totalRemaining: string;
@@ -127,10 +124,12 @@ export class BuildClaimAssessmentViewUseCase {
       data: {
         laaReference: application.laaReference,
         claimReference: claim.claimReference,
-        claimStatus: mapClaimDecision(decision ?? claim.statusId ?? undefined),
+        claimStatus: getClaimStatusCode(
+          decision ?? claim.statusId ?? undefined,
+        ),
         isAssessed: ASSESSED_CLAIM_DECISIONS.includes(decision ?? ""),
         overview: {
-          paymentType: mapClaimType(claim.claimTypeId),
+          claimType: claim.claimTypeId,
           paymentAmount: formatAmount(claim.totalAmount),
           substantiveCertificate: formatAmount(substantiveCostLimitation),
           totalRemaining: formatAmount(claim.totalFundsRemainingAfterClaim),
@@ -203,16 +202,11 @@ function isFinalOrNilBill(claimTypeId: string): boolean {
   return claimTypeId === "FINAL_BILL" || claimTypeId === "NIL_BILL";
 }
 
-function mapClaimDecision(decision: string | undefined): string {
+function getClaimStatusCode(decision: string | undefined): string {
   if (!decision) {
-    return CLAIM_STATUSES.SUBMITTED;
+    return CLAIM_STATUS_CODES.SUBMITTED;
   }
-
-  return (
-    (CLAIM_DECISION_STATUSES as Partial<Record<string, string>>)[decision] ??
-    (CLAIM_STATUSES as Partial<Record<string, string>>)[decision] ??
-    decision
-  );
+  return decision;
 }
 
 export function formatAmount(
@@ -236,31 +230,6 @@ function formatCounselCount(value: string | number | null | undefined): string {
   }
 
   return String(value);
-}
-
-function formatInquestOutcomes(outcomes: string[] | null | undefined): string {
-  if (outcomes === null || outcomes === undefined || outcomes.length === 0) {
-    return PLACEHOLDER_VALUE;
-  }
-
-  return outcomes
-    .map(
-      (outcome) =>
-        (INQUEST_OUTCOMES as Record<string, string>)[outcome] ?? outcome,
-    )
-    .join(", ");
-}
-
-function formatBoolean(value: boolean | null | undefined): string {
-  if (value === null || value === undefined) {
-    return PLACEHOLDER_VALUE;
-  }
-
-  if (value) {
-    return "Yes";
-  }
-
-  return "No";
 }
 
 function hasValue(
@@ -300,7 +269,7 @@ function mapFinalOrNilBillDetails(
             numberInstructed: formatCounselCount(
               claim.numberOfCounselInstructed,
             ),
-            hasBeenPaid: formatBoolean(claim.hasCounselBeenPaid),
+            hasBeenPaid: claim.hasCounselBeenPaid ?? null,
             lastWorkingDate: formatDate(claim.lastWorkingDate),
           }
         : undefined,
@@ -310,16 +279,14 @@ function mapFinalOrNilBillDetails(
         claim.inquestOutcomes !== undefined &&
         claim.inquestOutcomes.length > 0)
         ? {
-            outcome: formatInquestOutcomes(claim.inquestOutcomes),
-            alternativeFundingPostInquest: formatBoolean(
-              claim.hasAlternativeFunding,
-            ),
+            outcomes: claim.inquestOutcomes ?? [],
+            alternativeFundingPostInquest: claim.hasAlternativeFunding ?? null,
           }
         : undefined,
     alternativeFundingDetails:
       claim.hasAlternativeFunding === true
         ? {
-            recoveryCostsMade: formatBoolean(claim.hasRecoveryCostsAwarded),
+            recoveryCostsMade: claim.hasRecoveryCostsAwarded ?? null,
             previousPreCertificateCosts: formatAmount(
               claim.financialRecoveryPreviousPreCertificateCosts,
             ),
