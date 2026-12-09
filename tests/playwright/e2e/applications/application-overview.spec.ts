@@ -879,6 +879,19 @@ test.describe("People tab", () => {
 });
 
 test.describe("History tab", () => {
+  test("shows history event times in UK time", async ({ page }) => {
+    await page.goto(`/applications/${laaReference}/overview`);
+    await page.getByRole("tab", { name: overviewTabs.history }).click();
+
+    const row = page.locator("#history table").getByRole("row", {
+      name: copy(
+        "pages.applicationOverview.history.events.applicationReceived",
+      ),
+    });
+
+    await expect(row.locator("td").first()).toHaveText("18 May 2026 16:49");
+  });
+
   test("should have a history table with the correct columns", async ({
     page,
   }) => {

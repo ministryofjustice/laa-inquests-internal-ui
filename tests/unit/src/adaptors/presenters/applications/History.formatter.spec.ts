@@ -20,6 +20,78 @@ describe("HistoryFormatter", () => {
     initializeI18nextSync();
   });
 
+  it("displays a summer history event in British Summer Time", () => {
+    const [row] = formatHistoryRows(
+      [
+        {
+          timestamp: "2026-07-01T15:00:00",
+          actor: "Caseworker",
+          eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_APP_001,
+        },
+      ],
+      laaReference,
+    );
+
+    expect(row?.[0]?.text).to.equal("1 Jul 2026 16:00");
+  });
+
+  it("displays a winter history event in Greenwich Mean Time", () => {
+    const [row] = formatHistoryRows(
+      [
+        {
+          timestamp: "2026-01-01T15:00:00Z",
+          actor: "Caseworker",
+          eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_APP_001,
+        },
+      ],
+      laaReference,
+    );
+
+    expect(row?.[0]?.text).to.equal("1 Jan 2026 15:00");
+  });
+
+  it("displays the correct time when the clocks go forward", () => {
+    const [before, after] = formatHistoryRows(
+      [
+        {
+          timestamp: "2026-03-29T00:59:00Z",
+          actor: "Caseworker",
+          eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_APP_001,
+        },
+        {
+          timestamp: "2026-03-29T01:00:00Z",
+          actor: "Caseworker",
+          eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_APP_001,
+        },
+      ],
+      laaReference,
+    );
+
+    expect(before?.[0]?.text).to.equal("29 Mar 2026 00:59");
+    expect(after?.[0]?.text).to.equal("29 Mar 2026 02:00");
+  });
+
+  it("displays the correct time when the clocks go back", () => {
+    const [before, after] = formatHistoryRows(
+      [
+        {
+          timestamp: "2026-10-25T00:59:00Z",
+          actor: "Caseworker",
+          eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_APP_001,
+        },
+        {
+          timestamp: "2026-10-25T01:00:00Z",
+          actor: "Caseworker",
+          eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_APP_001,
+        },
+      ],
+      laaReference,
+    );
+
+    expect(before?.[0]?.text).to.equal("25 Oct 2026 01:59");
+    expect(after?.[0]?.text).to.equal("25 Oct 2026 01:00");
+  });
+
   describe("escapeHtmlValue()", () => {
     it("formats numeric values correctly", () => {
       const [row] = formatHistoryRows(
