@@ -1,6 +1,5 @@
 import { escapeHtml } from "#src/utils/addressFormatter.js";
 import { HISTORY_EVENT_REFERENCE } from "#src/infrastructure/locales/constants.js";
-import { formatDateTime } from "#src/utils/dateFormatter.js";
 import type { HistoryEvent } from "#src/adaptors/models/application.types.js";
 
 /**
@@ -213,12 +212,37 @@ function formatHistoryEventUpdate(
   }
 }
 
+function formatHistoryTimestamp(timestamp: string): string {
+  const hasOffset = /(?:Z|[+\-]\d{2}:?\d{2})$/iv.test(timestamp);
+  const date = new Date(hasOffset ? timestamp : `${timestamp}Z`);
+
+  if (isNaN(date.getTime())) {
+    return timestamp;
+  }
+
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+
+  const parts = Object.fromEntries(
+    formatter.formatToParts(date).map(({ type, value }) => [type, value]),
+  );
+
+  return `${parts.day} ${parts.month} ${parts.year} ${parts.hour}:${parts.minute}`;
+}
+
 export function formatHistoryRows(
   history: HistoryEvent[],
   laaReference: string,
 ): Array<Array<{ text?: string; html?: string }>> {
   return history.map((event) => {
-    const timestamp = formatDateTime(event.timestamp);
+    const timestamp = formatHistoryTimestamp(event.timestamp);
     const update = formatHistoryEventUpdate(
       event.eventReference,
       event.eventData,
