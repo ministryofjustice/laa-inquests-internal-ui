@@ -10,3 +10,18 @@ ignore:
         expires: 2026-12-23T00:00:00.000Z
         created: 2026-12-09T00:00:00.000Z
         reason: "Node 26.13.1 (Improper Authentication). Fixed in 26.15.0 but node:26.15.0-alpine is not yet published on Docker Hub. Bump Dockerfile, .nvmrc, package.json and README to 26.15.0 once it is, then remove this ignore."
+  "SNYK-UPSTREAM-NODE-24179110":
+    - "*":
+        expires: 2026-12-23T00:00:00.000Z
+        created: 2026-12-09T00:00:00.000Z
+        reason: "Node 26.13.1 (Improper Certificate Validation). Fixed in 26.15.0 but node:26.15.0-alpine is not yet published on Docker Hub. Bump Dockerfile, .nvmrc, package.json and README to 26.15.0 once it is, then remove this ignore."
+  "SNYK-UPSTREAM-NODE-24179114":
+    - "*":
+        expires: 2026-12-23T00:00:00.000Z
+        created: 2026-12-09T00:00:00.000Z
+        reason: "Node 26.13.1 (Denial of Service). Fixed in 26.15.0 but node:26.15.0-alpine is not yet published on Docker Hub. Bump Dockerfile, .nvmrc, package.json and README to 26.15.0 once it is, then remove this ignore."
+  "SNYK-UPSTREAM-NODE-24179117":
+    - "*":
+        expires: 2026-12-23T00:00:00.000Z
+        created: 2026-12-09T00:00:00.000Z
+        reason: "Node 26.13.1 (Denial of Service). Fixed in 26.15.0 but node:26.15.0-alpine is not yet published on Docker Hub. Bump Dockerfile, .nvmrc, package.json and README to 26.15.0 once it is, then remove this ignore."
