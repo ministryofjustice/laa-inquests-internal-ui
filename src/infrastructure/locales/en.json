@@ -51,6 +51,11 @@
         "GRANT": "Grant",
         "PENDING": "Pending"
       },
+      "previousApplicationAnswer": {
+        "YES": "Yes",
+        "NO": "No",
+        "DONT_KNOW": "Don't know"
+      },
       "inquestOutcome": {
         "ACCIDENT_OR_MISADVENTURE": "Accident or misadventure",
         "ALCOHOL_OR_DRUGS_RELATED": "Alcohol or drugs related",
@@ -318,6 +323,7 @@
         "address": "Address",
         "correspondenceAddress": "Correspondence address",
         "relationshipToDeceased": "Relationship to deceased",
+        "previouslyApplied": "Previously applied for legal aid",
         "lastNameAtBirth": "Last name at birth",
         "previousInquestReference": "Previous inquest reference number",
         "careOfRecipient": "Care of recipient",

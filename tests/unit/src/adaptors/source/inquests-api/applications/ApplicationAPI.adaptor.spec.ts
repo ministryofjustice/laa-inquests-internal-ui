@@ -80,7 +80,7 @@ const expectedApplication: Application = {
       county: "Greater London",
       postcode: "SW1A 1AA",
     },
-    hasAppliedPreviously: false,
+    previousApplicationAnswer: "NO",
     prevApplicationReference: null,
     hasNoFixedAbode: false,
     isClientCorrespondenceRecipient: true,

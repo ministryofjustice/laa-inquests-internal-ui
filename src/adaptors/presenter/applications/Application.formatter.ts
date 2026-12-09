@@ -21,6 +21,16 @@ export function mapClientInvolvementTypeForDisplay(
   return labelForCode("clientRole", clientInvolvementType);
 }
 
+// Undefined when the API sent no answer, so the row is left out
+export function mapPreviousApplicationAnswerForDisplay(
+  answer: string | null | undefined,
+): string | undefined {
+  if (!answer) {
+    return undefined;
+  }
+  return labelForCode("previousApplicationAnswer", answer);
+}
+
 export function mapLevelOfServiceForDisplay(levelOfService: string): string {
   return labelForCode("levelOfService", levelOfService);
 }
