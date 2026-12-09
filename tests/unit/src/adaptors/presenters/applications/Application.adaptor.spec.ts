@@ -90,7 +90,7 @@ describe("Application adaptor", () => {
         county: "Greater London",
         postcode: "SW1A 1AA",
       },
-      hasAppliedPreviously: false,
+      previousApplicationAnswer: "NO",
       prevApplicationReference: null,
       hasNoFixedAbode: false,
       isClientCorrespondenceRecipient: true,
@@ -435,6 +435,76 @@ describe("Application adaptor", () => {
       assert.partialDeepStrictEqual(renderArgs[1], {
         clientHomeAddressDisplay: "No fixed abode",
         clientCorrespondenceAddressDisplay: "Provider office address",
+      });
+    });
+
+    for (const [answer, expected] of [
+      ["YES", "Yes"],
+      ["NO", "No"],
+      ["DONT_KNOW", "Don't know"],
+    ]) {
+      it(`renders ${expected} when the client's previous application answer is ${answer}`, async () => {
+        viewApplicationAdaptorStub.getApplication.resolves({
+          ...application,
+          client: {
+            ...application.client,
+            previousApplicationAnswer: answer,
+          },
+        });
+
+        await applicationAdaptor.renderApplicationPage(
+          requestStub,
+          responseStub,
+          "123",
+        );
+
+        const renderArgs = responseStub.render.getCall(0).args;
+        assert.partialDeepStrictEqual(renderArgs[1], {
+          previousApplicationAnswerDisplay: expected,
+        });
+      });
+    }
+
+    for (const answer of [null, undefined]) {
+      it(`does not render a previous application answer when it is ${String(answer)}`, async () => {
+        viewApplicationAdaptorStub.getApplication.resolves({
+          ...application,
+          client: {
+            ...application.client,
+            previousApplicationAnswer: answer,
+          },
+        });
+
+        await applicationAdaptor.renderApplicationPage(
+          requestStub,
+          responseStub,
+          "123",
+        );
+
+        const renderArgs = responseStub.render.getCall(0).args;
+        const viewModel = renderArgs[1] as unknown as Record<string, unknown>;
+        assert.equal(viewModel.previousApplicationAnswerDisplay, undefined);
+      });
+    }
+
+    it("shows an unrecognised previous application answer as it was stored", async () => {
+      viewApplicationAdaptorStub.getApplication.resolves({
+        ...application,
+        client: {
+          ...application.client,
+          previousApplicationAnswer: "SOMETHING_NEW",
+        },
+      });
+
+      await applicationAdaptor.renderApplicationPage(
+        requestStub,
+        responseStub,
+        "123",
+      );
+
+      const renderArgs = responseStub.render.getCall(0).args;
+      assert.partialDeepStrictEqual(renderArgs[1], {
+        previousApplicationAnswerDisplay: "SOMETHING_NEW",
       });
     });
 

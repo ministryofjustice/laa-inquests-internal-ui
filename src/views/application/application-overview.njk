@@ -200,6 +200,15 @@
             ]) %}
         {% endif %}
 
+        {% if previousApplicationAnswerDisplay %}
+            {% set clientRows = clientRows.concat([
+                {
+                    key: { text: "Previously applied for legal aid" },
+                    value: { text: previousApplicationAnswerDisplay }
+                }
+            ]) %}
+        {% endif %}
+
         {% if application.client.prevApplicationReference %}
             {% set clientRows = clientRows.concat([
                 {

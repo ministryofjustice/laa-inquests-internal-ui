@@ -18,7 +18,7 @@ const ClientSchema = z.object({
   correspondenceAddressSource: z.string(),
   correspondenceAddress: AddressSchema.optional().nullable(),
   homeAddress: AddressSchema.optional().nullable(),
-  hasAppliedPreviously: z.boolean().optional().nullable(),
+  previousApplicationAnswer: z.string().optional().nullable(),
   prevApplicationReference: z.string().optional().nullable(),
   hasNoFixedAbode: z.boolean().optional().nullable(),
   isClientCorrespondenceRecipient: z.boolean().optional().nullable(),

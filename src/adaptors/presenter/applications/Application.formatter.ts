@@ -8,6 +8,7 @@ import {
   CERTIFICATE_TYPES,
   CLIENT_ROLES,
   LEVELS_OF_SERVICE,
+  PREVIOUS_APPLICATION_ANSWERS,
   SCOPE_OF_LIMITATIONS,
 } from "#src/infrastructure/locales/constants.js";
 import type {
@@ -36,6 +37,18 @@ export function mapClientInvolvementTypeForDisplay(
   return (
     (CLIENT_ROLES as Record<string, string>)[clientInvolvementType] ??
     clientInvolvementType
+  );
+}
+
+// Undefined when the API sent no answer, so the row is left out
+export function mapPreviousApplicationAnswerForDisplay(
+  answer: string | null | undefined,
+): string | undefined {
+  if (!answer) {
+    return undefined;
+  }
+  return (
+    (PREVIOUS_APPLICATION_ANSWERS as Record<string, string>)[answer] ?? answer
   );
 }
 

@@ -155,7 +155,7 @@ const fullApplications = [
         county: "Greater London",
         postcode: "SW1A 1AA",
       },
-      hasAppliedPreviously: true,
+      previousApplicationAnswer: "YES",
       prevApplicationReference: "INQ-YYY-099",
       hasNoFixedAbode: false,
       isClientCorrespondenceRecipient: true,
@@ -225,7 +225,7 @@ const fullApplications = [
         county: "Greater London",
         postcode: "SW1A 1AA",
       },
-      hasAppliedPreviously: false,
+      previousApplicationAnswer: "NO",
       prevApplicationReference: null,
       hasNoFixedAbode: false,
       isClientCorrespondenceRecipient: true,
@@ -679,6 +679,8 @@ export const PAYMENT_EXTRACT_CSV =
   "Claim Reference,Firm Account Number,Amount,Paid Date\n" +
   "INQC-0001-0001,1473,1200.00,2025-04-10\n";
 
+const DONT_KNOW_PREVIOUS_APPLICATION_REFERENCE = "INQ-YYY-013";
+
 const duplicateApplicationReferences: Record<string, string[]> = {
   "INQ-YYY-001": ["INQ-YYY-006", "INQ-YYY-010"],
   "INQ-YYY-002": ["INQ-YYY-004"],
@@ -707,6 +709,13 @@ export const applicationHandlers = [
     }
 
     const appToReturn = { ...fullApplication };
+    if (params.id === DONT_KNOW_PREVIOUS_APPLICATION_REFERENCE) {
+      appToReturn.client = {
+        ...appToReturn.client,
+        previousApplicationAnswer: "DONT_KNOW",
+        prevApplicationReference: null,
+      };
+    }
     const matchingSummary = applicationSummaries.find(
       (applicationSummary) => applicationSummary.laa_reference === params.id,
     );
