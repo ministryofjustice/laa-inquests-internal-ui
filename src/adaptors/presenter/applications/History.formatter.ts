@@ -213,7 +213,7 @@ function formatHistoryEventUpdate(
 }
 
 function formatHistoryTimestamp(timestamp: string): string {
-  const hasOffset = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(timestamp);
+  const hasOffset = /(?:Z|[+\-]\d{2}:?\d{2})$/iv.test(timestamp);
   const date = new Date(hasOffset ? timestamp : `${timestamp}Z`);
 
   if (isNaN(date.getTime())) {
