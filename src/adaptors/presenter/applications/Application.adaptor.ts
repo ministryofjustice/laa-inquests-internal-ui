@@ -29,6 +29,7 @@ import {
   getHomeAddressDisplay,
   getCorrespondenceDisplay,
   mapApplication,
+  mapPreviousApplicationAnswerForDisplay,
   mapProceeding,
 } from "#src/adaptors/presenter/applications/Application.formatter.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
@@ -181,6 +182,9 @@ export class ApplicationAdaptor {
       clientCorrespondenceAddressDisplay,
       providerOfficeAddressDisplay,
       careOfRecipientDisplay,
+      previousApplicationAnswerDisplay: mapPreviousApplicationAnswerForDisplay(
+        application.client.previousApplicationAnswer,
+      ),
       claims,
       historyRows,
       historyPagination,

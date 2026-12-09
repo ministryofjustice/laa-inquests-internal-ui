@@ -4,6 +4,7 @@ import {
   PERMISSIONS,
 } from "#src/infrastructure/config/accessControl.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
+import type { Locator } from "@playwright/test";
 import { test, expect } from "../../fixtures/index.js";
 import {
   validateGovPage,
@@ -12,6 +13,16 @@ import {
 } from "../../utils/govuk-validators.js";
 
 const laaReference = "INQ-YYY-001";
+
+const previousApplicationValue = (clientCard: Locator): Locator =>
+  clientCard
+    .locator(".govuk-summary-list__row")
+    .filter({
+      has: clientCard
+        .page()
+        .getByText("Previously applied for legal aid", { exact: true }),
+    })
+    .locator(".govuk-summary-list__value");
 
 test.describe("Application overview page", () => {
   test.beforeEach(async ({ page }) => {
@@ -658,6 +669,7 @@ test.describe("People tab", () => {
       "National Insurance number",
       "Correspondence address",
       "Relationship to deceased",
+      "Previously applied for legal aid",
       "Previous inquest reference number",
     ]);
     await expect(
@@ -666,8 +678,51 @@ test.describe("People tab", () => {
     await expect(
       clientCard.getByText("INQ-YYY-099", { exact: true }),
     ).toBeVisible();
+    await expect(previousApplicationValue(clientCard)).toHaveText("Yes");
 
     await checkAccessibility();
+  });
+
+  test("should show No and no previous reference when the client has not applied before", async ({
+    page,
+  }) => {
+    await page.goto("/applications/INQ-YYY-003/overview");
+    await page.getByRole("tab", { name: "People" }).click();
+
+    const clientCard = page
+      .locator("#people")
+      .locator(".govuk-summary-card")
+      .filter({
+        has: page.locator(".govuk-summary-card__title", { hasText: "Client" }),
+      });
+
+    await expect(previousApplicationValue(clientCard)).toHaveText("No");
+    await expect(
+      clientCard
+        .locator("dt")
+        .getByText("Previous inquest reference number", { exact: true }),
+    ).toHaveCount(0);
+  });
+
+  test("should show Don't know when the client does not know if they applied before", async ({
+    page,
+  }) => {
+    await page.goto("/applications/INQ-YYY-013/overview");
+    await page.getByRole("tab", { name: "People" }).click();
+
+    const clientCard = page
+      .locator("#people")
+      .locator(".govuk-summary-card")
+      .filter({
+        has: page.locator(".govuk-summary-card__title", { hasText: "Client" }),
+      });
+
+    await expect(previousApplicationValue(clientCard)).toHaveText("Don't know");
+    await expect(
+      clientCard
+        .locator("dt")
+        .getByText("Previous inquest reference number", { exact: true }),
+    ).toHaveCount(0);
   });
 
   test("should have the deceased content", async ({ page }) => {

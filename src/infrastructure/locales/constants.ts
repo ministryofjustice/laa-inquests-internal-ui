@@ -36,6 +36,12 @@ export enum CLIENT_ROLES {
   RESPONDENT = "Respondent",
 }
 
+export enum PREVIOUS_APPLICATION_ANSWERS {
+  YES = "Yes",
+  NO = "No",
+  DONT_KNOW = "Don't know",
+}
+
 export enum LEVELS_OF_SERVICE {
   FULL_REPRESENTATION = "Full representation",
 }
