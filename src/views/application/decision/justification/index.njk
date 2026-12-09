@@ -11,7 +11,7 @@
 {% block pageContent %}
 {% if errorSummaries.decisionReason or errorSummaries.decisionJustification %}
   {{ govukErrorSummary({
-    titleText: t('errorSummaryTitle'),
+    titleText: t('common.errorSummaryTitle'),
     errorList: [
       {
           text: errorSummaries.decisionReason.text,
@@ -79,7 +79,7 @@
     errorMessage: errorSummaries.decisionJustification
   }) }}
   {{ govukButton({
-    text: "Continue"
+    text: t('common.continue')
   }) }}
 </form>
 {% endblock pageContent %}

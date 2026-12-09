@@ -8,11 +8,13 @@ import { ClaimAssessmentValidator } from "#src/adaptors/presenter/applications/C
 import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenter/applications/ClaimAssessmentNavigation.helper.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import {
-  CLAIM_DECISION_STATUSES,
-  CLAIM_STATUSES,
+  ASSESS_CLAIM_DECISIONS,
+  CLAIM_STATUS_CODES,
   CLAIM_STATUS_TAG_CLASSES,
   DISPOSITION,
 } from "#src/infrastructure/locales/constants.js";
+import { formatClaimAssessmentView } from "#src/adaptors/presenter/applications/ClaimAssessment.formatter.js";
+import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import type {
   AssessClaimForm,
@@ -31,9 +33,7 @@ import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { completeStepAndRedirect } from "../utils/journeyStepHelper.js";
 import { JOURNEY_TYPES } from "#src/infrastructure/config/journeySequences.js";
 
-const REJECT_DECISION: string = CLAIM_DECISION_STATUSES.REJECT;
-const PAY_IN_FULL_STATUS: string = CLAIM_DECISION_STATUSES.PAY_IN_FULL;
-const REJECTED_STATUS: string = CLAIM_STATUSES.REJECTED;
+const REJECT_DECISION: string = ASSESS_CLAIM_DECISIONS.REJECT;
 
 export class ClaimAssessmentAdaptor {
   private readonly navigationHelper: ClaimAssessmentNavigationHelper;
@@ -101,17 +101,17 @@ export class ClaimAssessmentAdaptor {
       data: { claimStatus },
     } = claimAssessmentViewResult;
     let claimStatusTag = {
-      text: claimStatus,
+      text: labelForCode("claimStatus", claimStatus),
       classes: CLAIM_STATUS_TAG_CLASSES.SUBMITTED,
     };
-    if (claimStatus === PAY_IN_FULL_STATUS) {
+    if (claimStatus === CLAIM_STATUS_CODES.PAY_IN_FULL) {
       claimStatusTag = {
         text: en.pages.claimAssessment.statusTags.payInFull,
         classes: CLAIM_STATUS_TAG_CLASSES.PAY_IN_FULL,
       };
     } else if (
-      claimStatus === REJECT_DECISION ||
-      claimStatus === REJECTED_STATUS
+      claimStatus === CLAIM_STATUS_CODES.REJECT ||
+      claimStatus === CLAIM_STATUS_CODES.REJECTED
     ) {
       claimStatusTag = {
         text: en.pages.claimAssessment.statusTags.rejected,
@@ -129,7 +129,7 @@ export class ClaimAssessmentAdaptor {
         `/applications/${laaReference}/claims/${claimReference}/check-your-answers`,
         `/applications/${laaReference}/overview`,
       ),
-      ...claimAssessmentViewResult.data,
+      ...formatClaimAssessmentView(claimAssessmentViewResult.data),
       claimStatusTag,
       assessClaim,
       rejectionReason,
@@ -310,7 +310,10 @@ export class ClaimAssessmentAdaptor {
 
     res.render("application/claims/rejected/index", {
       laaReference,
-      claimType: claimRejectionViewResult.data.claimType,
+      claimType: labelForCode(
+        "claimType",
+        claimRejectionViewResult.data.claimType,
+      ),
     });
   }
 

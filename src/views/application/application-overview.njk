@@ -16,7 +16,7 @@
 {%- from "moj/components/pagination/macro.njk" import mojPagination -%}
 {% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
-{% set pageTitle = "Application " + application.laaReference %}
+{% set pageTitle = t('pages.applicationOverview.pageTitle', { reference: application.laaReference }) %}
 
 {% set backLink = backUrl %}
 
@@ -36,7 +36,7 @@
       {{ govukNotificationBanner({
         type: "success",
                 attributes: { id: "history-note-success-banner" },
-        titleText: "Success",
+        titleText: t('common.success'),
         html: '<h3 class="govuk-notification-banner__heading">' + t('pages.applicationOverview.history.noteSuccessBanner') + '</h3>'
       }) }}
     {% endif %}
@@ -94,24 +94,24 @@
 
     </div>
     {% set applicationDetailsHtml %}
-        <h2 class="govuk-heading-m">Overview</h2>
+        <h2 class="govuk-heading-m">{{ t('pages.applicationOverview.headings.overview') }}</h2>
         {{ govukSummaryList({
             rows: [
                 {
-                    key: { text: "Application type" },
+                    key: { text: t('pages.applicationOverview.labels.applicationType') },
                     value: { text: application.applicationType }
                 },
                 {
-                    key: { text: "Certificate type" },
+                    key: { text: t('pages.applicationOverview.labels.certificateType') },
                     value: { text: proceeding.certificateType }
                 },
                 {
-                    key: { text: "Merits application" },
+                    key: { text: t('pages.applicationOverview.labels.meritsApplication') },
                     value: { html: meritsDecisionTag(application.overallDecision) }
                 }
             ]
         }) }}
-        <h2 class="govuk-heading-m">Proceeding</h2>
+        <h2 class="govuk-heading-m">{{ t('pages.applicationOverview.headings.proceeding') }}</h2>
         {{ govukSummaryList({
             card: {
                 title: {
@@ -120,40 +120,40 @@
             },
             rows: [
                 {
-                    key: { text: "Client role" },
+                    key: { text: t('pages.applicationOverview.labels.clientRole') },
                     value: { text: proceeding.clientInvolvementType }
                 },
                 {
-                    key: { text: "Level of service" },
+                    key: { text: t('pages.applicationOverview.labels.levelOfService') },
                     value: { text: proceeding.levelOfService }
                 },
                 {
-                    key: { text: "Scope limitation" },
+                    key: { text: t('pages.applicationOverview.labels.scopeLimitation') },
                     value: { text: proceeding.scopeLimitationHeading }
                 },
                 {
-                    key: { text: "Cost limit" },
+                    key: { text: t('pages.applicationOverview.labels.costLimit') },
                     value: { text: proceeding.substantiveCostLimitation }
                 }
             ]
         }) }}
-        <h2 class="govuk-heading-m">Uploaded evidence</h2>
+        <h2 class="govuk-heading-m">{{ t('pages.applicationOverview.headings.uploadedEvidence') }}</h2>
         {{ govukSummaryList({
             card: {
                 title: {
-                    text: "Supporting evidence"
+                    text: t('pages.applicationOverview.cards.supportingEvidence')
                 }
             },
             rows: [
                 {
-                    key: { text: "Coroners letter" },
+                    key: { text: t('pages.applicationOverview.labels.coronersLetter') },
                     value: { html: link("/applications/" ~ (application.laaReference | urlencode) ~ "/coroners-letter", application.coronersLetter.fileName, "govuk-link") }
                 }
             ]
         }) }}
         {% if hasPermission(permissions.MANAGE_APPLICATION) and not isProtectedFinalState %}
         {{ govukButton({
-            text: "Make assessment",
+            text: t('pages.applicationOverview.makeAssessmentButton'),
             href: "/applications/" ~ application.laaReference ~ "/decision"
         }) }}
         {% endif %}
@@ -162,31 +162,31 @@
     {% set peopleHtml %}
         {% set clientRows = [
             {
-                key: { text: "First name" },
+                key: { text: t('pages.applicationOverview.labels.firstName') },
                 value: { text: application.client.clientFirstName }
             },
             {
-                key: { text: "Last name" },
+                key: { text: t('pages.applicationOverview.labels.lastName') },
                 value: { text: application.client.clientLastName }
             },
             {
-                key: { text: "Date of birth" },
+                key: { text: t('pages.applicationOverview.labels.dateOfBirth') },
                 value: { text: application.client.dateOfBirth }
             },
             {
-                key: { text: "National Insurance number" },
+                key: { text: t('pages.applicationOverview.labels.nationalInsuranceNumber') },
                 value: { text: application.client.nationalInsuranceNumber }
             },
             {
-                key: { text: "Address" },
+                key: { text: t('pages.applicationOverview.labels.address') },
                 value: { html: clientHomeAddressDisplay }
             },
             {
-                key: { text: "Correspondence address" },
+                key: { text: t('pages.applicationOverview.labels.correspondenceAddress') },
                 value: { html: clientCorrespondenceAddressDisplay }
             },
             {
-                key: { text: "Relationship to deceased" },
+                key: { text: t('pages.applicationOverview.labels.relationshipToDeceased') },
                 value: { text: application.deceased.clientRelationshipToDeceased }
             }
         ] %}
@@ -194,7 +194,7 @@
         {% if application.client.clientLastNameAtBirth %}
             {% set clientRows = clientRows.concat([
                 {
-                    key: { text: "Last name at birth" },
+                    key: { text: t('pages.applicationOverview.labels.lastNameAtBirth') },
                     value: { text: application.client.clientLastNameAtBirth }
                 }
             ]) %}
@@ -203,7 +203,7 @@
         {% if previousApplicationAnswerDisplay %}
             {% set clientRows = clientRows.concat([
                 {
-                    key: { text: "Previously applied for legal aid" },
+                    key: { text: t('pages.applicationOverview.labels.previouslyApplied') },
                     value: { text: previousApplicationAnswerDisplay }
                 }
             ]) %}
@@ -212,7 +212,7 @@
         {% if application.client.prevApplicationReference %}
             {% set clientRows = clientRows.concat([
                 {
-                    key: { text: "Previous inquest reference number" },
+                    key: { text: t('pages.applicationOverview.labels.previousInquestReference') },
                     value: { text: application.client.prevApplicationReference }
                 }
             ]) %}
@@ -221,7 +221,7 @@
         {% if careOfRecipientDisplay %}
             {% set clientRows = clientRows.concat([
                 {
-                    key: { text: "Care of recipient" },
+                    key: { text: t('pages.applicationOverview.labels.careOfRecipient') },
                     value: { html: careOfRecipientDisplay }
                 }
             ]) %}
@@ -230,7 +230,7 @@
         {{ govukSummaryList({
             card: {
                 title: {
-                    text: "Client"
+                    text: t('pages.applicationOverview.cards.client')
                 }
             },
             rows: clientRows
@@ -238,32 +238,32 @@
         {{ govukSummaryList({
             card: {
                 title: {
-                    text: "Deceased"
+                    text: t('pages.applicationOverview.cards.deceased')
                 }
             },
             rows: [
                 {
-                    key: { text: "First name" },
+                    key: { text: t('pages.applicationOverview.labels.firstName') },
                     value: { text: application.deceased.deceasedFirstName }
                 },
                 {
-                    key: { text: "Last name" },
+                    key: { text: t('pages.applicationOverview.labels.lastName') },
                     value: { text: application.deceased.deceasedLastName }
                 },
                 {
-                    key: { text: "Date of death" },
+                    key: { text: t('pages.applicationOverview.labels.dateOfDeath') },
                     value: { text: application.deceased.deceasedDateOfDeath }
                 },
                 {
-                    key: { text: "Date of birth" },
+                    key: { text: t('pages.applicationOverview.labels.dateOfBirth') },
                     value: { text: application.deceased.deceasedDateOfBirth }
                 },
                 {
-                    key: { text: "Coroner's reference" },
+                    key: { text: t('pages.applicationOverview.labels.coronersReference') },
                     value: { text: application.deceased.coronersReference }
                 },
                 {
-                    key: { text: "Additional inquest info" },
+                    key: { text: t('pages.applicationOverview.labels.additionalInquestInfo') },
                     value: { text: application.deceased.furtherInformation }
                 }
             ]
@@ -271,24 +271,24 @@
         {{ govukSummaryList({
             card: {
                 title: {
-                    text: "Provider"
+                    text: t('pages.applicationOverview.cards.provider')
                 }
             },
             rows: [
                 {
-                    key: { text: "Firm name" },
+                    key: { text: t('pages.applicationOverview.labels.firmName') },
                     value: { text: application.provider.firmName }
                 },
                 {
-                    key: { text: "Account number" },
+                    key: { text: t('pages.applicationOverview.labels.accountNumber') },
                     value: { text: application.provider.accountNumber }
                 },
                 {
-                    key: { text: "Office address" },
+                    key: { text: t('pages.applicationOverview.labels.officeAddress') },
                     value: { html: providerOfficeAddressDisplay }
                 },
                 {
-                    key: { text: "Email address" },
+                    key: { text: t('pages.applicationOverview.labels.emailAddress') },
                     value: { text: application.provider.emailAddress }
                 }
             ]
@@ -300,13 +300,13 @@
         {{ govukSummaryList({
             card: {
                 title: {
-                    text: "Interested parties"
+                    text: t('pages.applicationOverview.cards.interestedParties')
                 },
                 actions: {
                   items: [
                     {
                       href: "/applications/" ~ application.laaReference ~ "/public-authorities",
-                      text: "Change"
+                      text: t('common.change')
                     }
                   ]
                 } if application.overallDecision == "GRANTED" and hasPermission(permissions.MANAGE_APPLICATION)
@@ -314,7 +314,7 @@
             rows: publicBodyRows
         }) }}
         {{ govukButton({
-            text: "Make assessment",
+            text: t('pages.applicationOverview.makeAssessmentButton'),
             href: "/applications/" ~ application.laaReference ~ "/decision"
         }) if hasPermission(permissions.MANAGE_APPLICATION) and not isProtectedFinalState }}
     {% endset %}
@@ -433,17 +433,17 @@
     {% set tabItems = 
         [
             {
-                label: "Application details",
+                label: t('pages.applicationOverview.tabs.applicationDetails'),
                 id: "application-details",
                 panel: { html: applicationDetailsHtml }
             },
             {
-                label: "People",
+                label: t('pages.applicationOverview.tabs.people'),
                 id: "people",
                 panel: { html: peopleHtml }
             },
             {
-                label: "History",
+                label: t('pages.applicationOverview.tabs.history'),
                 id: "history",
                 panel: { html: historyHtml }
             }

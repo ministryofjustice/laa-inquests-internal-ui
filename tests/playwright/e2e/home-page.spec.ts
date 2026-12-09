@@ -1,11 +1,16 @@
 import { test, expect } from "../fixtures/index.js";
 import { validateMojHeader } from "#tests/playwright/utils/govuk-validators.js";
 import { CASEWORKER_DISPLAY_NAME } from "#tests/playwright/constants/Caseworker.js";
+import { copy, copyGroup } from "#tests/playwright/utils/copy.js";
 import {
   INTERNAL_CASEWORKER_ROLES,
   PERMISSIONS,
   PERMISSION_ROLE_MAP,
 } from "#src/infrastructure/config/accessControl.js";
+
+const applicationsOption = copyGroup("pages.home.options.applications");
+const claimsOption = copyGroup("pages.home.options.claims");
+const reportsOption = copyGroup("pages.home.options.reports");
 
 test.describe("Home page", () => {
   test.beforeEach(async ({ page }) => {
@@ -43,7 +48,7 @@ test.describe("Home page", () => {
   }) => {
     await page
       .getByRole("link", {
-        name: "Find an application or certificate",
+        name: applicationsOption.heading,
       })
       .click();
 
@@ -59,7 +64,7 @@ test.describe("Home page", () => {
     await expect(page).toHaveURL("/");
     await expect(
       page.getByRole("heading", {
-        name: "What do you need to do?",
+        name: copy("pages.home.title"),
       }),
     ).toBeVisible();
   });
@@ -158,17 +163,38 @@ test.describe("Home page", () => {
     await expect(navLinks.nth(0)).toHaveText("Sign out");
   });
 
+  test("should display the introduction and the description of each option", async ({
+    page,
+  }) => {
+    await expect(page.getByText(copy("pages.home.intro"))).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: applicationsOption.ariaLabel }),
+    ).toContainText(applicationsOption.description);
+    await expect(
+      page.getByRole("region", { name: claimsOption.ariaLabel }),
+    ).toContainText(claimsOption.description);
+    await expect(
+      page.getByRole("region", { name: reportsOption.ariaLabel }),
+    ).toContainText(reportsOption.description);
+  });
+
+  test("should have no accessibility violations", async ({
+    checkAccessibility,
+  }) => {
+    await checkAccessibility();
+  });
+
   test("should have the correct panel for applications", async ({ page }) => {
     const applicationsPanel = page.getByRole("region", {
-      name: "Applications",
+      name: applicationsOption.ariaLabel,
     });
     await expect(applicationsPanel).toBeVisible();
     const applicationsPanelHeading = applicationsPanel.getByRole("heading", {
-      name: "Find an application or certificate",
+      name: applicationsOption.heading,
     });
     await expect(applicationsPanelHeading).toBeVisible();
     const applicationsPanelLink = applicationsPanelHeading.getByRole("link", {
-      name: "Find an application or certificate",
+      name: applicationsOption.heading,
     });
     await expect(applicationsPanelLink).toHaveAttribute(
       "href",
@@ -178,30 +204,30 @@ test.describe("Home page", () => {
 
   test("should have the correct panel for claims", async ({ page }) => {
     const claimsPanel = page.getByRole("region", {
-      name: "Claims",
+      name: claimsOption.ariaLabel,
     });
     await expect(claimsPanel).toBeVisible();
     const claimsPanelHeading = claimsPanel.getByRole("heading", {
-      name: "Find a claim",
+      name: claimsOption.heading,
     });
     await expect(claimsPanelHeading).toBeVisible();
     const claimsPanelLink = claimsPanelHeading.getByRole("link", {
-      name: "Find a claim",
+      name: claimsOption.heading,
     });
     await expect(claimsPanelLink).toHaveAttribute("href", "/claims/search");
   });
 
   test("should have the correct panel for reports", async ({ page }) => {
     const reportsPanel = page.getByRole("region", {
-      name: "Reports",
+      name: reportsOption.ariaLabel,
     });
     await expect(reportsPanel).toBeVisible();
     const reportsPanelHeading = reportsPanel.getByRole("heading", {
-      name: "Download reports",
+      name: reportsOption.heading,
     });
     await expect(reportsPanelHeading).toBeVisible();
     const reportsPanelLink = reportsPanelHeading.getByRole("link", {
-      name: "Download reports",
+      name: reportsOption.heading,
     });
     await expect(reportsPanelLink).toHaveAttribute("href", "/reports");
   });
@@ -243,7 +269,7 @@ test.describe("Home page", () => {
         await page.goto(`/auth/test-login?overrideRoles=${role}`);
         await page.goto("/");
         const applicationsPanel = page.getByRole("region", {
-          name: "Applications",
+          name: applicationsOption.ariaLabel,
         });
         await expect(applicationsPanel).toBeVisible();
       }
@@ -260,7 +286,7 @@ test.describe("Home page", () => {
         await page.goto(`/auth/test-login?overrideRoles=${role}`);
         await page.goto("/");
         const applicationsPanel = page.getByRole("region", {
-          name: "Applications",
+          name: applicationsOption.ariaLabel,
         });
         await expect(applicationsPanel).not.toBeVisible();
       }
@@ -274,7 +300,7 @@ test.describe("Home page", () => {
         await page.goto(`/auth/test-login?overrideRoles=${role}`);
         await page.goto("/");
         const claimsPanel = page.getByRole("region", {
-          name: "Claims",
+          name: claimsOption.ariaLabel,
         });
         await expect(claimsPanel).toBeVisible();
       }
@@ -291,7 +317,7 @@ test.describe("Home page", () => {
         await page.goto(`/auth/test-login?overrideRoles=${role}`);
         await page.goto("/");
         const claimsPanel = page.getByRole("region", {
-          name: "Claims",
+          name: claimsOption.ariaLabel,
         });
         await expect(claimsPanel).not.toBeVisible();
       }
@@ -305,7 +331,7 @@ test.describe("Home page", () => {
         await page.goto(`/auth/test-login?overrideRoles=${role}`);
         await page.goto("/");
         const reportsPanel = page.getByRole("region", {
-          name: "Reports",
+          name: reportsOption.ariaLabel,
         });
         await expect(reportsPanel).toBeVisible();
       }
@@ -322,7 +348,7 @@ test.describe("Home page", () => {
         await page.goto(`/auth/test-login?overrideRoles=${role}`);
         await page.goto("/");
         const reportsPanel = page.getByRole("region", {
-          name: "Reports",
+          name: reportsOption.ariaLabel,
         });
         await expect(reportsPanel).not.toBeVisible();
       }

@@ -20,53 +20,18 @@ export const MAX_DATE_DAY_LENGTH = 2;
 export const MAX_DATE_MONTH_LENGTH = 2;
 export const MAX_DATE_YEAR_LENGTH = 4;
 
-export enum APPLICATION_TYPES {
-  INITIAL = "Initial application",
-}
+export const CLAIM_TYPE_CODES: readonly string[] = [
+  "PAYMENT_ON_ACCOUNT",
+  "FINAL_BILL",
+  "NIL_BILL",
+];
 
-export enum APPLICATION_STATUSES {
-  LIVE = "Live",
-}
-
-export enum CERTIFICATE_TYPES {
-  SUBSTANTIVE = "Substantive",
-}
-
-export enum CLIENT_ROLES {
-  RESPONDENT = "Respondent",
-}
-
-export enum PREVIOUS_APPLICATION_ANSWERS {
-  YES = "Yes",
-  NO = "No",
-  DONT_KNOW = "Don't know",
-}
-
-export enum LEVELS_OF_SERVICE {
-  FULL_REPRESENTATION = "Full representation",
-}
-
-export enum SCOPE_OF_LIMITATIONS {
-  FINAL_HEARING = "Final hearing",
-}
-
-export enum CATEGORIES_OF_LAW {
-  INQUESTS = "Inquests",
-}
-
-export enum CLAIM_TYPES {
-  PAYMENT_ON_ACCOUNT = "Payment on account",
-  FINAL_BILL = "Final bill",
-  NIL_BILL = "Nil bill",
-}
-
-export enum CLAIM_STATUSES {
-  SUBMITTED = "Submitted",
-  ACCEPTED = "Accepted",
-  PAY_IN_FULL = "Pay in full",
-  REJECTED = "Rejected",
-  REJECTED_WITH_AMENDMENT = "Rejected with amendment",
-}
+export const CLAIM_STATUS_CODES = {
+  SUBMITTED: "SUBMITTED",
+  PAY_IN_FULL: "PAY_IN_FULL",
+  REJECTED: "REJECTED",
+  REJECT: "REJECT",
+} as const;
 
 export const CLAIM_STATUS_TAG_CLASSES = {
   SUBMITTED: "govuk-tag--blue",
@@ -74,25 +39,11 @@ export const CLAIM_STATUS_TAG_CLASSES = {
   REJECTED: "govuk-tag--red",
 };
 
-export enum CLAIM_DECISION_STATUSES {
-  REJECT = "Reject",
-  GRANT = "Grant",
-  PAY_IN_FULL = "Pay in full",
-  PENDING = "Pending",
-}
-
-export enum INQUEST_OUTCOMES {
-  ACCIDENT_OR_MISADVENTURE = "Accident or misadventure",
-  ALCOHOL_OR_DRUGS_RELATED = "Alcohol or drugs related",
-  INDUSTRIAL_DISEASE = "Industrial disease",
-  NARRATIVE_CONCLUSION = "Narrative conclusion",
-  NATURAL_CAUSES = "Natural causes",
-  OPEN_CONCLUSION = "Open conclusion",
-  ROAD_TRAFFIC_COLLISION = "Road traffic collision",
-  STILLBIRTH = "Stillbirth",
-  SUICIDE = "Suicide",
-  UNLAWFUL_OR_LAWFUL_KILLING = "Unlawful or lawful killing",
-}
+// Values posted by the claim assessment radios. They are codes, not text shown to users.
+export const ASSESS_CLAIM_DECISIONS = {
+  PAY_IN_FULL: "Pay in full",
+  REJECT: "Reject",
+} as const;
 
 export const PAYABLE_CLAIM_STATUSES = ["ACCEPTED", "PAY_IN_FULL"];
 

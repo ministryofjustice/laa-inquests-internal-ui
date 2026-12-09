@@ -11,10 +11,7 @@ import type {
   ApplicationSummary,
   Certificate,
 } from "#src/adaptors/models/application.types.js";
-import {
-  APPLICATION_STATUSES,
-  GRANTED_DECISION,
-} from "#src/infrastructure/locales/constants.js";
+import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";
 import {
   logger,
   runWithLoggingContext,
@@ -36,7 +33,7 @@ const expectedApplication: Application = {
   laaReference: "1",
   createdAt: "2026-05-18T15:49:07.455255",
   updatedAt: "2026-05-18T15:49:07.455279",
-  status: APPLICATION_STATUSES.LIVE,
+  status: LIVE_STATUS,
   usedDelegatedFunctions: true,
   applicationType: "INITIAL",
   autoGrant: true,
@@ -141,7 +138,7 @@ const expectedCertificate: Certificate = {
   guardianName: "Not applicable",
   guardianAddress: "Not applicable",
   certificateType: "SUBSTANTIVE",
-  status: APPLICATION_STATUSES.LIVE,
+  status: LIVE_STATUS,
   effectiveDate: "2026-05-21",
   endDate: "Not applicable",
   reinstatementDate: "Not applicable",
@@ -151,7 +148,7 @@ const expectedCertificate: Certificate = {
   proceedingName: "Description of proceeding",
   proceedingDescription: "Description of proceeding",
   categoryOfLaw: "INQUESTS",
-  currentProceedingStatus: APPLICATION_STATUSES.LIVE,
+  currentProceedingStatus: LIVE_STATUS,
   dateWorkCanCommence: "2026-05-21",
   proceedingEndDate: "Not applicable",
   clientInvolvementType: "Applicant",
@@ -239,13 +236,13 @@ describe("Test Application API Adaptor", () => {
       {
         laaReference: "1",
         createdAt: "2026-05-18T15:49:07.455255",
-        status: APPLICATION_STATUSES.LIVE,
+        status: LIVE_STATUS,
         overallDecision: "SUBMITTED",
       },
       {
         laaReference: "2",
         createdAt: "2026-05-19T15:49:07.455255",
-        status: APPLICATION_STATUSES.LIVE,
+        status: LIVE_STATUS,
         overallDecision: GRANTED_DECISION,
       },
     ]);

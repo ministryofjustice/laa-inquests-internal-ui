@@ -1,4 +1,5 @@
 import { HISTORY_ITEMS_PER_PAGE } from "#src/infrastructure/locales/constants.js";
+import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 
 type HistoryRow = Array<{ text?: string; html?: string }>;
 
@@ -61,18 +62,24 @@ export function buildHistoryPagination(
 
   const previousPageLink =
     currentPage > 1
-      ? buildHistoryPaginationLink(currentPage - 1, "Previous")
+      ? buildHistoryPaginationLink(
+          currentPage - 1,
+          t("pages.applicationOverview.history.paginationPrevious"),
+        )
       : undefined;
   const nextPageLink =
     currentPage < totalPages
-      ? buildHistoryPaginationLink(currentPage + 1, "Next")
+      ? buildHistoryPaginationLink(
+          currentPage + 1,
+          t("pages.applicationOverview.history.paginationNext"),
+        )
       : undefined;
 
   const results: HistoryPaginationResults = {
     count: historyRows.length,
     from: HISTORY_ITEMS_PER_PAGE * (currentPage - 1) + 1,
     to: Math.min(HISTORY_ITEMS_PER_PAGE * currentPage, historyRows.length),
-    text: "results",
+    text: t("pages.applicationOverview.history.paginationResults"),
   };
 
   return {

@@ -5,10 +5,7 @@ import type { Request, Response } from "express";
 import { ApplicationAdaptor } from "#src/adaptors/presenter/applications/Application.adaptor.js";
 import type { ApplicationPort } from "#src/ports/inquests-api/applications/ApplicationAPI/ApplicationAPI.port.js";
 import type { ClaimsPort } from "#src/ports/inquests-api/claims/ClaimsAPI/ClaimsAPI.port.js";
-import {
-  APPLICATION_STATUSES,
-  GRANTED_DECISION,
-} from "#src/infrastructure/locales/constants.js";
+import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { BuildCertificateViewUseCase } from "#src/use-cases/applications/overview/BuildCertificateView.useCase.js";
 import { BuildApplicationClaimsViewUseCase } from "#src/use-cases/applications/claims/BuildApplicationClaimsView.useCase.js";
@@ -21,6 +18,8 @@ import { AddHistoryNoteUseCase } from "#src/use-cases/applications/history/AddHi
 import { AddHistoryNoteValidator } from "#src/adaptors/presenter/applications/AddHistoryNote.validator.js";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 import {
   INTERNAL_CASEWORKER_ROLES,
   PERMISSION_ROLE_MAP,
@@ -28,6 +27,10 @@ import {
 } from "#src/infrastructure/config/accessControl.js";
 
 describe("Application adaptor", () => {
+  before(() => {
+    initializeI18nextSync();
+  });
+
   let applicationAdaptor: ApplicationAdaptor;
   let responseStub: StubbedInstance<Response>;
   let requestStub: StubbedInstance<Request>;
@@ -43,7 +46,7 @@ describe("Application adaptor", () => {
     laaReference: "123",
     createdAt: "2026-05-21T08:46:36.793278",
     updatedAt: "2026-05-21T08:46:36.793294",
-    status: APPLICATION_STATUSES.LIVE,
+    status: "LIVE",
     usedDelegatedFunctions: true,
     applicationType: "INITIAL",
     autoGrant: true,
@@ -133,7 +136,7 @@ describe("Application adaptor", () => {
     guardianName: "Not applicable",
     guardianAddress: "Not applicable",
     certificateType: "SUBSTANTIVE",
-    status: APPLICATION_STATUSES.LIVE,
+    status: "LIVE",
     effectiveDate: "2025-09-05",
     endDate: "Not applicable",
     reinstatementDate: "Not applicable",
@@ -143,7 +146,7 @@ describe("Application adaptor", () => {
     proceedingName: "Description of proceeding",
     proceedingDescription: "Description of proceeding",
     categoryOfLaw: "INQUESTS",
-    currentProceedingStatus: APPLICATION_STATUSES.LIVE,
+    currentProceedingStatus: "LIVE",
     dateWorkCanCommence: "2025-09-05",
     proceedingEndDate: "Not applicable",
     clientInvolvementType: "Applicant",
@@ -245,13 +248,15 @@ describe("Application adaptor", () => {
       assert.partialDeepStrictEqual(renderArgs[1], {
         application: {
           laaReference: "123",
-          applicationType: "Initial application",
+          applicationType: copy("common.codes.applicationType.INITIAL"),
         },
         proceeding: {
           proceedingName: "An individual has died in police custody",
-          certificateType: "Substantive",
-          clientInvolvementType: "Respondent",
-          levelOfService: "Full representation",
+          certificateType: copy("common.codes.certificateType.SUBSTANTIVE"),
+          clientInvolvementType: copy("common.codes.clientRole.RESPONDENT"),
+          levelOfService: copy(
+            "common.codes.levelOfService.FULL_REPRESENTATION",
+          ),
           substantiveCostLimitation: "£10,000",
         },
         backUrl: "/",
@@ -378,7 +383,9 @@ describe("Application adaptor", () => {
 
       const renderArgs = responseStub.render.getCall(0).args;
       assert.partialDeepStrictEqual(renderArgs[1], {
-        clientCorrespondenceAddressDisplay: "Provider office address",
+        clientCorrespondenceAddressDisplay: copy(
+          "pages.applicationOverview.address.providerOfficeAddress",
+        ),
       });
     });
 
@@ -433,16 +440,17 @@ describe("Application adaptor", () => {
 
       const renderArgs = responseStub.render.getCall(0).args;
       assert.partialDeepStrictEqual(renderArgs[1], {
-        clientHomeAddressDisplay: "No fixed abode",
-        clientCorrespondenceAddressDisplay: "Provider office address",
+        clientHomeAddressDisplay: copy(
+          "pages.applicationOverview.address.noFixedAbode",
+        ),
+        clientCorrespondenceAddressDisplay: copy(
+          "pages.applicationOverview.address.providerOfficeAddress",
+        ),
       });
     });
 
-    for (const [answer, expected] of [
-      ["YES", "Yes"],
-      ["NO", "No"],
-      ["DONT_KNOW", "Don't know"],
-    ]) {
+    for (const answer of ["YES", "NO", "DONT_KNOW"]) {
+      const expected = copy(`common.codes.previousApplicationAnswer.${answer}`);
       it(`renders ${expected} when the client's previous application answer is ${answer}`, async () => {
         viewApplicationAdaptorStub.getApplication.resolves({
           ...application,
@@ -682,12 +690,12 @@ describe("Application adaptor", () => {
             {
               date: "10 August 2026",
               total: "£1,200",
-              status: "Submitted",
+              status: copy("common.codes.claimStatus.SUBMITTED"),
               statusTag: {
-                text: "Submitted",
+                text: copy("common.codes.claimStatus.SUBMITTED"),
                 classes: "govuk-tag--blue",
               },
-              claimType: "Payment on account",
+              claimType: copy("common.codes.claimType.PAYMENT_ON_ACCOUNT"),
               href: "/applications/123/claims/INQC-0010-0010",
             },
           ],
@@ -695,23 +703,23 @@ describe("Application adaptor", () => {
             {
               date: "01 July 2026",
               total: "£2,000",
-              status: "Pay in full",
+              status: copy("common.codes.claimStatus.PAY_IN_FULL"),
               statusTag: {
-                text: "Pay in full",
+                text: copy("common.codes.claimStatus.PAY_IN_FULL"),
                 classes: "govuk-tag--green",
               },
-              claimType: "Payment on account",
+              claimType: copy("common.codes.claimType.PAYMENT_ON_ACCOUNT"),
               href: "/applications/123/claims/INQC-0020-0020",
             },
             {
               date: "10 August 2026",
               total: "£1,200",
-              status: "Rejected",
+              status: copy("common.codes.claimStatus.REJECTED"),
               statusTag: {
-                text: "Rejected",
+                text: copy("common.codes.claimStatus.REJECTED"),
                 classes: "govuk-tag--red",
               },
-              claimType: "Payment on account",
+              claimType: copy("common.codes.claimType.PAYMENT_ON_ACCOUNT"),
               href: "/applications/123/claims/INQC-0017-0017",
             },
           ],
@@ -985,7 +993,7 @@ describe("Application adaptor", () => {
       assert.equal(historyRows.length, 1);
       assert.equal(
         historyRows[0][2].html,
-        "<strong>Application received</strong>",
+        `<strong>${copy("pages.applicationOverview.history.events.applicationReceived")}</strong>`,
       );
     });
 
@@ -1013,7 +1021,7 @@ describe("Application adaptor", () => {
       >;
       assert.equal(
         historyRows[0][2].html,
-        '<strong>Certificate created</strong><br /><a href="/applications/1/certificate">View certificate</a>',
+        `<strong>${copy("pages.applicationOverview.history.events.certificateCreated")}</strong><br /><a href="/applications/1/certificate">${copy("pages.applicationOverview.details.viewCertificate")}</a>`,
       );
     });
 
@@ -1044,7 +1052,7 @@ describe("Application adaptor", () => {
       >;
       assert.equal(
         historyRows[0][2].html,
-        "<strong>Interested parties updated from Cabinet Office to Cabinet Office, Ministry of Justice</strong>",
+        `<strong>${copy("pages.applicationOverview.history.events.interestedPartiesUpdated", { oldPublicBodies: "Cabinet Office", newPublicBodies: "Cabinet Office, Ministry of Justice" })}</strong>`,
       );
     });
 
@@ -1215,7 +1223,7 @@ describe("Application adaptor", () => {
       >;
       assert.equal(
         historyRows[0][2].html,
-        "<strong>This update cannot be displayed due to an error.</strong>",
+        `<strong>${copy("pages.applicationOverview.history.events.formatError")}</strong>`,
       );
     });
 
@@ -1289,7 +1297,7 @@ describe("Application adaptor", () => {
       assert.equal(historyRows.length, 3);
       assert.equal(
         historyRows[0][2].html,
-        "<strong>Application received</strong>",
+        `<strong>${copy("pages.applicationOverview.history.events.applicationReceived")}</strong>`,
       );
       assert.equal(
         historyRows[1][2].html,
@@ -1297,7 +1305,7 @@ describe("Application adaptor", () => {
       );
       assert.equal(
         historyRows[2][2].html,
-        '<strong>Certificate created</strong><br /><a href="/applications/1/certificate">View certificate</a>',
+        `<strong>${copy("pages.applicationOverview.history.events.certificateCreated")}</strong><br /><a href="/applications/1/certificate">${copy("pages.applicationOverview.details.viewCertificate")}</a>`,
       );
     });
 

@@ -14,6 +14,7 @@ import {
   mapLevelOfServiceForDisplay,
   mapScopeLimitationHeadingForDisplay,
   mapCategoryOfLawForDisplay,
+  mapApplicationStatusForDisplay,
 } from "#src/adaptors/presenter/applications/Application.formatter.js";
 
 export class CertificateAdaptor {
@@ -97,6 +98,10 @@ export class CertificateAdaptor {
       ),
       costLimitation: formatCurrency(data.costLimitation),
       costLimitationEffectiveDate: formatDate(data.costLimitationEffectiveDate),
+      status: mapApplicationStatusForDisplay(data.status),
+      currentProceedingStatus: mapApplicationStatusForDisplay(
+        data.currentProceedingStatus,
+      ),
       certificateType: mapCertificateTypeForDisplay(data.certificateType),
       categoryOfLaw: mapCategoryOfLawForDisplay(data.categoryOfLaw),
       levelOfService: mapLevelOfServiceForDisplay(data.levelOfService),

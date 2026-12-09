@@ -1,5 +1,9 @@
 import { validateGovPage } from "#tests/playwright/utils/govuk-validators.js";
+import { copy, copyGroup } from "#tests/playwright/utils/copy.js";
 import { test, expect } from "../../fixtures/index.js";
+
+const searchCopy = copyGroup("pages.applicationSearch");
+const errorCopy = copyGroup("pages.applicationSearch.error");
 
 test.describe("Application Search", () => {
   test.beforeEach(async ({ page }) => {
@@ -11,11 +15,13 @@ test.describe("Application Search", () => {
     checkAccessibility,
   }) => {
     await expect(page).toHaveTitle(
-      "Search for Application – Manage inquest legal aid – GOV.UK",
+      `${searchCopy.pageTitle} – Manage inquest legal aid – GOV.UK`,
     );
 
-    const headerText = "Search for an application or certificate";
-    await validateGovPage(page, { headerText: headerText, backUrl: "/" });
+    await validateGovPage(page, {
+      headerText: searchCopy.pageHeading,
+      backUrl: "/",
+    });
 
     await checkAccessibility();
   });
@@ -24,15 +30,21 @@ test.describe("Application Search", () => {
     const form = page.getByTestId("application-search-form");
 
     await expect(form).toBeVisible();
-    await expect(form.getByLabel("Enter a legal aid reference")).toBeVisible();
-    await expect(page.getByText("For example: INQ-Y68-B7G")).toBeVisible();
+    await expect(
+      form.getByLabel(searchCopy.legalAidReferenceLabel),
+    ).toBeVisible();
+    await expect(
+      page.getByText(searchCopy.legalAidReferenceHint),
+    ).toBeVisible();
   });
 
   test("renders continue button to the right of the input", async ({
     page,
   }) => {
     const form = page.getByTestId("application-search-form");
-    const continueButton = form.getByRole("button", { name: "Continue" });
+    const continueButton = form.getByRole("button", {
+      name: copy("common.continue"),
+    });
 
     await expect(continueButton).toBeVisible();
     await expect(continueButton).toHaveAttribute("type", "submit");
@@ -42,10 +54,12 @@ test.describe("Application Search", () => {
     page,
   }) => {
     const form = page.getByTestId("application-search-form");
-    const input = form.getByLabel("Enter a legal aid reference");
+    const input = form.getByLabel(searchCopy.legalAidReferenceLabel);
 
     await input.fill("INQ-REA-ELW");
-    const continueButton = form.getByRole("button", { name: "Continue" });
+    const continueButton = form.getByRole("button", {
+      name: copy("common.continue"),
+    });
 
     await continueButton.click();
 
@@ -56,11 +70,13 @@ test.describe("Application Search", () => {
 
   test("displays error message for invalid reference", async ({ page }) => {
     const form = page.getByTestId("application-search-form");
-    const input = form.getByLabel("Enter a legal aid reference");
+    const input = form.getByLabel(searchCopy.legalAidReferenceLabel);
 
     await input.fill("INQ-REA-ELzd");
 
-    const continueButton = form.getByRole("button", { name: "Continue" });
+    const continueButton = form.getByRole("button", {
+      name: copy("common.continue"),
+    });
 
     await continueButton.click();
 
@@ -70,16 +86,21 @@ test.describe("Application Search", () => {
       "href",
       "#application-reference",
     );
-    await expect(form.locator(".govuk-error-message")).toBeVisible();
+    await expect(errorSummary).toContainText(errorCopy.format);
+    await expect(form.locator(".govuk-error-message")).toContainText(
+      errorCopy.format,
+    );
   });
 
   test("displays error message for missing reference", async ({ page }) => {
     const form = page.getByTestId("application-search-form");
-    const input = form.getByLabel("Enter a legal aid reference");
+    const input = form.getByLabel(searchCopy.legalAidReferenceLabel);
 
     await input.fill("");
 
-    const continueButton = form.getByRole("button", { name: "Continue" });
+    const continueButton = form.getByRole("button", {
+      name: copy("common.continue"),
+    });
 
     await continueButton.click();
 
@@ -89,6 +110,20 @@ test.describe("Application Search", () => {
       "href",
       "#application-reference",
     );
-    await expect(form.locator(".govuk-error-message")).toBeVisible();
+    await expect(errorSummary).toContainText(errorCopy.required);
+    await expect(form.locator(".govuk-error-message")).toContainText(
+      errorCopy.required,
+    );
+  });
+
+  test("has no accessibility violations when showing a validation error", async ({
+    page,
+    checkAccessibility,
+  }) => {
+    const form = page.getByTestId("application-search-form");
+    await form.getByRole("button", { name: copy("common.continue") }).click();
+
+    await expect(page.locator(".govuk-error-summary")).toBeVisible();
+    await checkAccessibility();
   });
 });

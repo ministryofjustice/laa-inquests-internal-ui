@@ -1,5 +1,6 @@
 import { strict as assert } from "assert";
 import { test, expect } from "../fixtures/index.js";
+import { copy, cookieBannerTitle } from "#tests/playwright/utils/copy.js";
 
 const COOKIE_PREFERENCE_LIFETIME_SECONDS = 365 * 24 * 60 * 60;
 const MILLISECONDS_IN_A_SECOND = 1000;
@@ -19,14 +20,11 @@ test.describe("Cookies banner", () => {
     await page.goto("/");
 
     const banner = page.getByRole("region", {
-      name: "Cookies on manage inquest legal aid",
+      name: cookieBannerTitle(),
     });
 
     await expect(banner).toBeVisible();
-    await expect(banner).toHaveAttribute(
-      "aria-label",
-      "Cookies on manage inquest legal aid",
-    );
+    await expect(banner).toHaveAttribute("aria-label", cookieBannerTitle());
     await expect(
       banner.getByText(
         "We use some essential cookies to make this service work.",
@@ -78,7 +76,7 @@ test.describe("Cookies banner", () => {
       await page.getByRole("button", { name: buttonName }).click();
       await expect(
         page.getByRole("region", {
-          name: "Cookies on manage inquest legal aid",
+          name: cookieBannerTitle(),
         }),
       ).toContainText(`You've ${outcome} additional cookies.`);
 
@@ -107,7 +105,7 @@ test.describe("Cookies banner", () => {
         expect(await newContext.cookies()).toEqual([policy]);
         const newPage = await newContext.newPage();
         const banner = newPage.getByRole("region", {
-          name: "Cookies on manage inquest legal aid",
+          name: cookieBannerTitle(),
         });
 
         await newPage.goto("/auth/test-login");
@@ -195,12 +193,12 @@ test.describe("Cookies banner", () => {
       await expect(page).toHaveURL("/");
       await expect(
         page.getByRole("heading", {
-          name: "What do you need to do?",
+          name: copy("pages.home.title"),
           level: 1,
         }),
       ).toBeVisible();
       const banner = page.getByRole("region", {
-        name: "Cookies on manage inquest legal aid",
+        name: cookieBannerTitle(),
       });
       await expect(banner).toBeHidden();
       expect(
@@ -235,7 +233,7 @@ test.describe("Cookies banner", () => {
 
       await page.goto("/reports");
       const banner = page.getByRole("region", {
-        name: "Cookies on manage inquest legal aid",
+        name: cookieBannerTitle(),
       });
       await expect(
         banner.getByRole("button", { name: "Accept additional cookies" }),
@@ -283,7 +281,7 @@ test.describe("Cookies banner", () => {
 
       await page.goto("/reports");
       const banner = page.getByRole("region", {
-        name: "Cookies on manage inquest legal aid",
+        name: cookieBannerTitle(),
       });
       await expect(
         banner.getByRole("button", { name: buttonName }),
@@ -317,7 +315,7 @@ test.describe("Cookies banner", () => {
       await page.getByRole("button", { name: buttonName }).click();
 
       const banner = page.getByRole("region", {
-        name: "Cookies on manage inquest legal aid",
+        name: cookieBannerTitle(),
       });
       await expect(page).toHaveURL("/reports");
       await expect(banner).toBeVisible();
@@ -361,7 +359,7 @@ test.describe("Cookies banner", () => {
 
       await page
         .getByRole("region", {
-          name: "Cookies on manage inquest legal aid",
+          name: cookieBannerTitle(),
         })
         .getByRole("link", { name: "change your cookie settings" })
         .click();
@@ -390,7 +388,7 @@ test.describe("Cookies banner", () => {
         .inputValue();
 
       const banner = page.getByRole("region", {
-        name: "Cookies on manage inquest legal aid",
+        name: cookieBannerTitle(),
       });
 
       await banner.getByRole("button", { name: buttonName }).click();

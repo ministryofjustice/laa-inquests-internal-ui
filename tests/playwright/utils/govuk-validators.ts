@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import type { Locator, Page } from "playwright";
 import { CASEWORKER_DISPLAY_NAME } from "#tests/playwright/constants/Caseworker.js";
+import { copy } from "#tests/playwright/utils/copy.js";
 
 export async function continueToNextPage(
   form: Locator,
@@ -21,7 +22,7 @@ export async function validateFormAttributes(
 
 export async function validateSubmitButton(
   form: Locator,
-  buttonText: string = "Continue",
+  buttonText: string = copy("common.continue"),
 ): Promise<void> {
   const continueButton = form.getByRole("button");
   await expect(continueButton).toBeVisible();
@@ -105,7 +106,10 @@ export async function validateBackButton(
   page: Page,
   previousUrl: string,
 ): Promise<void> {
-  const backButton = page.getByRole("link", { name: "Back", exact: true });
+  const backButton = page.getByRole("link", {
+    name: copy("common.back"),
+    exact: true,
+  });
   await expect(backButton).toBeVisible();
   await expect(backButton).toHaveAttribute("href", previousUrl);
   await expect(page.locator("main .govuk-back-link")).toHaveCount(0);

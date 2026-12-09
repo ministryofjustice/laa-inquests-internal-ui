@@ -6,11 +6,11 @@ import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { FormValidator } from "#src/utils/FormValidator.js";
 import { hasUnsafeProseCharacters } from "#src/utils/textRules.js";
 import {
-  CLAIM_DECISION_STATUSES,
+  ASSESS_CLAIM_DECISIONS,
   REJECTION_REASON_MAX_CHARACTER_LENGTH,
 } from "#src/infrastructure/locales/constants.js";
 
-const REJECT_DECISION: string = CLAIM_DECISION_STATUSES.REJECT;
+const REJECT_DECISION: string = ASSESS_CLAIM_DECISIONS.REJECT;
 
 export class ClaimAssessmentValidator extends FormValidator {
   validateAssessClaimForm(

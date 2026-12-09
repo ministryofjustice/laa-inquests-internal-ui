@@ -11,12 +11,70 @@
     "no": "No",
     "error": "Error",
     "warning": "Warning",
-    "errorSummaryTitle": "There is a problem"
+    "errorSummaryTitle": "There is a problem",
+    "continue": "Continue",
+    "success": "Success",
+    "codes": {
+      "applicationType": {
+        "INITIAL": "Initial application"
+      },
+      "applicationStatus": {
+        "LIVE": "Live"
+      },
+      "certificateType": {
+        "SUBSTANTIVE": "Substantive"
+      },
+      "clientRole": {
+        "RESPONDENT": "Respondent"
+      },
+      "levelOfService": {
+        "FULL_REPRESENTATION": "Full representation"
+      },
+      "scopeLimitation": {
+        "FINAL_HEARING": "Final hearing"
+      },
+      "categoryOfLaw": {
+        "INQUESTS": "Inquests"
+      },
+      "claimType": {
+        "PAYMENT_ON_ACCOUNT": "Payment on account",
+        "FINAL_BILL": "Final bill",
+        "NIL_BILL": "Nil bill"
+      },
+      "claimStatus": {
+        "SUBMITTED": "Submitted",
+        "ACCEPTED": "Accepted",
+        "PAY_IN_FULL": "Pay in full",
+        "REJECTED": "Rejected",
+        "REJECTED_WITH_AMENDMENT": "Rejected with amendment",
+        "REJECT": "Reject",
+        "GRANT": "Grant",
+        "PENDING": "Pending"
+      },
+      "previousApplicationAnswer": {
+        "YES": "Yes",
+        "NO": "No",
+        "DONT_KNOW": "Don't know"
+      },
+      "inquestOutcome": {
+        "ACCIDENT_OR_MISADVENTURE": "Accident or misadventure",
+        "ALCOHOL_OR_DRUGS_RELATED": "Alcohol or drugs related",
+        "INDUSTRIAL_DISEASE": "Industrial disease",
+        "NARRATIVE_CONCLUSION": "Narrative conclusion",
+        "NATURAL_CAUSES": "Natural causes",
+        "OPEN_CONCLUSION": "Open conclusion",
+        "ROAD_TRAFFIC_COLLISION": "Road traffic collision",
+        "STILLBIRTH": "Stillbirth",
+        "SUICIDE": "Suicide",
+        "UNLAWFUL_OR_LAWFUL_KILLING": "Unlawful or lawful killing"
+      }
+    }
   },
   "navigation": {
     "mainNav": {},
     "header": {
       "organisationLabel": "Legal Aid Agency",
+      "accountNameFallback": "Account name",
       "accountNavigationLabel": "Account",
       "signOut": "Sign out"
     },
@@ -43,7 +101,8 @@
       "confirmationPrefix": "You can",
       "changeSettings": "change your cookie settings",
       "confirmationSuffix": "at any time.",
-      "hide": "Hide cookie message"
+      "hide": "Hide cookie message",
+      "title": "Cookies on {serviceName}"
     },
     "errorSummary": {
       "title": "There is a problem"
@@ -52,11 +111,31 @@
   "pages": {
     "home": {
       "defaultHeading": "Default page template",
+      "title": "What do you need to do?",
+      "intro": "Your available options will depend on your role.",
+      "options": {
+        "applications": {
+          "ariaLabel": "Applications",
+          "heading": "Find an application or certificate",
+          "description": "Search using a reference starting INQ"
+        },
+        "claims": {
+          "ariaLabel": "Claims",
+          "heading": "Find a claim",
+          "description": "Search using a claim reference starting INQC"
+        },
+        "reports": {
+          "ariaLabel": "Reports",
+          "heading": "Download reports",
+          "description": "Find and download reports for claims, applications, and management information"
+        }
+      },
       "developerBanner": {
         "title": "Warning",
         "text": "This page is not production ready and is intended for developers."
       },
       "applicationsTable": {
+        "heading": "Inquests",
         "caption": "All applications",
         "reference": "Reference",
         "createdDate": "Created Date",
@@ -163,6 +242,7 @@
     },
     "error": {
       "pageTitle": "Sorry, there is a problem with the service – {SERVICE_NAME} – GOV.UK",
+      "serviceProblemHeading": "Sorry, there is a problem with the service",
       "pageNotFound": "Page not found",
       "applicationNotFound": {
         "title": "Application not found",
@@ -203,6 +283,58 @@
     },
     "applicationOverview": {
       "invalidRequest": "Invalid application request.",
+      "pageTitle": "Application {reference}",
+      "address": {
+        "noFixedAbode": "No fixed abode",
+        "notProvided": "Not provided",
+        "providerOfficeAddress": "Provider office address"
+      },
+      "makeAssessmentButton": "Make assessment",
+      "tabs": {
+        "applicationDetails": "Application details",
+        "people": "People",
+        "history": "History"
+      },
+      "headings": {
+        "overview": "Overview",
+        "proceeding": "Proceeding",
+        "uploadedEvidence": "Uploaded evidence"
+      },
+      "cards": {
+        "supportingEvidence": "Supporting evidence",
+        "client": "Client",
+        "deceased": "Deceased",
+        "provider": "Provider",
+        "interestedParties": "Interested parties"
+      },
+      "labels": {
+        "applicationType": "Application type",
+        "certificateType": "Certificate type",
+        "meritsApplication": "Merits application",
+        "clientRole": "Client role",
+        "levelOfService": "Level of service",
+        "scopeLimitation": "Scope limitation",
+        "costLimit": "Cost limit",
+        "coronersLetter": "Coroners letter",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "dateOfBirth": "Date of birth",
+        "nationalInsuranceNumber": "National Insurance number",
+        "address": "Address",
+        "correspondenceAddress": "Correspondence address",
+        "relationshipToDeceased": "Relationship to deceased",
+        "previouslyApplied": "Previously applied for legal aid",
+        "lastNameAtBirth": "Last name at birth",
+        "previousInquestReference": "Previous inquest reference number",
+        "careOfRecipient": "Care of recipient",
+        "dateOfDeath": "Date of death",
+        "coronersReference": "Coroner's reference",
+        "additionalInquestInfo": "Additional inquest info",
+        "firmName": "Firm name",
+        "accountNumber": "Account number",
+        "officeAddress": "Office address",
+        "emailAddress": "Email address"
+      },
       "liveCertificateStatus": "Live",
       "duplicateWarning": {
         "title": "Potential duplicate applications",
@@ -229,6 +361,33 @@
         "noteHint": "This information is for internal use only",
         "addNoteButton": "Add to application history",
         "noteSuccessBanner": "Note added to application history",
+        "paginationPrevious": "Previous",
+        "paginationNext": "Next",
+        "paginationResults": "results",
+        "events": {
+          "applicationReceived": "Application received",
+          "applicationGranted": "Application granted",
+          "applicationRefused": "Application refused",
+          "applicationDecisionUnknown": "Application decision recorded",
+          "certificateCreated": "Certificate created",
+          "interestedPartiesUpdated": "Interested parties updated from {oldPublicBodies} to {newPublicBodies}",
+          "caseworkerNoteAdded": "Caseworker note added",
+          "claimReceived": "{claimType} claim received: {claimReference}",
+          "claimApproved": "{claimType} claim approved: {claimReference}",
+          "claimRejected": "{claimType} claim rejected: {claimReference}",
+          "claimRejectedWithReason": "{claimType} claim rejected",
+          "claimAssessed": "{claimType} claim assessed: {claimReference}",
+          "poaClaimAutoApproved": "POA claim {claimReference} auto-approved",
+          "poaClaimAutoRejected": "POA claim {claimReference} auto-rejected",
+          "applicationSubmissionConfirmationSent": "Application submission confirmation sent",
+          "applicationGrantedEmailSent": "Application granted email sent",
+          "applicationGrantedLetterSent": "Application granted letter sent",
+          "applicationRefusedEmailSent": "Application refused email sent",
+          "claimSubmissionConfirmationSent": "Claim submission confirmation sent",
+          "claimApprovedEmailSent": "Claim approved email sent",
+          "claimRejectionEmailSent": "Claim rejection email sent",
+          "formatError": "This update cannot be displayed due to an error."
+        },
         "validationErrors": {
           "empty": "Note must be 1 character or more",
           "tooLong": "Note must be 10,000 characters or less",
@@ -284,14 +443,63 @@
     "applicationCertificate": {
       "title": "Civil legal aid certificate",
       "notFound": "The certificate for this application could not be found.",
-      "invalidRequest": "Invalid certificate request."
+      "invalidRequest": "Invalid certificate request.",
+      "header": {
+        "client": "Client:",
+        "laaReference": "LAA Reference number:",
+        "dateCreated": "Date created:"
+      },
+      "headings": {
+        "overview": "Overview",
+        "certificateDetails": "Certificate details",
+        "certificateSummary": "Certificate summary",
+        "scope": "Scope"
+      },
+      "notices": {
+        "certifies": "This is to certify that the status of the certificate is as specified in the Certificate summary. Its scope is specified in the proceedings listed and is subject to the limitations and conditions.",
+        "limitations": "This certificate imposes both scope and financially implications on the work to be done under it. Providers should check the limitations imposed carefully and apply for an amendment where appropriate.",
+        "payment": "Payment will not be made for work undertaken outside the scope specified or in excess of the cost limit."
+      },
+      "labels": {
+        "clientName": "Client name",
+        "clientAddress": "Client address",
+        "firmName": "Firm name",
+        "officeAddress": "Office address",
+        "opponentDetails": "Opponent details",
+        "guardianName": "Guardian name",
+        "guardianAddress": "Guardian address",
+        "certificateType": "Certificate type",
+        "status": "Status",
+        "effectiveDate": "Effective date",
+        "endDate": "End date",
+        "reinstatementDate": "Reinstatement date",
+        "costLimitation": "Cost limitation",
+        "costLimitationEffectiveDate": "Cost limitation effective date",
+        "certificateLimitation": "Certificate limitation",
+        "description": "Description",
+        "categoryOfLaw": "Category of law",
+        "currentProceedingStatus": "Current proceeding status",
+        "dateWorkCanCommence": "Date work can be commenced on the above proceeding",
+        "proceedingEndDate": "Proceeding end date",
+        "clientInvolvementType": "Client involvement type",
+        "levelOfService": "Level of service",
+        "dateCurrentLevelOfServiceEffective": "Date current level of service effective",
+        "previousLevelOfService": "Previous level of service",
+        "datePreviousLevelOfServiceEffective": "Date previous level of service effective",
+        "limitation": "Limitation",
+        "notApplicable": "Not applicable"
+      }
     },
     "applicationSearch": {
       "pageTitle": "Search for Application",
       "pageHeading": "Search for an application or certificate",
       "legalAidReferenceLabel": "Enter a legal aid reference",
       "continueButton": "Continue",
-      "legalAidReferenceHint": "For example: INQ-Y68-B7G"
+      "legalAidReferenceHint": "For example: INQ-Y68-B7G",
+      "error": {
+        "required": "Enter a legal aid reference",
+        "format": "Enter a legal aid reference number in the correct format"
+      }
     },
     "claimSearch": {
       "pageTitle": "Search for a claim",
@@ -423,7 +631,6 @@
         "intro2": "The information you need to complete this section is in the claim cost breakdown spreadsheet the provider has uploaded as supporting evidence.",
         "vat0Heading": "Disbursement costs at 0% VAT",
         "zeroLabel": "Total for disbursement costs charged at 0% VAT",
-        "zeroHint": "",
         "vat20Heading": "Disbursement costs at 20% VAT",
         "netLabel": "Net total for disbursement costs excluding VAT",
         "netHint": "This is only for costs where VAT applies",
@@ -522,6 +729,8 @@
       "merits": {
         "header": "Make a decision",
         "submittedStatus": "Submitted",
+        "grantedStatus": "Granted",
+        "refusedStatus": "Refused",
         "unavailableStatus": "Status unavailable",
         "extraDetail": "Use this section to provide more details about your decision. This will be shared with the provider and recorded in application history.",
         "proceedingsOverview": {
@@ -564,6 +773,8 @@
     },
     "cookies": {
       "title": "Cookies",
+      "preferencesSet": "You’ve set your cookie preferences. {goBackLink}.",
+      "goBackLink": "Go back to the page you were looking at",
       "description": "Cookies are small files saved on your phone, tablet or computer when you visit a website.",
       "purpose": "We use cookies to make this site work and collect information about how you use our service.",
       "essential": {

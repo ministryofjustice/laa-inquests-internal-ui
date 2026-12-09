@@ -1,4 +1,5 @@
 import { FormValidator } from "#src/utils/FormValidator.js";
+import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import type { SearchApplicationReferenceErrors } from "../../models/form.types.js";
 
 export class SearchApplicationValidator extends FormValidator {
@@ -8,7 +9,7 @@ export class SearchApplicationValidator extends FormValidator {
     if (reference === null || reference === "") {
       return {
         applicationReference: {
-          text: "Enter a legal aid reference",
+          text: t("pages.applicationSearch.error.required"),
         },
       };
     }
@@ -18,7 +19,7 @@ export class SearchApplicationValidator extends FormValidator {
     if (!validReferenceRegex.test(reference)) {
       return {
         applicationReference: {
-          text: "Enter a legal aid reference number in the correct format",
+          text: t("pages.applicationSearch.error.format"),
         },
       };
     }

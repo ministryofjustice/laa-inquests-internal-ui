@@ -2,6 +2,8 @@ import type { Request, Response } from "express";
 import type { ApplicationSummary } from "#src/adaptors/models/application.types.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import { formatDateTime } from "#src/utils/dateFormatter.js";
+import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
+import { PLACEHOLDER_VALUE } from "#src/infrastructure/locales/constants.js";
 import type { BuildApplicationsListViewUseCase } from "#src/use-cases/home/BuildApplicationsListView.useCase.js";
 
 interface HomeApplicationRow {
@@ -64,7 +66,7 @@ function mapApplicationForHomeRow(
     referenceUrl: `/applications/${encodeURIComponent(application.laaReference ?? "null")}/overview`,
     createdDate: formatDateTime(application.createdAt),
     createdDateISO: application.createdAt,
-    status: formatDisplayValue(application.status),
+    status: formatStatus(application.status),
     decision: formatDisplayValue(application.overallDecision),
   };
 }
@@ -88,9 +90,18 @@ function getTimestamp(dateString: string): number {
   return timestamp;
 }
 
+function formatStatus(status: string | null): string {
+  if (!status) {
+    return PLACEHOLDER_VALUE;
+  }
+
+  const label = labelForCode("applicationStatus", status);
+  return label === status ? formatDisplayValue(status) : label;
+}
+
 function formatDisplayValue(value: string | null): string {
   if (!value) {
-    return "-";
+    return PLACEHOLDER_VALUE;
   }
 
   return value

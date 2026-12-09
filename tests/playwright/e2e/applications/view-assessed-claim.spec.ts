@@ -1,3 +1,4 @@
+import { codeLabel } from "../../utils/copy.js";
 import { expect, test } from "../../fixtures/index.js";
 import type { Locator, Page } from "@playwright/test";
 
@@ -15,15 +16,15 @@ const assessedClaimCases: AssessedClaimCase[] = [
   {
     decision: "PAY_IN_FULL",
     claimReference: "INQC-0030-0030",
-    claimStatus: "Pay in full",
-    paymentType: "Final bill",
+    claimStatus: codeLabel("claimStatus", "PAY_IN_FULL"),
+    paymentType: codeLabel("claimType", "FINAL_BILL"),
     paymentAmount: "£1,320",
   },
   {
     decision: "REJECT",
     claimReference: "INQC-0031-0031",
     claimStatus: "Reject",
-    paymentType: "Final bill",
+    paymentType: codeLabel("claimType", "FINAL_BILL"),
     paymentAmount: "£170",
   },
 ];

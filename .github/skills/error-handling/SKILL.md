@@ -155,3 +155,7 @@ above that boundary construct `ApplicationError` directly.
 - Negative and accessibility tests cover the changed path.
 - Migrated code does not copy `OutboundAdapterResult`, `UpstreamAuthError`,
   `throwUseCaseFailure`, or technical catch-and-wrap patterns from legacy code.
+
+## Error copy
+
+User-facing error text lives in `en.json`. API errors reach the presenter as a code (unknown → localised fallback); raw API text is never shown. See the `localisation` skill.

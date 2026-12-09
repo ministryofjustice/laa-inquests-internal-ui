@@ -1,5 +1,5 @@
 import type { ClaimsPort } from "#src/ports/inquests-api/claims/ClaimsAPI/ClaimsAPI.port.js";
-import { mapClaimType } from "#src/utils/claim.js";
+import { CLAIM_TYPE_CODES } from "#src/infrastructure/locales/constants.js";
 
 interface BuildClaimRejectionViewInput {
   laaReference: string;
@@ -34,15 +34,15 @@ export class BuildClaimRejectionViewUseCase {
     );
     if (claim === undefined) return { status: "NOT_FOUND" };
 
-    try {
-      return {
-        status: "SUCCESS",
-        data: {
-          claimType: mapClaimType(claim.claimTypeId),
-        },
-      };
-    } catch {
+    if (!CLAIM_TYPE_CODES.includes(claim.claimTypeId)) {
       return { status: "INVALID_CLAIM_TYPE" };
     }
+
+    return {
+      status: "SUCCESS",
+      data: {
+        claimType: claim.claimTypeId,
+      },
+    };
   }
 }

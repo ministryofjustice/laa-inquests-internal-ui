@@ -19,7 +19,7 @@ describe("BuildClaimRejectionViewUseCase", () => {
     substantiveCostLimitation: 10000,
   };
 
-  it("maps a payment on account claim type to its label", async () => {
+  it("returns the payment on account claim type code", async () => {
     const claimsPortStub = stubInterface<ClaimsPort>();
     claimsPortStub.getClaimById.resolves(baseClaim);
 
@@ -32,10 +32,10 @@ describe("BuildClaimRejectionViewUseCase", () => {
     });
 
     assert.equal(result.status, "SUCCESS");
-    assert.deepEqual(result.data, { claimType: "Payment on account" });
+    assert.deepEqual(result.data, { claimType: "PAYMENT_ON_ACCOUNT" });
   });
 
-  it("maps a final bill claim type to its label", async () => {
+  it("returns the final bill claim type code", async () => {
     const claimsPortStub = stubInterface<ClaimsPort>();
     claimsPortStub.getClaimById.resolves({
       ...baseClaim,
@@ -50,7 +50,7 @@ describe("BuildClaimRejectionViewUseCase", () => {
     });
 
     assert.equal(result.status, "SUCCESS");
-    assert.deepEqual(result.data, { claimType: "Final bill" });
+    assert.deepEqual(result.data, { claimType: "FINAL_BILL" });
   });
 
   it("returns INVALID_CLAIM_TYPE when the claim type is not recognised", async () => {

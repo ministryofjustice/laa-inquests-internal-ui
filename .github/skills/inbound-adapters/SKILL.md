@@ -47,3 +47,7 @@ Should be tested with:
 Also test that expected outcomes are mapped correctly, technical exceptions are
 propagated unchanged, and semantic success events occur exactly once on success
 and never on failure.
+
+## Copy
+
+Presenters, validators and formatters resolve user-facing text with `t()` at render/validation time (never at module load), and map API codes to `en.json` keys. See the `localisation` skill.

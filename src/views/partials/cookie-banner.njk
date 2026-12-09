@@ -10,7 +10,7 @@
   <form method="post" action="/cookies/banner/hide">
     <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
     {{ govukCookieBanner({
-      ariaLabel: "Cookies on " + config.SERVICE_NAME.toLowerCase(),
+      ariaLabel: t('components.cookieBanner.title', { serviceName: config.SERVICE_NAME.toLowerCase() }),
       messages: [{
         html: confirmationHtml,
         role: "alert",
@@ -30,10 +30,10 @@
   <form method="post" action="/cookies/banner">
     <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
     {{ govukCookieBanner({
-      ariaLabel: "Cookies on " + config.SERVICE_NAME.toLowerCase(),
+      ariaLabel: t('components.cookieBanner.title', { serviceName: config.SERVICE_NAME.toLowerCase() }),
       messages: [
         {
-        headingText: "Cookies on " + config.SERVICE_NAME.toLowerCase(),
+        headingText: t('components.cookieBanner.title', { serviceName: config.SERVICE_NAME.toLowerCase() }),
         html: cookiesHtml,
         actions: [
           {

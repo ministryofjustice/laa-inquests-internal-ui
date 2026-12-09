@@ -9,6 +9,7 @@ import {
   validateSubmitButton,
 } from "../../utils/govuk-validators.js";
 import { startFreshTestSession } from "../../utils/testSession.js";
+import { copy } from "../../utils/copy.js";
 
 const publicAuthorityLocale = en.pages.applicationOverview.publicAuthority;
 const notificationBannerLocale = publicAuthorityLocale.notificationBanner;
@@ -42,19 +43,21 @@ test.describe.serial("Update public authorities journey", () => {
   test("navigates to selection page from overview People tab Change link", async () => {
     await sharedPage.goto(overviewPage);
 
-    await sharedPage.getByRole("tab", { name: "People" }).click();
+    await sharedPage
+      .getByRole("tab", { name: copy("pages.applicationOverview.tabs.people") })
+      .click();
 
     const peoplePanel = sharedPage.locator("#people");
     const interestedPartiesCard = peoplePanel
       .locator(".govuk-summary-card")
       .filter({
         has: sharedPage.locator(".govuk-summary-card__title", {
-          hasText: "Interested parties",
+          hasText: copy("pages.applicationOverview.cards.interestedParties"),
         }),
       });
 
     const changeLink = interestedPartiesCard.getByRole("link", {
-      name: "Change",
+      name: copy("common.change"),
     });
     await expect(changeLink).toBeVisible();
     await changeLink.click();

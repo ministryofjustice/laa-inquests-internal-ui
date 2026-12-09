@@ -8,9 +8,9 @@ import { BuildApplicationHistoryViewUseCase } from "#src/use-cases/applications/
 import { AddHistoryNoteUseCase } from "#src/use-cases/applications/history/AddHistoryNote.useCase.js";
 import { formatCurrency } from "#src/utils/formatter.js";
 import { formatDate } from "#src/utils/dateFormatter.js";
-import { getClaimCost, mapClaimType } from "#src/utils/claim.js";
+import { getClaimCost } from "#src/utils/claim.js";
+import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
 import {
-  CLAIM_STATUSES,
   CLAIM_STATUS_TAG_CLASSES,
   PROTECTED_APPLICATION_FINAL_STATES,
 } from "#src/infrastructure/locales/constants.js";
@@ -448,7 +448,7 @@ function mapClaimRow(claim: ClaimSummary, laaReference: string): ClaimRow {
     total: formatCurrency(getClaimCost(claim)),
     status,
     ...(classes && { statusTag: { text: status, classes } }),
-    claimType: mapClaimType(claim.claimTypeId),
+    claimType: labelForCode("claimType", claim.claimTypeId),
     claimReference: claim.claimReference,
     href: `/applications/${encodeURIComponent(laaReference)}/claims/${encodeURIComponent(claim.claimReference)}`,
   };
@@ -459,5 +459,5 @@ function mapClaimStatus(status: string | null | undefined): string {
     return "";
   }
 
-  return (CLAIM_STATUSES as Record<string, string>)[status] ?? status;
+  return labelForCode("claimStatus", status);
 }

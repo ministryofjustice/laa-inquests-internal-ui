@@ -1,6 +1,28 @@
 import { escapeHtml } from "#src/utils/addressFormatter.js";
+import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
+import {
+  labelForCode,
+  refusalReasonLabel,
+} from "#src/adaptors/presenter/utils/codeLabel.js";
 import { HISTORY_EVENT_REFERENCE } from "#src/infrastructure/locales/constants.js";
 import type { HistoryEvent } from "#src/adaptors/models/application.types.js";
+
+const EVENT_COPY_PREFIX = "pages.applicationOverview.history.events";
+
+// Interpolated values must already be HTML-escaped: the result is rendered as HTML.
+function eventText(key: string, values?: Record<string, string>): string {
+  return t(`${EVENT_COPY_PREFIX}.${key}`, values);
+}
+
+const APPLICATION_DECISION_HEADING_KEYS = new Map([
+  ["granted", "applicationGranted"],
+  ["refused", "applicationRefused"],
+]);
+
+const CLAIM_DECISION_HEADING_KEYS = new Map([
+  ["APPROVED", "claimApproved"],
+  ["REJECTED", "claimRejected"],
+]);
 
 /**
  * Type definition for event formatter functions.
@@ -29,17 +51,20 @@ export type EventFormatter = (
 export const HISTORY_EVENT_FORMATTERS: Partial<Record<string, EventFormatter>> =
   {
     [HISTORY_EVENT_REFERENCE.EVT_BUS_APP_001]: () => ({
-      heading: "Application received",
+      heading: eventText("applicationReceived"),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_BUS_APP_002]: (eventData) => {
       const decision = escapeHtmlValue(eventData?.meritsDecision).toLowerCase();
-      const heading = `Application ${decision}`;
+      const heading = eventText(
+        APPLICATION_DECISION_HEADING_KEYS.get(decision) ??
+          "applicationDecisionUnknown",
+      );
       if (decision !== "refused") {
         return { heading };
       }
 
-      const formattedRefusalReason = formatEnum(
-        escapeHtmlValue(eventData?.refusalReason),
+      const formattedRefusalReason = escapeHtml(
+        refusalReasonLabel(textValue(eventData?.refusalReason)),
       );
       const formattedRefusalJustification = escapeHtmlValue(
         eventData?.refusalJustification,
@@ -53,8 +78,8 @@ export const HISTORY_EVENT_FORMATTERS: Partial<Record<string, EventFormatter>> =
     [HISTORY_EVENT_REFERENCE.EVT_BUS_APP_003]: (eventData) => {
       const encodedLaaReference = encodedPathSegment(eventData?.laaReference);
       return {
-        heading: "Certificate created",
-        detail: `<a href="/applications/${encodedLaaReference}/certificate">View certificate</a>`,
+        heading: eventText("certificateCreated"),
+        detail: `<a href="/applications/${encodedLaaReference}/certificate">${t("pages.applicationOverview.details.viewCertificate")}</a>`,
       };
     },
     [HISTORY_EVENT_REFERENCE.EVT_BUS_APP_004]: (eventData) => {
@@ -69,32 +94,35 @@ export const HISTORY_EVENT_FORMATTERS: Partial<Record<string, EventFormatter>> =
           : eventData?.newPublicBodies,
       );
       return {
-        heading: `Interested parties updated from ${oldPublicBodies} to ${newPublicBodies}`,
+        heading: eventText("interestedPartiesUpdated", {
+          oldPublicBodies,
+          newPublicBodies,
+        }),
       };
     },
     [HISTORY_EVENT_REFERENCE.EVT_BUS_X_001]: (eventData) => ({
-      heading: "Caseworker note added",
+      heading: eventText("caseworkerNoteAdded"),
       detail: formatCaseworkerNote(eventData?.noteText),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_001]: (eventData, laaReference) => {
-      const claimType = formatEnum(escapeHtmlValue(eventData?.claimType));
+      const claimType = formatClaimType(eventData?.claimType);
       const claimReference = claimReferenceLink(
         laaReference,
         eventData?.claimReference,
       );
-      return { heading: `${claimType} claim received: ${claimReference}` };
+      return {
+        heading: eventText("claimReceived", { claimType, claimReference }),
+      };
     },
     [HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_002]: (eventData, laaReference) => {
-      const claimType = formatEnum(escapeHtmlValue(eventData?.claimType));
-      const decision = formatEnum(
-        escapeHtmlValue(eventData?.claimDecision),
-      ).toLowerCase();
+      const claimType = formatClaimType(eventData?.claimType);
+      const decision = textValue(eventData?.claimDecision).toUpperCase();
       const rejectionReason = formatClaimRejectionReason(
         eventData?.decisionJustification,
       );
-      if (decision === "rejected" && rejectionReason !== undefined) {
+      if (decision === "REJECTED" && rejectionReason !== undefined) {
         return {
-          heading: `${claimType} claim ${decision}`,
+          heading: eventText("claimRejectedWithReason", { claimType }),
           detail: rejectionReason,
           detailIsParagraph: true,
         };
@@ -104,36 +132,51 @@ export const HISTORY_EVENT_FORMATTERS: Partial<Record<string, EventFormatter>> =
         laaReference,
         eventData?.claimReference,
       );
-      return { heading: `${claimType} claim ${decision}: ${claimReference}` };
+      return {
+        heading: eventText(
+          CLAIM_DECISION_HEADING_KEYS.get(decision) ?? "claimAssessed",
+          { claimType, claimReference },
+        ),
+      };
     },
     [HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_003]: (eventData, laaReference) => ({
-      heading: `POA claim ${claimReferenceLink(laaReference, eventData?.claimReference)} auto-approved`,
+      heading: eventText("poaClaimAutoApproved", {
+        claimReference: claimReferenceLink(
+          laaReference,
+          eventData?.claimReference,
+        ),
+      }),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004]: (eventData, laaReference) => ({
-      heading: `POA claim ${claimReferenceLink(laaReference, eventData?.claimReference)} auto-rejected`,
+      heading: eventText("poaClaimAutoRejected", {
+        claimReference: claimReferenceLink(
+          laaReference,
+          eventData?.claimReference,
+        ),
+      }),
     }),
 
     [HISTORY_EVENT_REFERENCE.EVT_COM_APP_001]: () => ({
-      heading: "Application submission confirmation sent",
+      heading: eventText("applicationSubmissionConfirmationSent"),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_COM_APP_002]: () => ({
-      heading: "Application granted email sent",
+      heading: eventText("applicationGrantedEmailSent"),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_COM_APP_003]: () => ({
-      heading: "Application granted letter sent",
+      heading: eventText("applicationGrantedLetterSent"),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_COM_APP_004]: () => ({
-      heading: "Application refused email sent",
+      heading: eventText("applicationRefusedEmailSent"),
     }),
 
     [HISTORY_EVENT_REFERENCE.EVT_COM_CLM_001]: () => ({
-      heading: "Claim submission confirmation sent",
+      heading: eventText("claimSubmissionConfirmationSent"),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_COM_CLM_002]: () => ({
-      heading: "Claim approved email sent",
+      heading: eventText("claimApprovedEmailSent"),
     }),
     [HISTORY_EVENT_REFERENCE.EVT_COM_CLM_003]: () => ({
-      heading: "Claim rejection email sent",
+      heading: eventText("claimRejectionEmailSent"),
     }),
   };
 
@@ -145,16 +188,24 @@ function formatClaimRejectionReason(reason: unknown): string | undefined {
   return escapeHtml(reason);
 }
 
-function escapeHtmlValue(value: unknown): string {
+function textValue(value: unknown): string {
   if (typeof value === "string") {
-    return escapeHtml(value);
+    return value;
   }
 
   if (typeof value === "number") {
-    return escapeHtml(String(value));
+    return String(value);
   }
 
   throw new Error(`Couldn't format history event eventData`);
+}
+
+function escapeHtmlValue(value: unknown): string {
+  return escapeHtml(textValue(value));
+}
+
+function formatClaimType(claimType: unknown): string {
+  return escapeHtml(labelForCode("claimType", textValue(claimType)));
 }
 
 function encodedPathSegment(value: unknown): string {
@@ -174,13 +225,6 @@ function claimReferenceLink(
 
 function formatCaseworkerNote(noteText: unknown): string {
   return escapeHtmlValue(noteText).replaceAll(/\r\n|\r|\n/gv, "<br />");
-}
-
-function formatEnum(enumValue: string): string {
-  return enumValue
-    .replaceAll("_", " ")
-    .toLowerCase()
-    .replace(/^./v, (char) => char.toUpperCase());
 }
 
 function formatHistoryEventUpdate(
@@ -208,7 +252,7 @@ function formatHistoryEventUpdate(
       `Error formatting history event for reference ${eventReference}:`,
       error,
     );
-    return `<strong>This update cannot be displayed due to an error.</strong>`;
+    return `<strong>${eventText("formatError")}</strong>`;
   }
 }
 

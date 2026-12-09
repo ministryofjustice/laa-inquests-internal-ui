@@ -1,6 +1,6 @@
 import type { ClaimDetail } from "#src/adaptors/models/claim.types.js";
 import {
-  CLAIM_DECISION_STATUSES,
+  CLAIM_STATUS_CODES,
   PLACEHOLDER_VALUE,
 } from "#src/infrastructure/locales/constants.js";
 import type { ClaimsPort } from "#src/ports/inquests-api/claims/ClaimsAPI/ClaimsAPI.port.js";
@@ -63,7 +63,7 @@ export class BuildCheckYourAnswersViewUseCase {
         laaReference: input.laaReference,
         claimReference: input.claimReference,
         finalBill: formatAmount(getPaymentAmountRaw(claim)),
-        claimDecision: CLAIM_DECISION_STATUSES.PAY_IN_FULL,
+        claimDecision: CLAIM_STATUS_CODES.PAY_IN_FULL,
         profitCosts: formatCostTotals(input.profitCosts),
         disbursementCosts: formatCostTotals(input.disbursementCosts),
       },

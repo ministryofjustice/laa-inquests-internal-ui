@@ -5,7 +5,7 @@ import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";
 describe("PrepareConfirmationViewUseCase", () => {
   const useCase = new PrepareConfirmationViewUseCase();
 
-  it("returns SUCCESS with mapped refusal reason label", () => {
+  it("returns SUCCESS with the refusal reason code", () => {
     const result = useCase.execute({
       decisionSessionData: {
         overallDecision: "REFUSED",
@@ -22,21 +22,10 @@ describe("PrepareConfirmationViewUseCase", () => {
         justification: "insufficient evidence",
       },
       overallDecision: "REFUSED",
-      refusalReasonLabel: "Not in scope",
+      refusalReason: "not-in-scope",
       justification: "insufficient evidence",
       certificateStartDate: undefined,
     });
-  });
-
-  it("falls back to raw refusal reason when label is unknown", () => {
-    const result = useCase.execute({
-      decisionSessionData: {
-        refusalReason: "other",
-      },
-    });
-
-    assert.equal(result.status, "SUCCESS");
-    assert.equal(result.data.refusalReasonLabel, "other");
   });
 
   it("formats the certificate start date for a granted decision", () => {

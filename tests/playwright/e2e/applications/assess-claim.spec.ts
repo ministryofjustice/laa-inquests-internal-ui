@@ -1,3 +1,4 @@
+import { codeLabel } from "../../utils/copy.js";
 import { expect, test } from "../../fixtures/index.js";
 import { validateCSRFToken } from "../../utils/govuk-validators.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
@@ -37,7 +38,7 @@ test.describe("Assess claim page", () => {
   for (const { reference, label, colour } of [
     {
       reference: submittedPoaClaimReference,
-      label: "Submitted",
+      label: codeLabel("claimStatus", "SUBMITTED"),
       colour: "blue",
     },
     {
@@ -154,7 +155,9 @@ test.describe("Assess claim page", () => {
 
     await expect(pageForm.getByText("Overview of the claim")).toBeVisible();
     await expect(pageForm.getByText("Payment type")).toBeVisible();
-    await expect(pageForm.getByText("Payment on account")).toBeVisible();
+    await expect(
+      pageForm.getByText(codeLabel("claimType", "PAYMENT_ON_ACCOUNT")),
+    ).toBeVisible();
     await expect(pageForm.getByText("Payment amount")).toBeVisible();
     await expect(pageForm.getByText("£1,200")).toBeVisible();
     await expect(pageForm.getByText("£2,000")).toHaveCount(0);
@@ -362,7 +365,7 @@ test.describe("Assess claim page", () => {
     const pageForm = page.getByTestId("assess-claim");
 
     await expect(
-      pageForm.getByText("Final bill", { exact: true }),
+      pageForm.getByText(codeLabel("claimType", "FINAL_BILL"), { exact: true }),
     ).toBeVisible();
 
     await expect(
@@ -786,7 +789,7 @@ test.describe("Assess claim page", () => {
     await expect(page).toHaveURL(nilBillPaidInFullPage);
     await expect(
       page.locator(".govuk-panel__title", {
-        hasText: paidInFullPanelText("Nil bill"),
+        hasText: paidInFullPanelText(codeLabel("claimType", "NIL_BILL")),
       }),
     ).toBeVisible();
   });
@@ -804,7 +807,9 @@ test.describe("Assess claim page", () => {
     await expect(page).toHaveURL(submittedPoaPaidInFullPage);
     await expect(
       page.locator(".govuk-panel__title", {
-        hasText: paidInFullPanelText("Payment on account"),
+        hasText: paidInFullPanelText(
+          codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
+        ),
       }),
     ).toBeVisible();
   });
@@ -826,7 +831,9 @@ test.describe("Assess claim page", () => {
 
     await expect(
       page.locator(".govuk-panel__title", {
-        hasText: rejectedPanelText("Payment on account"),
+        hasText: rejectedPanelText(
+          codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
+        ),
       }),
     ).toBeVisible();
     await expect(
@@ -867,7 +874,7 @@ test.describe("Assess claim page", () => {
 
     await expect(
       page.locator(".govuk-panel__title", {
-        hasText: rejectedPanelText("Final bill"),
+        hasText: rejectedPanelText(codeLabel("claimType", "FINAL_BILL")),
       }),
     ).toBeVisible();
   });
@@ -894,7 +901,9 @@ test.describe("Assess claim page", () => {
 
     await expect(
       page.locator(".govuk-panel__title", {
-        hasText: rejectedPanelText("Payment on account"),
+        hasText: rejectedPanelText(
+          codeLabel("claimType", "PAYMENT_ON_ACCOUNT"),
+        ),
       }),
     ).toBeVisible();
 
