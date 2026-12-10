@@ -1,7 +1,7 @@
 import type { Request, Response, Router } from "express";
-import type { PublicAuthorityAdaptor } from "#src/adaptors/presenter/applications/PublicAuthority/PublicAuthority.adaptor.js";
+import type { PublicAuthorityAdaptor } from "#src/adaptors/presenters/applications/PublicAuthority/PublicAuthority.adaptor.js";
 import type { IdParams, TypedRequest } from "../api.types.js";
-import type { PublicAuthorityFormData } from "#src/adaptors/presenter/applications/PublicAuthority/PublicAuthority.validator.js";
+import type { PublicAuthorityFormData } from "#src/adaptors/presenters/applications/PublicAuthority/PublicAuthority.validator.js";
 
 export function createPublicAuthorityRouter(
   publicAuthorityRouter: Router,

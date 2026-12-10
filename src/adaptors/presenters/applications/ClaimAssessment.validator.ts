@@ -1,7 +1,7 @@
 import type {
   AssessClaimForm,
   AssessClaimFormErrors,
-} from "#src/adaptors/presenter/models/form.types.js";
+} from "#src/adaptors/presenters/models/form.types.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { FormValidator } from "#src/utils/FormValidator.js";
 import { hasUnsafeProseCharacters } from "#src/utils/textRules.js";

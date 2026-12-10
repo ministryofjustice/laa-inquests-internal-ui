@@ -5,7 +5,7 @@ import {
 import type {
   CertificateStartDateForm,
   CertificateStartDateFormErrors,
-} from "#src/adaptors/presenter/applications/ApplicationDecision/models/form.types.js";
+} from "#src/adaptors/presenters/applications/ApplicationDecision/models/form.types.js";
 import type { DecisionSessionData } from "#src/use-cases/applications/decision/PrepareDecisionForm.useCase.js";
 
 interface ProcessCertificateStartDateInput {

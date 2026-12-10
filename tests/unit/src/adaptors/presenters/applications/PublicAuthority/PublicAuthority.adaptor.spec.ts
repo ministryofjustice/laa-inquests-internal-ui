@@ -2,15 +2,15 @@ import { strict as assert } from "assert";
 import sinon from "sinon";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
 import type { Request, Response } from "express";
-import { PublicAuthorityAdaptor } from "#src/adaptors/presenter/applications/PublicAuthority/PublicAuthority.adaptor.js";
+import { PublicAuthorityAdaptor } from "#src/adaptors/presenters/applications/PublicAuthority/PublicAuthority.adaptor.js";
 import type { ApplicationPort } from "#src/ports/inquests-api/applications/ApplicationAPI/ApplicationAPI.port.js";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import type {
   TypedRequest,
   IdParams,
 } from "#src/infrastructure/express/api.types.js";
-import type { PublicAuthorityFormData } from "#src/adaptors/presenter/applications/PublicAuthority/PublicAuthority.validator.js";
-import { PublicAuthorityValidator } from "#src/adaptors/presenter/applications/PublicAuthority/PublicAuthority.validator.js";
+import type { PublicAuthorityFormData } from "#src/adaptors/presenters/applications/PublicAuthority/PublicAuthority.validator.js";
+import { PublicAuthorityValidator } from "#src/adaptors/presenters/applications/PublicAuthority/PublicAuthority.validator.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 
 describe("PublicAuthorityAdaptor", () => {

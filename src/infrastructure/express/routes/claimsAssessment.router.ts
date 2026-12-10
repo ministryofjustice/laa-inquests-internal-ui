@@ -1,15 +1,15 @@
 import type { NextFunction, Request, Response, Router } from "express";
-import type { CheckYourAnswersAdaptor } from "#src/adaptors/presenter/applications/CheckYourAnswers/CheckYourAnswers.adaptor.js";
+import type { CheckYourAnswersAdaptor } from "#src/adaptors/presenters/applications/CheckYourAnswers/CheckYourAnswers.adaptor.js";
 import type {
   ClaimIdParams,
   TypedRequest,
 } from "#src/infrastructure/express/api.types.js";
-import type { ConfirmProfitCostsAdaptor } from "#src/adaptors/presenter/applications/ConfirmProfitCosts/ConfirmProfitCosts.adaptor.js";
-import type { ConfirmProfitCostsForm } from "#src/adaptors/presenter/applications/ConfirmProfitCosts/models/form.types.js";
-import type { ConfirmDisbursementCostsAdaptor } from "#src/adaptors/presenter/applications/ConfirmDisbursementCosts/ConfirmDisbursementCosts.adaptor.js";
-import type { ConfirmDisbursementCostsForm } from "#src/adaptors/presenter/applications/ConfirmDisbursementCosts/models/form.types.js";
-import type { ClaimAssessmentAdaptor } from "#src/adaptors/presenter/applications/ClaimAssessment.adaptor.js";
-import type { AssessClaimForm } from "#src/adaptors/presenter/models/form.types.js";
+import type { ConfirmProfitCostsAdaptor } from "#src/adaptors/presenters/applications/ConfirmProfitCosts/ConfirmProfitCosts.adaptor.js";
+import type { ConfirmProfitCostsForm } from "#src/adaptors/presenters/applications/ConfirmProfitCosts/models/form.types.js";
+import type { ConfirmDisbursementCostsAdaptor } from "#src/adaptors/presenters/applications/ConfirmDisbursementCosts/ConfirmDisbursementCosts.adaptor.js";
+import type { ConfirmDisbursementCostsForm } from "#src/adaptors/presenters/applications/ConfirmDisbursementCosts/models/form.types.js";
+import type { ClaimAssessmentAdaptor } from "#src/adaptors/presenters/applications/ClaimAssessment.adaptor.js";
+import type { AssessClaimForm } from "#src/adaptors/presenters/models/form.types.js";
 
 export function createClaimsAssessmentRouter(
   claimsAssessmentRouter: Router,

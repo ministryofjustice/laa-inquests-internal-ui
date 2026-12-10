@@ -4,7 +4,7 @@ import type { Request, Response } from "express";
 import {
   completeStepAndRedirect,
   markStepComplete,
-} from "#src/adaptors/presenter/utils/journeyStepHelper.js";
+} from "#src/adaptors/presenters/utils/journeyStepHelper.js";
 import { JOURNEY_TYPES } from "#src/infrastructure/config/journeySequences.js";
 
 describe("journeyStepHelper", () => {

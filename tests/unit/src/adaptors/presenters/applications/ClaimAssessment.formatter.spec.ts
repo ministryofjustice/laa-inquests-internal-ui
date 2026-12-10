@@ -1,5 +1,5 @@
 import { strict as assert } from "assert";
-import { formatClaimAssessmentView } from "#src/adaptors/presenter/applications/ClaimAssessment.formatter.js";
+import { formatClaimAssessmentView } from "#src/adaptors/presenters/applications/ClaimAssessment.formatter.js";
 import type { ClaimAssessmentViewData } from "#src/use-cases/applications/claims/BuildClaimAssessmentView.useCase.js";
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { PLACEHOLDER_VALUE } from "#src/infrastructure/locales/constants.js";

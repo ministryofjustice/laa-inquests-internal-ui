@@ -1,7 +1,7 @@
 import { assert } from "chai";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
-import { ClaimAssessmentValidator } from "#src/adaptors/presenter/applications/ClaimAssessment.validator.js";
-import type { AssessClaimForm } from "#src/adaptors/presenter/models/form.types.js";
+import { ClaimAssessmentValidator } from "#src/adaptors/presenters/applications/ClaimAssessment.validator.js";
+import type { AssessClaimForm } from "#src/adaptors/presenters/models/form.types.js";
 
 describe("ClaimAssessmentValidator", () => {
   const validator = new ClaimAssessmentValidator();

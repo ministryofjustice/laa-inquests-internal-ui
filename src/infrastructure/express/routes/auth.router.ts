@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response, Router } from "express";
-import type { AuthAdaptor } from "#src/adaptors/presenter/auth/Auth.adaptor.js";
+import type { AuthAdaptor } from "#src/adaptors/presenters/auth/Auth.adaptor.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { startSessionLifetime } from "#src/infrastructure/express/session/sessionExpiry.js";
 import { logSessionCreated } from "#src/infrastructure/express/session/sessionAudit.js";

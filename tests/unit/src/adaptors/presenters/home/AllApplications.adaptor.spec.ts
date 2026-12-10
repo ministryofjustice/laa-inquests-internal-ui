@@ -1,7 +1,7 @@
 import { strict as assert } from "assert";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
 import type { Request, Response } from "express";
-import { AllApplicationsAdaptor } from "#src/adaptors/presenter/home/AllApplications.adaptor.js";
+import { AllApplicationsAdaptor } from "#src/adaptors/presenters/home/AllApplications.adaptor.js";
 import type { ApplicationPort } from "#src/ports/inquests-api/applications/ApplicationAPI/ApplicationAPI.port.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";

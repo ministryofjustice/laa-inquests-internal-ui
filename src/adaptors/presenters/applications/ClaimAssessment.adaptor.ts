@@ -4,8 +4,8 @@ import type { BuildClaimRejectionViewUseCase } from "#src/use-cases/applications
 import { ProcessClaimAssessmentUseCase } from "#src/use-cases/applications/claims/ProcessClaimAssessment.useCase.js";
 import type { ProcessNilBillAndPOAPayInFullDecisionUseCase } from "#src/use-cases/applications/claims/ProcessNilBillAndPOAPayInFullDecision.useCase.js";
 import type { RejectClaimUseCase } from "#src/use-cases/applications/claims/RejectClaim.useCase.js";
-import { ClaimAssessmentValidator } from "#src/adaptors/presenter/applications/ClaimAssessment.validator.js";
-import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenter/applications/ClaimAssessmentNavigation.helper.js";
+import { ClaimAssessmentValidator } from "#src/adaptors/presenters/applications/ClaimAssessment.validator.js";
+import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenters/applications/ClaimAssessmentNavigation.helper.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import {
   ASSESS_CLAIM_DECISIONS,
@@ -13,13 +13,13 @@ import {
   CLAIM_STATUS_TAG_CLASSES,
   DISPOSITION,
 } from "#src/infrastructure/locales/constants.js";
-import { formatClaimAssessmentView } from "#src/adaptors/presenter/applications/ClaimAssessment.formatter.js";
-import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
+import { formatClaimAssessmentView } from "#src/adaptors/presenters/applications/ClaimAssessment.formatter.js";
+import { labelForCode } from "#src/adaptors/presenters/utils/codeLabel.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import type {
   AssessClaimForm,
   AssessClaimFormErrors,
-} from "#src/adaptors/presenter/models/form.types.js";
+} from "#src/adaptors/presenters/models/form.types.js";
 import type {
   ClaimIdParams,
   TypedRequest,

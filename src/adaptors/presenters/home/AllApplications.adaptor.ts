@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 import type { ApplicationSummary } from "#src/adaptors/models/application.types.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import { formatDateTime } from "#src/utils/dateFormatter.js";
-import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
+import { labelForCode } from "#src/adaptors/presenters/utils/codeLabel.js";
 import { PLACEHOLDER_VALUE } from "#src/infrastructure/locales/constants.js";
 import type { BuildApplicationsListViewUseCase } from "#src/use-cases/home/BuildApplicationsListView.useCase.js";
 

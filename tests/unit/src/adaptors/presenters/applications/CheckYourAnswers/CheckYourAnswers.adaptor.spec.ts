@@ -1,7 +1,7 @@
 import { strict as assert } from "assert";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
 import type { Request, Response } from "express";
-import { CheckYourAnswersAdaptor } from "#src/adaptors/presenter/applications/CheckYourAnswers/CheckYourAnswers.adaptor.js";
+import { CheckYourAnswersAdaptor } from "#src/adaptors/presenters/applications/CheckYourAnswers/CheckYourAnswers.adaptor.js";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import { BuildCheckYourAnswersViewUseCase } from "#src/use-cases/applications/claims/BuildCheckYourAnswersView.useCase.js";
 import { PayInFullClaimUseCase } from "#src/use-cases/applications/claims/PayInFullClaim.useCase.js";

@@ -1,7 +1,7 @@
 import { assert } from "chai";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
-import { ApplicationDecisionValidator } from "#src/adaptors/presenter/applications/ApplicationDecision/ApplicationDecision.validator.js";
-import { JustificationForm } from "#src/adaptors/presenter/applications/ApplicationDecision/models/form.types.js";
+import { ApplicationDecisionValidator } from "#src/adaptors/presenters/applications/ApplicationDecision/ApplicationDecision.validator.js";
+import { JustificationForm } from "#src/adaptors/presenters/applications/ApplicationDecision/models/form.types.js";
 
 describe("ApplicationDecisionValidator", () => {
   const validator = new ApplicationDecisionValidator();

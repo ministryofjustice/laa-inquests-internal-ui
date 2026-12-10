@@ -2,7 +2,7 @@ import { strict as assert } from "assert";
 import {
   labelForCode,
   refusalReasonLabel,
-} from "#src/adaptors/presenter/utils/codeLabel.js";
+} from "#src/adaptors/presenters/utils/codeLabel.js";
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { copy } from "#tests/unit/helpers/copy.js";
 

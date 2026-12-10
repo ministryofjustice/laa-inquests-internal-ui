@@ -1,5 +1,5 @@
 import { assert } from "chai";
-import { PublicAuthorityValidator } from "#src/adaptors/presenter/applications/PublicAuthority/PublicAuthority.validator.js";
+import { PublicAuthorityValidator } from "#src/adaptors/presenters/applications/PublicAuthority/PublicAuthority.validator.js";
 
 describe("PublicAuthorityValidator", () => {
   const validator = new PublicAuthorityValidator();

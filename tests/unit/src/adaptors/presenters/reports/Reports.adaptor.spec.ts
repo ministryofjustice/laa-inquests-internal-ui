@@ -2,16 +2,16 @@ import { strict as assert } from "assert";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
 import sinon from "sinon";
 import type { Request, Response } from "express";
-import { ReportsAdaptor } from "#src/adaptors/presenter/reports/Reports.adaptor.js";
+import { ReportsAdaptor } from "#src/adaptors/presenters/reports/Reports.adaptor.js";
 import type { DownloadApplicationsBacklogReportUseCase } from "#src/use-cases/reports/DownloadApplicationsBacklogReport.useCase.js";
 import type { DownloadClaimsBacklogReportUseCase } from "#src/use-cases/reports/DownloadClaimsBacklogReport.useCase.js";
 import type { DownloadCostEstimationReportUseCase } from "#src/use-cases/reports/DownloadCostEstimationReport.useCase.js";
 import type { DownloadDateRangeReportUseCase } from "#src/use-cases/reports/DownloadDateRangeReport.useCase.js";
-import type { DateRangeReportValidator } from "#src/adaptors/presenter/reports/DateRangeReport/DateRangeReport.validator.js";
+import type { DateRangeReportValidator } from "#src/adaptors/presenters/reports/DateRangeReport/DateRangeReport.validator.js";
 import {
   DATE_RANGE_REPORTS,
   findDateRangeReport,
-} from "#src/adaptors/presenter/reports/reportDefinitions.js";
+} from "#src/adaptors/presenters/reports/reportDefinitions.js";
 import {
   HTTP_BAD_REQUEST,
   HTTP_TOO_MANY_REQUESTS,

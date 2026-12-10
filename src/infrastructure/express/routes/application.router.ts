@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response, Router } from "express";
-import type { ApplicationAdaptor } from "#src/adaptors/presenter/applications/Application.adaptor.js";
-import type { CertificateAdaptor } from "#src/adaptors/presenter/applications/Certificate.adaptor.js";
-import type { SearchApplicationAdaptor } from "#src/adaptors/presenter/applications/SearchApplication/SearchApplication.adaptor.js";
+import type { ApplicationAdaptor } from "#src/adaptors/presenters/applications/Application.adaptor.js";
+import type { CertificateAdaptor } from "#src/adaptors/presenters/applications/Certificate.adaptor.js";
+import type { SearchApplicationAdaptor } from "#src/adaptors/presenters/applications/SearchApplication/SearchApplication.adaptor.js";
 
 function createApplicationRouter(
   applicationRouter: Router,

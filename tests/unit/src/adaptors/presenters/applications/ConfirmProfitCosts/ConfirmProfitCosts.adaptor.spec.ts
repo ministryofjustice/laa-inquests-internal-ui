@@ -2,9 +2,9 @@ import { strict as assert } from "assert";
 import sinon from "sinon";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
 import type { Request, Response } from "express";
-import { ConfirmProfitCostsAdaptor } from "#src/adaptors/presenter/applications/ConfirmProfitCosts/ConfirmProfitCosts.adaptor.js";
-import { ConfirmProfitCostsValidator } from "#src/adaptors/presenter/applications/ConfirmProfitCosts/ConfirmProfitCosts.validator.js";
-import type { ConfirmProfitCostsForm } from "#src/adaptors/presenter/applications/ConfirmProfitCosts/models/form.types.js";
+import { ConfirmProfitCostsAdaptor } from "#src/adaptors/presenters/applications/ConfirmProfitCosts/ConfirmProfitCosts.adaptor.js";
+import { ConfirmProfitCostsValidator } from "#src/adaptors/presenters/applications/ConfirmProfitCosts/ConfirmProfitCosts.validator.js";
+import type { ConfirmProfitCostsForm } from "#src/adaptors/presenters/applications/ConfirmProfitCosts/models/form.types.js";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import type {

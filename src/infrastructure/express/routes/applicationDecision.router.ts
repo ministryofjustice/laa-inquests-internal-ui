@@ -1,11 +1,11 @@
 import type { Request, Response, Router } from "express";
-import type { ApplicationDecisionAdaptor } from "#src/adaptors/presenter/applications/ApplicationDecision/ApplicationDecision.adaptor.js";
+import type { ApplicationDecisionAdaptor } from "#src/adaptors/presenters/applications/ApplicationDecision/ApplicationDecision.adaptor.js";
 import type { IdParams, TypedRequest } from "../api.types.js";
 import type {
   ApplicationDecisionForm,
   JustificationForm,
   CertificateStartDateForm,
-} from "#src/adaptors/presenter/applications/ApplicationDecision/models/form.types.js";
+} from "#src/adaptors/presenters/applications/ApplicationDecision/models/form.types.js";
 
 export function createApplicationDecisionRouter(
   applicationDecisionRouter: Router,

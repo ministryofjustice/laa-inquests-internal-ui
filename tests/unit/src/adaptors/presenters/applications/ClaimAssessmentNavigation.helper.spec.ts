@@ -2,7 +2,7 @@ import { strict as assert } from "assert";
 import sinon from "sinon";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
 import type { Request } from "express";
-import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenter/applications/ClaimAssessmentNavigation.helper.js";
+import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenters/applications/ClaimAssessmentNavigation.helper.js";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 
 describe("ClaimAssessmentNavigationHelper", () => {

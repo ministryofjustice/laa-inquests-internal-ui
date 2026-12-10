@@ -3,8 +3,8 @@ import sinon from "sinon";
 import {
   buildDateRangeTooLongErrors,
   DateRangeReportValidator,
-} from "#src/adaptors/presenter/reports/DateRangeReport/DateRangeReport.validator.js";
-import type { DateRangeReportForm } from "#src/adaptors/presenter/reports/DateRangeReport/models/form.types.js";
+} from "#src/adaptors/presenters/reports/DateRangeReport/DateRangeReport.validator.js";
+import type { DateRangeReportForm } from "#src/adaptors/presenters/reports/DateRangeReport/models/form.types.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 
 const validationErrors = en.pages.reports.dateRange.validationErrors;

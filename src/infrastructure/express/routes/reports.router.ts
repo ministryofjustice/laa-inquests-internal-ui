@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response, Router } from "express";
-import type { ReportsAdaptor } from "#src/adaptors/presenter/reports/Reports.adaptor.js";
+import type { ReportsAdaptor } from "#src/adaptors/presenters/reports/Reports.adaptor.js";
 import { setupReportRateLimiter } from "../middleware/security/setupReportsRateLimiter.js";
 import config from "#src/infrastructure/config/config.js";
-import { DATE_RANGE_REPORTS } from "#src/adaptors/presenter/reports/reportDefinitions.js";
+import { DATE_RANGE_REPORTS } from "#src/adaptors/presenters/reports/reportDefinitions.js";
 
 export function createReportsRouter(
   reportsRouter: Router,

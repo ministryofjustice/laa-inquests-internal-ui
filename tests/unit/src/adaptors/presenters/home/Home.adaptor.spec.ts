@@ -2,7 +2,7 @@ import { assert } from "chai";
 import { stubInterface } from "ts-sinon";
 import type { Request, Response } from "express";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
-import { HomeAdaptor } from "#src/adaptors/presenter/home/Home.adaptor.js";
+import { HomeAdaptor } from "#src/adaptors/presenters/home/Home.adaptor.js";
 
 describe("Home adaptor", () => {
   describe("renderHome", () => {

@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response, Router } from "express";
-import type { CookiesAdaptor } from "#src/adaptors/presenter/cookies/Cookies.adaptor.js";
+import type { CookiesAdaptor } from "#src/adaptors/presenters/cookies/Cookies.adaptor.js";
 
 export function createCookiesRouter(
   cookiesRouter: Router,
