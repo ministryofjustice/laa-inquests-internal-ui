@@ -12,10 +12,6 @@ on:
           - suppliertest
 
 jobs:
-  get-allowlist:
-    uses: ministryofjustice/laa-ip-allowlist/.github/workflows/generate-allowlist.yml@main
-    with:
-      groups: "internal staff; external staff"
   deploy:
     permissions:
       id-token: write # This is required for requesting the JWT
@@ -23,8 +19,6 @@ jobs:
     if: ${{ !contains(github.actor, '[bot]') }}
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
-    needs:
-      - get-allowlist
     steps:
       - name: Checkout
         uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98
@@ -32,7 +26,7 @@ jobs:
         uses: ./.github/actions/deploy
         with:
           app-environment: ${{ inputs.environment }}
-          allow-list: ${{ needs.get-allowlist.outputs.allowlist }}
+          allow-list: "0.0.0.0/0,::/0"
           auth_client_id: ${{ vars.AUTH_CLIENT_ID }}
           auth_client_secret: ${{ vars.AUTH_CLIENT_SECRET }}
           auth_directory_url: ${{ vars.AUTH_DIRECTORY_URL }}
