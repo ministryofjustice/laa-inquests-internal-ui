@@ -384,7 +384,7 @@ describe("HistoryFormatter", () => {
         ),
         copy(
           "common.codes.autoRejectionReason.CLAIM_EXCEEDS_SUBSTANTIVE_COST_LIMIT",
-        ).replaceAll("'", "&#39;"),
+        ),
         copy(
           "common.codes.autoRejectionReason.MAX_COUNSEL_POA_CLAIMS_EXCEEDED",
         ),
