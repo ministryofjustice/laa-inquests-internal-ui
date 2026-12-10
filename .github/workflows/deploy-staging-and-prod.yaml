@@ -7,6 +7,8 @@ on:
 
 jobs:
   get-allowlist:
+    permissions:
+      contents: read # This is required for actions/checkout
     uses: ministryofjustice/laa-ip-allowlist/.github/workflows/generate-allowlist.yml@main
     with:
       groups: "internal staff; external staff"
