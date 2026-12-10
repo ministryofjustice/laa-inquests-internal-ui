@@ -18,21 +18,27 @@ View the [full technical documentation here](https://ministryofjustice.github.io
 
 #### Installing Yarn
 
-This project uses Yarn 4.10.3 managed by corepack (built into Node.js 16.10+). To ensure all team members use the same version, follow these installation steps:
+This project uses Yarn 4.10.3 managed by corepack. Corepack is bundled with Node.js 16.10 to 24 but not with Node.js 25+, so it must be installed separately. To ensure all team members use the same version, follow these installation steps:
 
-1. **Enable corepack (if not already enabled):**
+1. **Install corepack (Node.js 25+ only, if `corepack` is not found):**
+
+   ```shell
+   npm install -g corepack --force
+   ```
+
+2. **Enable corepack:**
 
    ```shell
    corepack enable
    ```
 
-2. **Install dependencies:**
+3. **Install dependencies:**
 
    ```shell
    yarn install
    ```
 
-3. **Verify the installation:**
+4. **Verify the installation:**
 
    ```shell
    yarn --version
@@ -41,6 +47,7 @@ This project uses Yarn 4.10.3 managed by corepack (built into Node.js 16.10+). T
 
 **To Note:**
 
+- If you use nvm, global packages and shims are per Node version, so repeat steps 1 and 2 after every `nvm install`. A `yarn: command not found` error after switching Node versions means corepack is not enabled for that version
 - Corepack automatically uses the Yarn version specified in the `packageManager` field of `package.json`. No additional setup is required once corepack is enabled
 - Corepack is the preferred `yarn` way, to install the package manager, instead of `npm install -g yarn` in your ci/cd pipeline
 - `yarn install --immutable` ensures that the lockfile (`yarn.lock`) is not modified during the installation process
