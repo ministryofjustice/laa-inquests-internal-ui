@@ -125,7 +125,7 @@ jobs:
   get-allowlist:
     uses: ministryofjustice/laa-ip-allowlist/.github/workflows/generate-allowlist.yml@main
     with:
-      groups: "external staff;internal staff" # TODO: figure out groups
+      groups: "internal staff"
 
   deploy:
     permissions:
