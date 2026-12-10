@@ -20,10 +20,10 @@ View the [full technical documentation here](https://ministryofjustice.github.io
 
 This project uses Yarn 4.10.3 managed by corepack. Corepack is bundled with Node.js 16.10 to 24 but not with Node.js 25+, so it must be installed separately. To ensure all team members use the same version, follow these installation steps:
 
-1. **Install corepack (Node.js 25+ only, if `corepack` is not found):**
+1. **Install corepack:**
 
    ```shell
-   npm install -g corepack --force
+   npm install -g corepack
    ```
 
 2. **Enable corepack:**
