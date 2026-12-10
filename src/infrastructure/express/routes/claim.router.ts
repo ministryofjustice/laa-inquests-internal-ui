@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response, Router } from "express";
 
-import type { SearchClaimAdaptor } from "#src/adaptors/presenter/applications/SearchClaim/SearchClaim.adaptor.js";
+import type { SearchClaimAdaptor } from "#src/adaptors/presenters/applications/SearchClaim/SearchClaim.adaptor.js";
 
 function createClaimRouter(
   claimRouter: Router,

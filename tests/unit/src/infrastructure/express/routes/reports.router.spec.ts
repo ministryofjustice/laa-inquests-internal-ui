@@ -4,8 +4,8 @@ import sinon from "sinon";
 import { stubInterface } from "ts-sinon";
 import type { NextFunction, Request, Response } from "express";
 import { createReportsRouter } from "#src/infrastructure/express/routes/reports.router.js";
-import type { ReportsAdaptor } from "#src/adaptors/presenter/reports/Reports.adaptor.js";
-import { DATE_RANGE_REPORTS } from "#src/adaptors/presenter/reports/reportDefinitions.js";
+import type { ReportsAdaptor } from "#src/adaptors/presenters/reports/Reports.adaptor.js";
+import { DATE_RANGE_REPORTS } from "#src/adaptors/presenters/reports/reportDefinitions.js";
 
 interface RouteLayer {
   route?: {

@@ -16,7 +16,7 @@ import {
   SESSION_EXPIRED_QUERY_FLAG,
   SESSION_TERMINATION_REASONS,
 } from "#src/infrastructure/locales/constants.js";
-import { findReportByDownloadPath } from "#src/adaptors/presenter/reports/reportDefinitions.js";
+import { findReportByDownloadPath } from "#src/adaptors/presenters/reports/reportDefinitions.js";
 import { hashSessionId } from "#src/infrastructure/express/session/sessionHash.js";
 import { logSessionTerminated } from "#src/infrastructure/express/session/sessionAudit.js";
 

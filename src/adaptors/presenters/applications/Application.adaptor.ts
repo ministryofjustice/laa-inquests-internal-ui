@@ -9,7 +9,7 @@ import { AddHistoryNoteUseCase } from "#src/use-cases/applications/history/AddHi
 import { formatCurrency } from "#src/utils/formatter.js";
 import { formatDate } from "#src/utils/dateFormatter.js";
 import { getClaimCost } from "#src/utils/claim.js";
-import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
+import { labelForCode } from "#src/adaptors/presenters/utils/codeLabel.js";
 import {
   CLAIM_STATUS_TAG_CLASSES,
   PROTECTED_APPLICATION_FINAL_STATES,
@@ -20,21 +20,21 @@ import {
   hasPermission,
   PERMISSIONS,
 } from "#src/infrastructure/config/accessControl.js";
-import { formatHistoryRows } from "#src/adaptors/presenter/applications/History.formatter.js";
+import { formatHistoryRows } from "#src/adaptors/presenters/applications/History.formatter.js";
 import {
   buildHistoryPagination,
   type HistoryView,
-} from "#src/adaptors/presenter/applications/History.pagination.js";
+} from "#src/adaptors/presenters/applications/History.pagination.js";
 import {
   getHomeAddressDisplay,
   getCorrespondenceDisplay,
   mapApplication,
   mapPreviousApplicationAnswerForDisplay,
   mapProceeding,
-} from "#src/adaptors/presenter/applications/Application.formatter.js";
+} from "#src/adaptors/presenters/applications/Application.formatter.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
-import { AddHistoryNoteValidator } from "#src/adaptors/presenter/applications/AddHistoryNote.validator.js";
-import type { AddHistoryNoteForm } from "#src/adaptors/presenter/models/form.types.js";
+import { AddHistoryNoteValidator } from "#src/adaptors/presenters/applications/AddHistoryNote.validator.js";
+import type { AddHistoryNoteForm } from "#src/adaptors/presenters/models/form.types.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { GetCoronersLetterDocumentUseCase } from "#src/use-cases/applications/documents/GetCoronersLetterDocument.useCase.js";
 import { formatAddressToHtml } from "#src/utils/addressFormatter.js";

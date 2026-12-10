@@ -3,7 +3,7 @@ import {
   JOURNEY_TYPES,
   JOURNEYS,
 } from "#src/infrastructure/config/journeySequences.js";
-import { JOURNEY_NOT_STARTED } from "#src/adaptors/presenter/utils/journeyStepHelper.js";
+import { JOURNEY_NOT_STARTED } from "#src/adaptors/presenters/utils/journeyStepHelper.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 
 const STEP_NOT_IN_SEQUENCE = -1;

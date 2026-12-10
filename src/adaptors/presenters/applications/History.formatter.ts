@@ -3,7 +3,7 @@ import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js
 import {
   labelForCode,
   refusalReasonLabel,
-} from "#src/adaptors/presenter/utils/codeLabel.js";
+} from "#src/adaptors/presenters/utils/codeLabel.js";
 import { HISTORY_EVENT_REFERENCE } from "#src/infrastructure/locales/constants.js";
 import type { HistoryEvent } from "#src/adaptors/models/application.types.js";
 

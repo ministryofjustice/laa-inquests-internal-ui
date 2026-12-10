@@ -1,4 +1,4 @@
-import { SearchClaimValidator } from "#src/adaptors/presenter/applications/SearchClaim/SearchClaim.validator.js";
+import { SearchClaimValidator } from "#src/adaptors/presenters/applications/SearchClaim/SearchClaim.validator.js";
 import { assert } from "chai";
 
 describe("SearchClaimValidator", () => {

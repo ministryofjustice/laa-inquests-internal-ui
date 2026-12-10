@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response, Router } from "express";
-import type { HelpAdaptor } from "#src/adaptors/presenter/footer/Help.adaptor.js";
+import type { HelpAdaptor } from "#src/adaptors/presenters/footer/Help.adaptor.js";
 
 export function createHelpRouter(
   helpRouter: Router,

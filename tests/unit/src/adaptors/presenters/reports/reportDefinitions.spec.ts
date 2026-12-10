@@ -4,7 +4,7 @@ import {
   DIRECT_DOWNLOAD_REPORTS,
   findDateRangeReport,
   findReportByDownloadPath,
-} from "#src/adaptors/presenter/reports/reportDefinitions.js";
+} from "#src/adaptors/presenters/reports/reportDefinitions.js";
 import {
   PERMISSIONS,
   PERMISSION_ROLE_MAP,

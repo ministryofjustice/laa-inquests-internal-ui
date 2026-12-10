@@ -1,4 +1,4 @@
-import type { FormErrorMessage } from "#src/adaptors/presenter/models/form.types.js";
+import type { FormErrorMessage } from "#src/adaptors/presenters/models/form.types.js";
 
 export interface ApplicationDecisionForm {
   "overall-decision": string;

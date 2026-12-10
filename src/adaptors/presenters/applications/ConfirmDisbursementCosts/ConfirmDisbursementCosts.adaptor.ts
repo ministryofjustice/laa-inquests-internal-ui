@@ -6,12 +6,12 @@ import type {
 } from "#src/infrastructure/express/api.types.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import type {
-  ConfirmProfitCostsForm,
-  ConfirmProfitCostsFormErrors,
+  ConfirmDisbursementCostsForm,
+  ConfirmDisbursementCostsFormErrors,
 } from "./models/form.types.js";
-import type { ConfirmProfitCostsValidator } from "./ConfirmProfitCosts.validator.js";
+import type { ConfirmDisbursementCostsValidator } from "./ConfirmDisbursementCosts.validator.js";
 import { EMPTY_ARR_LENGTH } from "#src/infrastructure/locales/constants.js";
-import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenter/applications/ClaimAssessmentNavigation.helper.js";
+import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenters/applications/ClaimAssessmentNavigation.helper.js";
 import { completeStepAndRedirect } from "../../utils/journeyStepHelper.js";
 import { JOURNEY_TYPES } from "#src/infrastructure/config/journeySequences.js";
 
@@ -23,40 +23,40 @@ interface ErrorSummaryItem {
 }
 
 const ERROR_FIELD_HREFS: Array<{
-  field: keyof ConfirmProfitCostsFormErrors;
+  field: keyof ConfirmDisbursementCostsFormErrors;
   href: string;
 }> = [
+  { field: "zeroVatTotal", href: "#zero-vat-total" },
   { field: "netTotal", href: "#net-total" },
   { field: "grossTotal", href: "#gross-total" },
-  { field: "zeroVatTotal", href: "#zero-vat-total" },
 ];
 
-export class ConfirmProfitCostsAdaptor {
+export class ConfirmDisbursementCostsAdaptor {
   private readonly navigationHelper: ClaimAssessmentNavigationHelper;
 
   constructor(
     private readonly sessionHelper: SessionHelper,
-    private readonly validator: ConfirmProfitCostsValidator,
+    private readonly validator: ConfirmDisbursementCostsValidator,
   ) {
     this.navigationHelper = new ClaimAssessmentNavigationHelper(
       this.sessionHelper,
     );
   }
 
-  renderConfirmProfitCostsPage(
+  renderConfirmDisbursementCostsPage(
     req: Request,
     res: Response,
     laaReference: string,
     claimReference: string,
-    errorSummaries?: Partial<ConfirmProfitCostsFormErrors>,
-    formValues?: Partial<ConfirmProfitCostsForm>,
+    errorSummaries?: Partial<ConfirmDisbursementCostsFormErrors>,
+    formValues?: Partial<ConfirmDisbursementCostsForm>,
   ): void {
     logger.logInfo({
-      functionName: "render_confirm_profit_costs_page",
-      message: "Confirm profit costs page requested",
+      functionName: "render_confirm_disbursement_costs_page",
+      message: "Confirm disbursement costs page requested",
       request: req,
       extraContext: {
-        event: "confirm_profit_costs_page_requested",
+        event: "confirm_disbursement_costs_page_requested",
         laa_reference: laaReference,
         claim_reference: claimReference,
       },
@@ -70,11 +70,11 @@ export class ConfirmProfitCostsAdaptor {
     );
     const totals = this.#resolveFormValues(formValues, sessionData);
 
-    res.render("application/claims/confirm-profit-costs/index", {
+    res.render("application/claims/confirm-disbursement-costs/index", {
       backUrl: this.navigationHelper.resolveBackLinkUrl(
         req,
         `/applications/${laaReference}/claims/${claimReference}/check-your-answers`,
-        `/applications/${laaReference}/claims/${claimReference}`,
+        `/applications/${laaReference}/claims/${claimReference}/confirm-profit-costs`,
       ),
       laaReference,
       claimReference,
@@ -87,7 +87,7 @@ export class ConfirmProfitCostsAdaptor {
   }
 
   #buildErrorList(
-    errorSummaries: Partial<ConfirmProfitCostsFormErrors>,
+    errorSummaries: Partial<ConfirmDisbursementCostsFormErrors>,
   ): ErrorSummaryItem[] {
     const errorList: ErrorSummaryItem[] = [];
 
@@ -106,21 +106,21 @@ export class ConfirmProfitCostsAdaptor {
   }
 
   #resolveFormValues(
-    formValues: Partial<ConfirmProfitCostsForm> | undefined,
+    formValues: Partial<ConfirmDisbursementCostsForm> | undefined,
     sessionData: Record<string, string> | null,
   ): { netTotal: string; grossTotal: string; zeroVatTotal: string } {
     return {
       netTotal: this.#resolveFormOrSessionValue(
         formValues?.["net-total"],
-        sessionData?.netTotal,
+        sessionData?.disbursementNetTotal,
       ),
       grossTotal: this.#resolveFormOrSessionValue(
         formValues?.["gross-total"],
-        sessionData?.grossTotal,
+        sessionData?.disbursementGrossTotal,
       ),
       zeroVatTotal: this.#resolveFormOrSessionValue(
         formValues?.["zero-vat-total"],
-        sessionData?.zeroVatTotal,
+        sessionData?.disbursementZeroVatTotal,
       ),
     };
   }
@@ -132,8 +132,8 @@ export class ConfirmProfitCostsAdaptor {
     return formValue ?? sessionValue ?? "";
   }
 
-  processConfirmProfitCostsForm(
-    req: TypedRequest<ConfirmProfitCostsForm, ClaimIdParams>,
+  processConfirmDisbursementCostsForm(
+    req: TypedRequest<ConfirmDisbursementCostsForm, ClaimIdParams>,
     res: Response,
   ): void {
     const {
@@ -142,21 +142,21 @@ export class ConfirmProfitCostsAdaptor {
     } = req;
 
     logger.logInfo({
-      functionName: "process_confirm_profit_costs_form",
-      message: "Confirm profit costs form submitted",
+      functionName: "process_confirm_disbursement_costs_form",
+      message: "Confirm disbursement costs form submitted",
       request: req as unknown as Request,
       extraContext: {
-        event: "confirm_profit_costs_form_submitted",
+        event: "confirm_disbursement_costs_form_submitted",
         laa_reference: laaReference,
         claim_reference: claimReference,
       },
     });
 
     const errorSummaries =
-      this.validator.validateConfirmProfitCostsForm(formBody);
+      this.validator.validateConfirmDisbursementCostsForm(formBody);
 
     if (Object.keys(errorSummaries).length > EMPTY_ARR_LENGTH) {
-      this.renderConfirmProfitCostsPage(
+      this.renderConfirmDisbursementCostsPage(
         req as unknown as Request,
         res,
         laaReference,
@@ -168,20 +168,15 @@ export class ConfirmProfitCostsAdaptor {
     }
 
     this.sessionHelper.storeSessionData(req, SESSION_NAMESPACE, {
-      netTotal: formBody["net-total"].trim(),
-      grossTotal: formBody["gross-total"].trim(),
-      zeroVatTotal: formBody["zero-vat-total"].trim(),
+      disbursementNetTotal: formBody["net-total"].trim(),
+      disbursementGrossTotal: formBody["gross-total"].trim(),
+      disbursementZeroVatTotal: formBody["zero-vat-total"].trim(),
     });
 
-    const continueUrl = this.navigationHelper.resolveContinueUrl(
-      req as unknown as Request,
-      `/applications/${laaReference}/claims/${claimReference}/check-your-answers`,
-      `/applications/${laaReference}/claims/${claimReference}/confirm-disbursement-costs`,
-    );
     completeStepAndRedirect(
       req as unknown as Request,
       res,
-      continueUrl,
+      `/applications/${laaReference}/claims/${claimReference}/check-your-answers`,
       JOURNEY_TYPES.CLAIM_DECISION,
     );
   }

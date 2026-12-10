@@ -139,7 +139,7 @@ shown only when `hasPermission` allows it. Role mappings mirror the Inquests API
 The payments extract, claims and applications processing, costs for other
 departments and user audit trail pages all use the reusable
 `views/reports/date-range-report.njk` template. Each report is described once in
-`adaptors/presenter/reports/reportDefinitions.ts` (URL slug, maximum date range
+`adaptors/presenters/reports/reportDefinitions.ts` (URL slug, maximum date range
 in days, permission). The form page is `GET /reports/<slug>` and it submits to
 `GET /reports/<slug>/download`, which shares the page's route policy prefix.
 Adding another date range report means adding a definition, its locale content

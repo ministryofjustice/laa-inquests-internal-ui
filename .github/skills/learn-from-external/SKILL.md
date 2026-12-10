@@ -24,7 +24,7 @@ Use this skill when the user asks to:
 - mirror, match, align with, or port from external
 - compare internal vs external implementation
 - adopt external's hexagonal architecture patterns
-- replicate adaptor/port/presenter/infrastructure/test style from external
+- replicate adaptor/port/presenters/infrastructure/test style from external
 
 Trigger phrases include:
 

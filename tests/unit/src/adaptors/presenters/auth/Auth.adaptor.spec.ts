@@ -2,7 +2,7 @@ import { strict as assert } from "assert";
 import sinon from "sinon";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
 import type { Request, Response, NextFunction } from "express";
-import { AuthAdaptor } from "#src/adaptors/presenter/auth/Auth.adaptor.js";
+import { AuthAdaptor } from "#src/adaptors/presenters/auth/Auth.adaptor.js";
 import type { AuthPort } from "#src/ports/auth/Auth.port.js";
 import config from "#src/infrastructure/config/config.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };

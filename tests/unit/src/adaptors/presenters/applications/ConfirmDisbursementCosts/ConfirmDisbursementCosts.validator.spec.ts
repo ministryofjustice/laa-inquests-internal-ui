@@ -1,6 +1,6 @@
 import { strict as assert } from "assert";
-import { ConfirmDisbursementCostsValidator } from "#src/adaptors/presenter/applications/ConfirmDisbursementCosts/ConfirmDisbursementCosts.validator.js";
-import type { ConfirmDisbursementCostsForm } from "#src/adaptors/presenter/applications/ConfirmDisbursementCosts/models/form.types.js";
+import { ConfirmDisbursementCostsValidator } from "#src/adaptors/presenters/applications/ConfirmDisbursementCosts/ConfirmDisbursementCosts.validator.js";
+import type { ConfirmDisbursementCostsForm } from "#src/adaptors/presenters/applications/ConfirmDisbursementCosts/models/form.types.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 
 const validationErrors =

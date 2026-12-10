@@ -2,7 +2,7 @@ import { EMPTY_ARR_LENGTH } from "#src/infrastructure/locales/constants.js";
 import type {
   PublicAuthorityForm,
   PublicAuthorityFormErrors,
-} from "#src/adaptors/presenter/applications/PublicAuthority/models/form.types.js";
+} from "#src/adaptors/presenters/applications/PublicAuthority/models/form.types.js";
 import type { UseCaseResult } from "#src/use-cases/common/useCaseResult.types.js";
 
 interface ProcessPublicAuthoritySelectionInput {

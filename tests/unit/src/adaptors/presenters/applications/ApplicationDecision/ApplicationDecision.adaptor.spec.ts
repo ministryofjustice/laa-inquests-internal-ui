@@ -2,7 +2,7 @@ import { strict as assert } from "assert";
 import sinon from "sinon";
 import { stubInterface, StubbedInstance } from "ts-sinon";
 import type { Request, Response } from "express";
-import { ApplicationDecisionAdaptor } from "#src/adaptors/presenter/applications/ApplicationDecision/ApplicationDecision.adaptor.js";
+import { ApplicationDecisionAdaptor } from "#src/adaptors/presenters/applications/ApplicationDecision/ApplicationDecision.adaptor.js";
 import type { ApplicationPort } from "#src/ports/inquests-api/applications/ApplicationAPI/ApplicationAPI.port.js";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import { TypedRequest } from "#src/infrastructure/express/api.types.js";
@@ -11,9 +11,9 @@ import {
   ApplicationDecisionForm,
   JustificationForm,
   CertificateStartDateForm,
-} from "#src/adaptors/presenter/applications/ApplicationDecision/models/form.types.js";
+} from "#src/adaptors/presenters/applications/ApplicationDecision/models/form.types.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
-import { ApplicationDecisionValidator } from "#src/adaptors/presenter/applications/ApplicationDecision/ApplicationDecision.validator.js";
+import { ApplicationDecisionValidator } from "#src/adaptors/presenters/applications/ApplicationDecision/ApplicationDecision.validator.js";
 import type { ProcessCertificateStartDateUseCase } from "#src/use-cases/applications/decision/ProcessCertificateStartDate.useCase.js";
 import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";
 import { DecisionSessionData } from "#src/use-cases/applications/decision/PrepareDecisionForm.useCase.js";

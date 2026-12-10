@@ -2,7 +2,7 @@ import type {
   ClaimAssessmentFinalOrNilBillDetails,
   ClaimAssessmentViewData,
 } from "#src/use-cases/applications/claims/BuildClaimAssessmentView.useCase.js";
-import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
+import { labelForCode } from "#src/adaptors/presenters/utils/codeLabel.js";
 import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { PLACEHOLDER_VALUE } from "#src/infrastructure/locales/constants.js";
 

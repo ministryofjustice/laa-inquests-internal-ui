@@ -2,7 +2,7 @@ import { strict as assert } from "assert";
 import sinon from "sinon";
 import { stubInterface, StubbedInstance } from "ts-sinon";
 import type { Request, Response } from "express";
-import { ApplicationAdaptor } from "#src/adaptors/presenter/applications/Application.adaptor.js";
+import { ApplicationAdaptor } from "#src/adaptors/presenters/applications/Application.adaptor.js";
 import type { ApplicationPort } from "#src/ports/inquests-api/applications/ApplicationAPI/ApplicationAPI.port.js";
 import type { ClaimsPort } from "#src/ports/inquests-api/claims/ClaimsAPI/ClaimsAPI.port.js";
 import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";
@@ -15,7 +15,7 @@ import {
 } from "#src/use-cases/common/applicationError.js";
 import { GetCoronersLetterDocumentUseCase } from "#src/use-cases/applications/documents/GetCoronersLetterDocument.useCase.js";
 import { AddHistoryNoteUseCase } from "#src/use-cases/applications/history/AddHistoryNote.useCase.js";
-import { AddHistoryNoteValidator } from "#src/adaptors/presenter/applications/AddHistoryNote.validator.js";
+import { AddHistoryNoteValidator } from "#src/adaptors/presenters/applications/AddHistoryNote.validator.js";
 import { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";

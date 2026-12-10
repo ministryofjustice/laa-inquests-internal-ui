@@ -4,7 +4,7 @@ import { stubInterface, StubbedInstance } from "ts-sinon";
 import type { Request, Response } from "express";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { BuildCertificateViewUseCase } from "#src/use-cases/applications/overview/BuildCertificateView.useCase.js";
-import { CertificateAdaptor } from "#src/adaptors/presenter/applications/Certificate.adaptor.js";
+import { CertificateAdaptor } from "#src/adaptors/presenters/applications/Certificate.adaptor.js";
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { copy } from "#tests/unit/helpers/copy.js";
 import {

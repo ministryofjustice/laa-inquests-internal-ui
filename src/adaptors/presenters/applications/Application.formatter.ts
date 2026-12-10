@@ -8,7 +8,7 @@ import type {
   Proceeding,
 } from "#src/adaptors/models/application.types.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
-import { labelForCode } from "#src/adaptors/presenter/utils/codeLabel.js";
+import { labelForCode } from "#src/adaptors/presenters/utils/codeLabel.js";
 import { formatCurrency } from "#src/utils/formatter.js";
 
 export function mapCertificateTypeForDisplay(certificateType: string): string {

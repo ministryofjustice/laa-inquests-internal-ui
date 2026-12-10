@@ -1,7 +1,7 @@
 import { strict as assert } from "assert";
 import type { Request, Response } from "express";
 import { stubInterface, type StubbedInstance } from "ts-sinon";
-import { CookiesAdaptor } from "#src/adaptors/presenter/cookies/Cookies.adaptor.js";
+import { CookiesAdaptor } from "#src/adaptors/presenters/cookies/Cookies.adaptor.js";
 import config from "#src/infrastructure/config/config.js";
 import sinon from "sinon";
 import { logger } from "#src/infrastructure/logging/logger.js";

@@ -1,7 +1,7 @@
 import { assert } from "chai";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
-import { AddHistoryNoteValidator } from "#src/adaptors/presenter/applications/AddHistoryNote.validator.js";
-import type { AddHistoryNoteForm } from "#src/adaptors/presenter/models/form.types.js";
+import { AddHistoryNoteValidator } from "#src/adaptors/presenters/applications/AddHistoryNote.validator.js";
+import type { AddHistoryNoteForm } from "#src/adaptors/presenters/models/form.types.js";
 
 describe("AddHistoryNoteValidator", () => {
   const validator = new AddHistoryNoteValidator();

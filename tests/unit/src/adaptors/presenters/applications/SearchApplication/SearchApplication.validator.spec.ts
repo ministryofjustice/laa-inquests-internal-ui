@@ -1,4 +1,4 @@
-import { SearchApplicationValidator } from "#src/adaptors/presenter/applications/SearchApplication/SearchApplication.validator.js";
+import { SearchApplicationValidator } from "#src/adaptors/presenters/applications/SearchApplication/SearchApplication.validator.js";
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { assert } from "chai";
 import { copy } from "#tests/unit/helpers/copy.js";

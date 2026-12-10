@@ -1,6 +1,6 @@
 import { expect } from "chai";
 
-import { formatHistoryRows } from "#src/adaptors/presenter/applications/History.formatter.js";
+import { formatHistoryRows } from "#src/adaptors/presenters/applications/History.formatter.js";
 import { HISTORY_EVENT_REFERENCE } from "#src/infrastructure/locales/constants.js";
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { copy } from "#tests/unit/helpers/copy.js";

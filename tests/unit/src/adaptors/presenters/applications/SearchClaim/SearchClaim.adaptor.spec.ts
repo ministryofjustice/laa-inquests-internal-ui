@@ -2,8 +2,8 @@ import {
   StubbedInstance,
   stubInterface,
 } from "#node_modules/ts-sinon/dist/index.js";
-import { SearchClaimAdaptor } from "#src/adaptors/presenter/applications/SearchClaim/SearchClaim.adaptor.js";
-import { SearchClaimValidator } from "#src/adaptors/presenter/applications/SearchClaim/SearchClaim.validator.js";
+import { SearchClaimAdaptor } from "#src/adaptors/presenters/applications/SearchClaim/SearchClaim.adaptor.js";
+import { SearchClaimValidator } from "#src/adaptors/presenters/applications/SearchClaim/SearchClaim.validator.js";
 import type { RetrieveApplicationReferenceUseCase } from "#src/use-cases/applications/claims/RetrieveApplicationReference.useCase.js";
 import type { Request, Response } from "express";
 import { strict as assert } from "assert";

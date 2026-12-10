@@ -2,7 +2,7 @@ import { EMPTY_ARR_LENGTH } from "#src/infrastructure/locales/constants.js";
 import type {
   JustificationForm,
   JustificationFormErrors,
-} from "#src/adaptors/presenter/applications/ApplicationDecision/models/form.types.js";
+} from "#src/adaptors/presenters/applications/ApplicationDecision/models/form.types.js";
 import type { UseCaseResult } from "#src/use-cases/common/useCaseResult.types.js";
 import type { DecisionSessionData } from "#src/use-cases/applications/decision/PrepareDecisionForm.useCase.js";
 

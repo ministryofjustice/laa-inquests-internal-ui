@@ -4,7 +4,7 @@ import sinon from "sinon";
 import { stubInterface } from "ts-sinon";
 import type { NextFunction, Request, Response } from "express";
 import { createCookiesRouter } from "#src/infrastructure/express/routes/cookies.router.js";
-import type { CookiesAdaptor } from "#src/adaptors/presenter/cookies/Cookies.adaptor.js";
+import type { CookiesAdaptor } from "#src/adaptors/presenters/cookies/Cookies.adaptor.js";
 
 describe("createCookiesRouter", () => {
   describe("GET /", () => {

@@ -34,7 +34,7 @@ import type { GrantDecisionResult } from "#src/use-cases/applications/decision/G
 import type { RefuseDecisionResult } from "#src/use-cases/applications/decision/RefuseDecision.useCase.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { completeStepAndRedirect } from "../../utils/journeyStepHelper.js";
-import { refusalReasonLabel } from "#src/adaptors/presenter/utils/codeLabel.js";
+import { refusalReasonLabel } from "#src/adaptors/presenters/utils/codeLabel.js";
 import { JOURNEY_TYPES } from "#src/infrastructure/config/journeySequences.js";
 
 interface DecisionUseCases {

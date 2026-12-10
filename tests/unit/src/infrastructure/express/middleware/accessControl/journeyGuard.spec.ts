@@ -3,7 +3,7 @@ import sinon from "sinon";
 import { stubInterface } from "ts-sinon";
 import type { Request, Response } from "express";
 import { createJourneyGuard } from "#src/infrastructure/express/middleware/accessControl/journeyGuard.js";
-import { JOURNEY_NOT_STARTED } from "#src/adaptors/presenter/utils/journeyStepHelper.js";
+import { JOURNEY_NOT_STARTED } from "#src/adaptors/presenters/utils/journeyStepHelper.js";
 import {
   JOURNEY_TYPES,
   JOURNEYS,

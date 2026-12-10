@@ -4,7 +4,7 @@ import express from "express";
 import { stubInterface } from "ts-sinon";
 import type { Request, Response } from "express";
 import { createAuthRouter } from "#src/infrastructure/express/routes/auth.router.js";
-import type { AuthAdaptor } from "#src/adaptors/presenter/auth/Auth.adaptor.js";
+import type { AuthAdaptor } from "#src/adaptors/presenters/auth/Auth.adaptor.js";
 import { RECOGNISED_ROLES } from "#src/infrastructure/config/accessControl.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { hashSessionId } from "#src/infrastructure/express/session/sessionHash.js";
