@@ -147,14 +147,30 @@ export const HISTORY_EVENT_FORMATTERS: Partial<Record<string, EventFormatter>> =
         ),
       }),
     }),
-    [HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004]: (eventData, laaReference) => ({
-      heading: eventText("poaClaimAutoRejected", {
+    [HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004]: (eventData, laaReference) => {
+      const heading = eventText("poaClaimAutoRejected", {
         claimReference: claimReferenceLink(
           laaReference,
           eventData?.claimReference,
         ),
-      }),
-    }),
+      });
+      const reasons = eventData?.rejectionReasons;
+      if (reasons === undefined || reasons === null) {
+        return { heading };
+      }
+      if (!Array.isArray(reasons)) {
+        throw new Error("Invalid auto-rejection reasons in history event");
+      }
+      const detail = reasons
+        .map((reason: unknown) => {
+          if (typeof reason !== "string" || reason.trim() === "") {
+            throw new Error("Invalid auto-rejection reason in history event");
+          }
+          return escapeHtml(labelForCode("autoRejectionReason", reason));
+        })
+        .join("<br /><br />");
+      return { heading, detail, detailIsParagraph: true };
+    },
 
     [HISTORY_EVENT_REFERENCE.EVT_COM_APP_001]: () => ({
       heading: eventText("applicationSubmissionConfirmationSent"),
