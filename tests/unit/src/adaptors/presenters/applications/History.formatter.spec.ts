@@ -357,6 +357,131 @@ describe("HistoryFormatter", () => {
       );
     });
 
+    it("renders translated auto-rejection reasons beneath the existing heading", () => {
+      const reasons = [
+        "MAX_POA_CLAIMS_EXCEEDED",
+        "PROFIT_COST_POA_CLAIM_SUBMITTED_TOO_EARLY",
+        "CLAIM_EXCEEDS_SUBSTANTIVE_COST_LIMIT",
+        "MAX_COUNSEL_POA_CLAIMS_EXCEEDED",
+        "COUNSEL_FEE_POA_CLAIM_SUBMITTED_TOO_EARLY",
+      ];
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "System",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004,
+            eventData: { claimReference: "ABC123", rejectionReasons: reasons },
+          },
+        ],
+        laaReference,
+      );
+
+      const detail = [
+        copy("common.codes.autoRejectionReason.MAX_POA_CLAIMS_EXCEEDED"),
+        copy(
+          "common.codes.autoRejectionReason.PROFIT_COST_POA_CLAIM_SUBMITTED_TOO_EARLY",
+        ),
+        copy(
+          "common.codes.autoRejectionReason.CLAIM_EXCEEDS_SUBSTANTIVE_COST_LIMIT",
+        ).replaceAll("'", "&#39;"),
+        copy(
+          "common.codes.autoRejectionReason.MAX_COUNSEL_POA_CLAIMS_EXCEEDED",
+        ),
+        copy(
+          "common.codes.autoRejectionReason.COUNSEL_FEE_POA_CLAIM_SUBMITTED_TOO_EARLY",
+        ),
+      ].join("<br /><br />");
+      expect(row?.[2]?.html).to.equal(
+        `<strong>${eventCopy("poaClaimAutoRejected", { claimReference: claimLink("ABC123") })}</strong><p class="govuk-body govuk-!-margin-top-2">${detail}</p>`,
+      );
+    });
+
+    it("renders a single auto-rejection reason", () => {
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "System",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004,
+            eventData: {
+              claimReference: "ABC123",
+              rejectionReasons: ["MAX_POA_CLAIMS_EXCEEDED"],
+            },
+          },
+        ],
+        laaReference,
+      );
+
+      expect(row?.[2]?.html).to.equal(
+        `<strong>${eventCopy("poaClaimAutoRejected", { claimReference: claimLink("ABC123") })}</strong><p class="govuk-body govuk-!-margin-top-2">${copy("common.codes.autoRejectionReason.MAX_POA_CLAIMS_EXCEEDED")}</p>`,
+      );
+    });
+
+    it("escapes unrecognised reasons and does not treat inherited keys as labels", () => {
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "System",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004,
+            eventData: {
+              claimReference: "ABC123",
+              rejectionReasons: ["<script>unknown</script>", "constructor"],
+            },
+          },
+        ],
+        laaReference,
+      );
+
+      expect(row?.[2]?.html).to.contain(
+        "&lt;script&gt;unknown&lt;/script&gt;<br /><br />constructor",
+      );
+      expect(row?.[2]?.html).not.to.contain("<script>");
+    });
+
+    it("reports auto-rejection reasons that are not an array", () => {
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "System",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004,
+            eventData: {
+              claimReference: "ABC123",
+              rejectionReasons: "not an array",
+            },
+          },
+        ],
+        laaReference,
+      );
+
+      expect(row?.[2]?.html).to.equal(
+        `<strong>${eventCopy("formatError")}</strong>`,
+      );
+    });
+
+    it("reports invalid auto-rejection reason entries", () => {
+      const [row] = formatHistoryRows(
+        [
+          {
+            timestamp: "2026-08-17T08:35:24.110277Z",
+            actor: "System",
+            eventReference: HISTORY_EVENT_REFERENCE.EVT_BUS_CLM_004,
+            eventData: {
+              claimReference: "ABC123",
+              rejectionReasons: ["MAX_POA_CLAIMS_EXCEEDED", null],
+            },
+          },
+        ],
+        laaReference,
+      );
+
+      expect(row?.[2]?.html).to.equal(
+        `<strong>${eventCopy("formatError")}</strong>`,
+      );
+    });
+
     it("errors when the claim reference is absent from the claim submitted event", () => {
       const [row] = formatHistoryRows(
         [

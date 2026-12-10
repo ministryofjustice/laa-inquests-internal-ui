@@ -41,6 +41,13 @@
         "FINAL_BILL": "Final bill",
         "NIL_BILL": "Nil bill"
       },
+      "autoRejectionReason": {
+        "MAX_POA_CLAIMS_EXCEEDED": "Provider has already claimed 4 profit cost payments on account for this certificate in the last 12 months.",
+        "PROFIT_COST_POA_CLAIM_SUBMITTED_TOO_EARLY": "Profit cost payment on account was submitted less than 3 months after the certificate was granted.",
+        "CLAIM_EXCEEDS_SUBSTANTIVE_COST_LIMIT": "The payment on account exceeds the certificate's substantive cost limit.",
+        "MAX_COUNSEL_POA_CLAIMS_EXCEEDED": "Counsel has already claimed 4 payments on account for this certificate in the last 12 months.",
+        "COUNSEL_FEE_POA_CLAIM_SUBMITTED_TOO_EARLY": "Counsel fee payment on account was submitted less than 3 months after the certificate was granted."
+      },
       "claimStatus": {
         "SUBMITTED": "Submitted",
         "ACCEPTED": "Accepted",
