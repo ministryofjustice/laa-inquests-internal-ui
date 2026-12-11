@@ -100,6 +100,10 @@
   border-bottom: 0;
 }
 
+.app-header__account-name {
+  color: index.govuk-colour("white");
+}
+
 // Solid blue variant of the MoJ ticket panel content, used for the report download failure page.
 .moj-ticket-panel__content.app-ticket-panel__content--blue-fill {
   background-color: index.govuk-colour("blue");
