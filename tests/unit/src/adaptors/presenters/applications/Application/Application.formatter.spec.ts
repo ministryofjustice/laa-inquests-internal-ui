@@ -2,7 +2,7 @@ import { strict as assert } from "assert";
 import {
   getCorrespondenceDisplay,
   getHomeAddressDisplay,
-} from "#src/adaptors/presenters/applications/Application.formatter.js";
+} from "#src/adaptors/presenters/applications/Application/Application.formatter.js";
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import type { Application } from "#src/adaptors/models/application.types.js";
 import { copy } from "#tests/unit/helpers/copy.js";

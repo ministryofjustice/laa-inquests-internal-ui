@@ -11,7 +11,7 @@ import type {
 } from "./models/form.types.js";
 import type { ConfirmProfitCostsValidator } from "./ConfirmProfitCosts.validator.js";
 import { EMPTY_ARR_LENGTH } from "#src/infrastructure/locales/constants.js";
-import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenters/claims/ClaimAssessmentNavigation.helper.js";
+import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenters/claims/ClaimAssessment/ClaimAssessmentNavigation.helper.js";
 import { completeStepAndRedirect } from "../../utils/journeyStepHelper.js";
 import { JOURNEY_TYPES } from "#src/infrastructure/config/journeySequences.js";
 

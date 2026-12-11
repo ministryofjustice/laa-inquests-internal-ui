@@ -20,20 +20,20 @@ import {
   hasPermission,
   PERMISSIONS,
 } from "#src/infrastructure/config/accessControl.js";
-import { formatHistoryRows } from "#src/adaptors/presenters/applications/History.formatter.js";
+import { formatHistoryRows } from "#src/adaptors/presenters/applications/History/History.formatter.js";
 import {
   buildHistoryPagination,
   type HistoryView,
-} from "#src/adaptors/presenters/applications/History.pagination.js";
+} from "#src/adaptors/presenters/applications/History/History.pagination.js";
 import {
   getHomeAddressDisplay,
   getCorrespondenceDisplay,
   mapApplication,
   mapPreviousApplicationAnswerForDisplay,
   mapProceeding,
-} from "#src/adaptors/presenters/applications/Application.formatter.js";
+} from "#src/adaptors/presenters/applications/Application/Application.formatter.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
-import { AddHistoryNoteValidator } from "#src/adaptors/presenters/applications/AddHistoryNote.validator.js";
+import { AddHistoryNoteValidator } from "#src/adaptors/presenters/applications/History/AddHistoryNote.validator.js";
 import type { AddHistoryNoteForm } from "#src/adaptors/presenters/models/form.types.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { GetCoronersLetterDocumentUseCase } from "#src/use-cases/applications/documents/GetCoronersLetterDocument.useCase.js";

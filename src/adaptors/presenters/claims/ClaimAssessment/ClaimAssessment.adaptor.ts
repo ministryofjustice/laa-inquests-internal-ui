@@ -4,8 +4,8 @@ import type { BuildClaimRejectionViewUseCase } from "#src/use-cases/claims/Build
 import { ProcessClaimAssessmentUseCase } from "#src/use-cases/claims/ProcessClaimAssessment.useCase.js";
 import type { ProcessNilBillAndPOAPayInFullDecisionUseCase } from "#src/use-cases/claims/ProcessNilBillAndPOAPayInFullDecision.useCase.js";
 import type { RejectClaimUseCase } from "#src/use-cases/claims/RejectClaim.useCase.js";
-import { ClaimAssessmentValidator } from "#src/adaptors/presenters/claims/ClaimAssessment.validator.js";
-import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenters/claims/ClaimAssessmentNavigation.helper.js";
+import { ClaimAssessmentValidator } from "#src/adaptors/presenters/claims/ClaimAssessment/ClaimAssessment.validator.js";
+import { ClaimAssessmentNavigationHelper } from "#src/adaptors/presenters/claims/ClaimAssessment/ClaimAssessmentNavigation.helper.js";
 import type { SessionHelper } from "#src/infrastructure/express/session/SessionHelper.js";
 import {
   ASSESS_CLAIM_DECISIONS,
@@ -13,7 +13,7 @@ import {
   CLAIM_STATUS_TAG_CLASSES,
   DISPOSITION,
 } from "#src/infrastructure/locales/constants.js";
-import { formatClaimAssessmentView } from "#src/adaptors/presenters/claims/ClaimAssessment.formatter.js";
+import { formatClaimAssessmentView } from "#src/adaptors/presenters/claims/ClaimAssessment/ClaimAssessment.formatter.js";
 import { labelForCode } from "#src/adaptors/presenters/utils/codeLabel.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import type {
@@ -30,7 +30,7 @@ import {
   HTTP_NOT_FOUND,
 } from "#src/infrastructure/express/errorConstants.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
-import { completeStepAndRedirect } from "../utils/journeyStepHelper.js";
+import { completeStepAndRedirect } from "#src/adaptors/presenters/utils/journeyStepHelper.js";
 import { JOURNEY_TYPES } from "#src/infrastructure/config/journeySequences.js";
 
 const REJECT_DECISION: string = ASSESS_CLAIM_DECISIONS.REJECT;

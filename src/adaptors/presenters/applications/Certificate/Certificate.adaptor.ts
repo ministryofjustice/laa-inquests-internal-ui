@@ -15,7 +15,7 @@ import {
   mapScopeLimitationHeadingForDisplay,
   mapCategoryOfLawForDisplay,
   mapApplicationStatusForDisplay,
-} from "#src/adaptors/presenters/applications/Application.formatter.js";
+} from "#src/adaptors/presenters/applications/Application/Application.formatter.js";
 
 export class CertificateAdaptor {
   private readonly buildCertificateViewUseCase: BuildCertificateViewUseCase;

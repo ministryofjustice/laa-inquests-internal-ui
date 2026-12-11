@@ -1,5 +1,5 @@
 import { strict as assert } from "assert";
-import { buildHistoryPagination } from "#src/adaptors/presenters/applications/History.pagination.js";
+import { buildHistoryPagination } from "#src/adaptors/presenters/applications/History/History.pagination.js";
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { copy } from "#tests/unit/helpers/copy.js";
 

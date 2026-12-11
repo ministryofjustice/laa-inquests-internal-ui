@@ -8,7 +8,7 @@ import type { ConfirmProfitCostsAdaptor } from "#src/adaptors/presenters/claims/
 import type { ConfirmProfitCostsForm } from "#src/adaptors/presenters/claims/ConfirmProfitCosts/models/form.types.js";
 import type { ConfirmDisbursementCostsAdaptor } from "#src/adaptors/presenters/claims/ConfirmDisbursementCosts/ConfirmDisbursementCosts.adaptor.js";
 import type { ConfirmDisbursementCostsForm } from "#src/adaptors/presenters/claims/ConfirmDisbursementCosts/models/form.types.js";
-import type { ClaimAssessmentAdaptor } from "#src/adaptors/presenters/claims/ClaimAssessment.adaptor.js";
+import type { ClaimAssessmentAdaptor } from "#src/adaptors/presenters/claims/ClaimAssessment/ClaimAssessment.adaptor.js";
 import type { AssessClaimForm } from "#src/adaptors/presenters/models/form.types.js";
 
 export function createClaimsAssessmentRouter(
