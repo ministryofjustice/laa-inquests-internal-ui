@@ -12,6 +12,13 @@ on:
           - suppliertest
 
 jobs:
+  get-allowlist-fallback:
+    permissions:
+      contents: read # This is required for actions/checkout
+    uses: ministryofjustice/laa-ip-allowlist/.github/workflows/generate-allowlist.yml@main
+    with:
+      groups: "internal staff; internal cp; internal prod lz"
+
   deploy:
     permissions:
       id-token: write # This is required for requesting the JWT
@@ -26,7 +33,7 @@ jobs:
         uses: ./.github/actions/deploy
         with:
           app-environment: ${{ inputs.environment }}
-          allow-list: ${{ secrets.ALLOW_LIST }}
+          allow-list: ${{ case(inputs.environment == 'suppliertest', '0.0.0.0/0,::/0', needs.get-allowlist-fallback.outputs.allow-list) }}
           auth_client_id: ${{ vars.AUTH_CLIENT_ID }}
           auth_client_secret: ${{ vars.AUTH_CLIENT_SECRET }}
           auth_directory_url: ${{ vars.AUTH_DIRECTORY_URL }}
