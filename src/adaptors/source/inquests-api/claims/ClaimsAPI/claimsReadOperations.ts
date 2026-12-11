@@ -2,13 +2,13 @@ import axios, { type AxiosResponse, type AxiosStatic } from "axios";
 import type {
   ClaimDetail,
   ClaimSummary,
-} from "#src/adaptors/models/claim.types.js";
+} from "#src/adaptors/models/claims/claim.types.js";
 import type { Disposition } from "#src/infrastructure/locales/constants.js";
 import {
   ClaimApplicationReferenceSchema,
   ClaimDetailSchema,
   ClaimSummariesSchema,
-} from "#src/adaptors/models/claim.schema.js";
+} from "#src/adaptors/models/claims/claim.schema.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { buildInquestsApiHeaders } from "#src/adaptors/source/inquests-api/utils.js";
 import {
