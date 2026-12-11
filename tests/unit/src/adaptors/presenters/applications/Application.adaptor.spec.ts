@@ -8,7 +8,7 @@ import type { ClaimsPort } from "#src/ports/inquests-api/claims/ClaimsAPI/Claims
 import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import { BuildCertificateViewUseCase } from "#src/use-cases/applications/overview/BuildCertificateView.useCase.js";
-import { BuildApplicationClaimsViewUseCase } from "#src/use-cases/applications/claims/BuildApplicationClaimsView.useCase.js";
+import { BuildApplicationClaimsViewUseCase } from "#src/use-cases/claims/BuildApplicationClaimsView.useCase.js";
 import {
   APPLICATION_ERROR_TYPES,
   ApplicationError,

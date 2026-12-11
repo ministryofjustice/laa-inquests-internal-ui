@@ -5,7 +5,7 @@ import { ClaimsAPIAdaptor } from "#src/adaptors/source/inquests-api/claims/Claim
 import type {
   ClaimDetail,
   ClaimSummary,
-} from "#src/adaptors/models/claim.types.js";
+} from "#src/adaptors/models/claims/claim.types.js";
 import {
   APPLICATION_ERROR_TYPES,
   ApplicationError,

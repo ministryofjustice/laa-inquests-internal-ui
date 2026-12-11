@@ -4,7 +4,7 @@ import sinon from "sinon";
 import type { Request, Response } from "express";
 import { ReportsAdaptor } from "#src/adaptors/presenters/reports/Reports.adaptor.js";
 import type { DownloadApplicationsBacklogReportUseCase } from "#src/use-cases/reports/DownloadApplicationsBacklogReport.useCase.js";
-import type { DownloadClaimsBacklogReportUseCase } from "#src/use-cases/reports/DownloadClaimsBacklogReport.useCase.js";
+import type { DownloadClaimsBacklogReportUseCase } from "#src/use-cases/claims/DownloadClaimsBacklogReport.useCase.js";
 import type { DownloadCostEstimationReportUseCase } from "#src/use-cases/reports/DownloadCostEstimationReport.useCase.js";
 import type { DownloadDateRangeReportUseCase } from "#src/use-cases/reports/DownloadDateRangeReport.useCase.js";
 import type { DateRangeReportValidator } from "#src/adaptors/presenters/reports/DateRangeReport/DateRangeReport.validator.js";

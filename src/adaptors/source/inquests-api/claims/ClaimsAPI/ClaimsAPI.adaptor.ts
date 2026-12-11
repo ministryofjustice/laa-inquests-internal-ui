@@ -2,7 +2,7 @@ import axios, { type AxiosStatic, type AxiosError } from "axios";
 import type {
   ClaimDetail,
   ClaimSummary,
-} from "#src/adaptors/models/claim.types.js";
+} from "#src/adaptors/models/claims/claim.types.js";
 import type {
   ClaimsPort,
   PayInFullClaimData,

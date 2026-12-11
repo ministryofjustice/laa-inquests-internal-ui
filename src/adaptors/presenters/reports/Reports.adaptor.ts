@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { logger } from "#src/infrastructure/logging/logger.js";
 import type { DownloadApplicationsBacklogReportUseCase } from "#src/use-cases/reports/DownloadApplicationsBacklogReport.useCase.js";
-import type { DownloadClaimsBacklogReportUseCase } from "#src/use-cases/reports/DownloadClaimsBacklogReport.useCase.js";
+import type { DownloadClaimsBacklogReportUseCase } from "#src/use-cases/claims/DownloadClaimsBacklogReport.useCase.js";
 import type { DownloadCostEstimationReportUseCase } from "#src/use-cases/reports/DownloadCostEstimationReport.useCase.js";
 import type { DownloadDateRangeReportUseCase } from "#src/use-cases/reports/DownloadDateRangeReport.useCase.js";
 import {

@@ -2,7 +2,7 @@ import { strict as assert } from "assert";
 import { stubInterface } from "ts-sinon";
 import type { ReportsPort } from "#src/ports/inquests-api/reports/ReportsAPI/ReportsAPI.port.js";
 import { DownloadApplicationsBacklogReportUseCase } from "#src/use-cases/reports/DownloadApplicationsBacklogReport.useCase.js";
-import { DownloadClaimsBacklogReportUseCase } from "#src/use-cases/reports/DownloadClaimsBacklogReport.useCase.js";
+import { DownloadClaimsBacklogReportUseCase } from "#src/use-cases/claims/DownloadClaimsBacklogReport.useCase.js";
 import { DownloadCostEstimationReportUseCase } from "#src/use-cases/reports/DownloadCostEstimationReport.useCase.js";
 import { DownloadDateRangeReportUseCase } from "#src/use-cases/reports/DownloadDateRangeReport.useCase.js";
 

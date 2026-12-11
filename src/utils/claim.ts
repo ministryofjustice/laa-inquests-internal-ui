@@ -1,4 +1,4 @@
-import type { ClaimSummary } from "#src/adaptors/models/claim.types.js";
+import type { ClaimSummary } from "#src/adaptors/models/claims/claim.types.js";
 
 function parseCost(value: string | null | undefined): number | undefined {
   if (value === null || value === undefined || value.trim() === "") {

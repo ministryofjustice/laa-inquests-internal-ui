@@ -1,7 +1,7 @@
 import { expect } from "chai";
-import type { ClaimSummary } from "#src/adaptors/models/claim.types.js";
+import type { ClaimSummary } from "#src/adaptors/models/claims/claim.types.js";
 import { getClaimCost } from "#src/utils/claim.js";
-import { formatAmount } from "#src/use-cases/applications/claims/BuildClaimAssessmentView.useCase.js";
+import { formatAmount } from "#src/use-cases/claims/BuildClaimAssessmentView.useCase.js";
 import { formatCurrency } from "#src/utils/formatter.js";
 
 function buildClaim(overrides: Partial<ClaimSummary> = {}): ClaimSummary {
