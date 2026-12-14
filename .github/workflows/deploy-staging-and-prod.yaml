@@ -6,11 +6,25 @@ on:
       - "*.*.*"
 
 jobs:
+  get-allowlist-staging:
+    permissions:
+      contents: read # This is required for actions/checkout
+    uses: ministryofjustice/laa-ip-allowlist/.github/workflows/generate-allowlist.yml@main
+    with:
+      groups: "internal staff; external staff"
+  get-allowlist-prod:
+    permissions:
+      contents: read # This is required for actions/checkout
+    uses: ministryofjustice/laa-ip-allowlist/.github/workflows/generate-allowlist.yml@main
+    with:
+      groups: "internal staff; internal cp; internal prod lz"
   deploy-staging:
     permissions:
       id-token: write # This is required for requesting the JWT
       contents: read # This is required for actions/checkout
     environment: staging
+    needs:
+      - get-allowlist-staging
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -19,7 +33,7 @@ jobs:
         uses: ./.github/actions/deploy
         with:
           app-environment: staging
-          allow-list: ${{ secrets.ALLOW_LIST }}
+          allow-list: ${{ needs.get-allowlist-staging.outputs.allowlist }}
           auth_client_id: ${{ vars.AUTH_CLIENT_ID }}
           auth_client_secret: ${{ vars.AUTH_CLIENT_SECRET }}
           auth_directory_url: ${{ vars.AUTH_DIRECTORY_URL }}
@@ -61,7 +75,9 @@ jobs:
       contents: read # This is required for actions/checkout
     environment: prod
     runs-on: ubuntu-latest
-    needs: deploy-staging
+    needs:
+      - deploy-staging
+      - get-allowlist-prod
     steps:
       - name: Checkout
         uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98
@@ -69,7 +85,7 @@ jobs:
         uses: ./.github/actions/deploy
         with:
           app-environment: prod
-          allow-list: ${{ secrets.ALLOW_LIST }}
+          allow-list: ${{ needs.get-allowlist-prod.outputs.allowlist }}
           auth_client_id: ${{ vars.AUTH_CLIENT_ID }}
           auth_client_secret: ${{ vars.AUTH_CLIENT_SECRET }}
           auth_directory_url: ${{ vars.AUTH_DIRECTORY_URL }}
