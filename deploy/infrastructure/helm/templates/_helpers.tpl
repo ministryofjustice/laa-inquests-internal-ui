@@ -54,7 +54,7 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 ModSecurity rule returning 406 for known bot-scanning paths listed in known-bot-scan-paths.txt.
 Renders nothing if the list is empty. Must not contain single quotes (breaks the nginx config).
 */}}
-{{- define "laa-inquests-external-ui.botScanRule" -}}
+{{- define "laa-inquests-internal-ui.botScanRule" -}}
 {{- $paths := list -}}
 {{- $githubTeam := ternary "laa-inquests-prod" "laa-inquests" (eq .Values.env.ENVIRONMENT "prod") -}}
 {{- range .Files.Lines "known-bot-scan-paths.txt" -}}
