@@ -1,6 +1,6 @@
 import { EMPTY_ARR_LENGTH } from "#src/infrastructure/locales/constants.js";
-import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { FormValidator } from "#src/utils/FormValidator.js";
+import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 
 export interface PublicAuthorityError {
   noPublicAuthoritySelected?: { text: string };
@@ -29,13 +29,15 @@ export class PublicAuthorityValidator extends FormValidator {
 
     if (selectedOptions.length === EMPTY_ARR_LENGTH) {
       errorSummaries.noPublicAuthoritySelected = {
-        text: en.pages.applicationOverview.publicAuthority.validationError
-          .notEmpty,
+        text: t(
+          "pages.applicationOverview.publicAuthority.validationError.notEmpty",
+        ),
       };
     } else if (this.#isUnchanged(selectedOptions, currentPublicBodyIds)) {
       errorSummaries.noChangeToPublicAuthorities = {
-        text: en.pages.applicationOverview.publicAuthority.validationError
-          .noChange,
+        text: t(
+          "pages.applicationOverview.publicAuthority.validationError.noChange",
+        ),
       };
     }
 

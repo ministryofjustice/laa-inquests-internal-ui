@@ -8,6 +8,7 @@ import {
   validateGovPage,
   validateSubmitButton,
 } from "../../utils/govuk-validators.js";
+import { copy } from "../../utils/copy.js";
 import { startFreshTestSession } from "../../utils/testSession.js";
 
 const meritsLocale = en.pages.decision.merits;
@@ -129,14 +130,15 @@ test.describe.serial("Grant application journey", () => {
     await expect(sharedPage).toHaveURL(certificateStartDatePage);
 
     const errorSummary = sharedPage.locator(".govuk-error-summary");
-    const errorText =
-      certificateStartDateLocale.validationErrors.optionNotEmpty;
+    const errorText = copy(
+      "pages.decision.certificateStartDate.validationErrors.optionNotEmpty",
+    );
     await expect(errorSummary).toBeVisible();
     await expect(
       errorSummary.getByRole("link", { name: errorText }),
     ).toHaveAttribute("href", "#start-date-option");
     await expect(form.locator(".govuk-error-message")).toHaveText(
-      `Error: ${errorText}`,
+      `${copy("common.error")}: ${errorText}`,
     );
   });
 
@@ -199,7 +201,7 @@ test.describe.serial("Grant application journey", () => {
       "start-date-hint start-date-error",
     );
     await expect(dateGroup).toHaveAccessibleDescription(
-      `${certificateStartDateLocale.hint} Error: ${certificateStartDateLocale.validationErrors.notEmpty}`,
+      `${certificateStartDateLocale.hint} ${copy("common.error")}: ${copy("pages.decision.certificateStartDate.validationErrors.notEmpty")}`,
     );
   });
 
@@ -211,27 +213,37 @@ test.describe.serial("Grant application journey", () => {
         month: "1",
         year: String(new Date().getFullYear() + 1),
       },
-      message: certificateStartDateLocale.validationErrors.future,
+      message: copy(
+        "pages.decision.certificateStartDate.validationErrors.future",
+      ),
     },
     {
       name: "a date part is not a whole number",
       date: { day: "1.5", month: "1", year: "2020" },
-      message: certificateStartDateLocale.validationErrors.notWholeNumber,
+      message: copy(
+        "pages.decision.certificateStartDate.validationErrors.notWholeNumber",
+      ),
     },
     {
       name: "the day has more than 2 digits",
       date: { day: "001", month: "1", year: "2020" },
-      message: certificateStartDateLocale.validationErrors.invalidDate,
+      message: copy(
+        "pages.decision.certificateStartDate.validationErrors.invalidDate",
+      ),
     },
     {
       name: "the month has more than 2 digits",
       date: { day: "1", month: "001", year: "2020" },
-      message: certificateStartDateLocale.validationErrors.invalidDate,
+      message: copy(
+        "pages.decision.certificateStartDate.validationErrors.invalidDate",
+      ),
     },
     {
       name: "the year is not 4 digits",
       date: { day: "1", month: "1", year: "100" },
-      message: certificateStartDateLocale.validationErrors.invalidYear,
+      message: copy(
+        "pages.decision.certificateStartDate.validationErrors.invalidYear",
+      ),
     },
   ]) {
     test(`caseworker sees a validation error when ${name}`, async () => {
@@ -259,7 +271,7 @@ test.describe.serial("Grant application journey", () => {
         errorSummary.getByRole("link", { name: message }),
       ).toHaveAttribute("href", "#start-date");
       await expect(form.locator(".govuk-error-message")).toHaveText(
-        `Error: ${message}`,
+        `${copy("common.error")}: ${message}`,
       );
     });
   }

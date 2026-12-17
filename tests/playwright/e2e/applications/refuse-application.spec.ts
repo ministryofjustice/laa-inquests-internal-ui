@@ -1,4 +1,4 @@
-import { codeLabel } from "../../utils/copy.js";
+import { codeLabel, copy } from "../../utils/copy.js";
 import { BrowserContext, Page } from "playwright";
 import { test, expect } from "../../fixtures/index.js";
 import { TEST_CONFIG } from "../../playwright.config.js";
@@ -116,7 +116,7 @@ test.describe.serial("Refuse application journey", () => {
     await expect(errorSummary).toBeVisible();
     await expect(
       errorSummary.getByRole("heading", {
-        name: en.common.errorSummaryTitle,
+        name: copy("common.errorSummaryTitle"),
       }),
     ).toBeVisible();
     const overallDecisionLink = errorSummary.getByRole("link", {
@@ -132,7 +132,7 @@ test.describe.serial("Refuse application journey", () => {
       hasText: meritsLocale.radio.validationError.notEmpty,
     });
     await expect(errorMessage).toHaveText(
-      `Error: ${meritsLocale.radio.validationError.notEmpty}`,
+      `${copy("common.error")}: ${copy("pages.decision.merits.radio.validationError.notEmpty")}`,
     );
   });
 
@@ -201,7 +201,7 @@ test.describe.serial("Refuse application journey", () => {
     await expect(errorSummary).toBeVisible();
     await expect(
       errorSummary.getByRole("heading", {
-        name: en.common.errorSummaryTitle,
+        name: copy("common.errorSummaryTitle"),
       }),
     ).toBeVisible();
     const radioLink = errorSummary.getByRole("link", {
@@ -219,13 +219,13 @@ test.describe.serial("Refuse application journey", () => {
       hasText: justificationLocale.radio.validationErrors.notEmpty,
     });
     await expect(radioErrorMessage).toHaveText(
-      `Error: ${justificationLocale.radio.validationErrors.notEmpty}`,
+      `${copy("common.error")}: ${copy("pages.decision.justification.radio.validationErrors.notEmpty")}`,
     );
     const textareaErrorMessage = form.locator(".govuk-error-message", {
       hasText: justificationLocale.textarea.validationErrors.notEmpty,
     });
     await expect(textareaErrorMessage).toHaveText(
-      `Error: ${justificationLocale.textarea.validationErrors.notEmpty}`,
+      `${copy("common.error")}: ${copy("pages.decision.justification.textarea.validationErrors.notEmpty")}`,
     );
   });
 
@@ -249,7 +249,7 @@ test.describe.serial("Refuse application journey", () => {
     const errorSummary = sharedPage.locator(".govuk-error-summary");
     await expect(
       errorSummary.getByRole("heading", {
-        name: en.common.errorSummaryTitle,
+        name: copy("common.errorSummaryTitle"),
       }),
     ).toBeVisible();
     await expect(
@@ -257,7 +257,7 @@ test.describe.serial("Refuse application journey", () => {
     ).toHaveAttribute("href", "#justification");
     await expect(
       form.locator(".govuk-error-message", { hasText: errorText }),
-    ).toHaveText(`Error: ${errorText}`);
+    ).toHaveText(`${copy("common.error")}: ${errorText}`);
   });
 
   test("caseworker selects a reason and continues to confirmation page", async () => {

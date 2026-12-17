@@ -1,8 +1,11 @@
 import { assert } from "chai";
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { PublicAuthorityValidator } from "#src/adaptors/presenters/applications/PublicAuthority/PublicAuthority.validator.js";
 import { copy } from "#tests/unit/helpers/copy.js";
 
 describe("PublicAuthorityValidator", () => {
+  before(() => initializeI18nextSync());
+
   const validator = new PublicAuthorityValidator();
 
   describe("validatePublicAuthorityInput", () => {
@@ -29,7 +32,9 @@ describe("PublicAuthorityValidator", () => {
 
       assert.deepInclude(errors, {
         noPublicAuthoritySelected: {
-          text: "Select at least one interested party",
+          text: copy(
+            "pages.applicationOverview.publicAuthority.validationError.notEmpty",
+          ),
         },
       });
     });
@@ -41,7 +46,9 @@ describe("PublicAuthorityValidator", () => {
 
       assert.deepInclude(errors, {
         noPublicAuthoritySelected: {
-          text: "Select at least one interested party",
+          text: copy(
+            "pages.applicationOverview.publicAuthority.validationError.notEmpty",
+          ),
         },
       });
     });
@@ -53,7 +60,9 @@ describe("PublicAuthorityValidator", () => {
 
       assert.deepInclude(errors, {
         noPublicAuthoritySelected: {
-          text: "Select at least one interested party",
+          text: copy(
+            "pages.applicationOverview.publicAuthority.validationError.notEmpty",
+          ),
         },
       });
     });

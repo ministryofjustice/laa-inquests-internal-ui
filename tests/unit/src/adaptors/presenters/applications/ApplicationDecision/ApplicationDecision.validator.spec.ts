@@ -1,8 +1,8 @@
 import { assert } from "chai";
-import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { ApplicationDecisionValidator } from "#src/adaptors/presenters/applications/ApplicationDecision/ApplicationDecision.validator.js";
 import { JustificationForm } from "#src/adaptors/presenters/applications/ApplicationDecision/models/form.types.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 
 describe("ApplicationDecisionValidator", () => {
   before(() => initializeI18nextSync());
@@ -19,7 +19,9 @@ describe("ApplicationDecisionValidator", () => {
       const errors = validator.validateJustification(form);
       assert.deepInclude(errors, {
         decisionReason: {
-          text: en.pages.decision.justification.radio.validationErrors.notEmpty,
+          text: copy(
+            "pages.decision.justification.radio.validationErrors.notEmpty",
+          ),
         },
       });
     });
@@ -33,8 +35,9 @@ describe("ApplicationDecisionValidator", () => {
       const errors = validator.validateJustification(form);
       assert.deepInclude(errors, {
         decisionJustification: {
-          text: en.pages.decision.justification.textarea.validationErrors
-            .notEmpty,
+          text: copy(
+            "pages.decision.justification.textarea.validationErrors.notEmpty",
+          ),
         },
       });
     });
@@ -48,8 +51,9 @@ describe("ApplicationDecisionValidator", () => {
       const errors = validator.validateJustification(form);
       assert.deepInclude(errors, {
         decisionJustification: {
-          text: en.pages.decision.justification.textarea.validationErrors
-            .tooLong,
+          text: copy(
+            "pages.decision.justification.textarea.validationErrors.tooLong",
+          ),
         },
       });
     });
@@ -64,8 +68,20 @@ describe("ApplicationDecisionValidator", () => {
       assert.exists(errors.decisionJustification);
     });
 
-    const justificationErrors =
-      en.pages.decision.justification.textarea.validationErrors;
+    const justificationErrors = {
+      invalidCharacters: copy(
+        "pages.decision.justification.textarea.validationErrors.invalidCharacters",
+      ),
+      notEmpty: copy(
+        "pages.decision.justification.textarea.validationErrors.notEmpty",
+      ),
+      unsafeCharacters: copy(
+        "pages.decision.justification.textarea.validationErrors.unsafeCharacters",
+      ),
+      tooLong: copy(
+        "pages.decision.justification.textarea.validationErrors.tooLong",
+      ),
+    };
     const validateJustificationText = (justification: string) =>
       validator.validateJustification({
         "refusal-reason": "not-in-scope",
@@ -129,7 +145,9 @@ describe("ApplicationDecisionValidator", () => {
 
       assert.deepEqual(errors, {
         decisionReason: {
-          text: en.pages.decision.justification.radio.validationErrors.notEmpty,
+          text: copy(
+            "pages.decision.justification.radio.validationErrors.notEmpty",
+          ),
         },
         decisionJustification: { text: justificationErrors.unsafeCharacters },
       });
@@ -137,8 +155,23 @@ describe("ApplicationDecisionValidator", () => {
   });
 
   describe("validateCertificateStartDate", () => {
-    const startDateErrors =
-      en.pages.decision.certificateStartDate.validationErrors;
+    const startDateErrors = {
+      invalidDate: copy(
+        "pages.decision.certificateStartDate.validationErrors.invalidDate",
+      ),
+      notEmpty: copy(
+        "pages.decision.certificateStartDate.validationErrors.notEmpty",
+      ),
+      notWholeNumber: copy(
+        "pages.decision.certificateStartDate.validationErrors.notWholeNumber",
+      ),
+      invalidYear: copy(
+        "pages.decision.certificateStartDate.validationErrors.invalidYear",
+      ),
+      future: copy(
+        "pages.decision.certificateStartDate.validationErrors.future",
+      ),
+    };
 
     it("adds an invalidDate error when the day exceeds 2 digits", () => {
       const errors = validator.validateCertificateStartDate({

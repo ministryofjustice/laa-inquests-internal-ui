@@ -1,14 +1,13 @@
 import { assert } from "chai";
-import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { AddHistoryNoteValidator } from "#src/adaptors/presenters/applications/History/AddHistoryNote.validator.js";
 import type { AddHistoryNoteForm } from "#src/adaptors/presenters/models/form.types.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 
 describe("AddHistoryNoteValidator", () => {
   before(() => initializeI18nextSync());
 
   const validator = new AddHistoryNoteValidator();
-  const historyLocale = en.pages.applicationOverview.history;
 
   describe("validateAddHistoryNoteForm", () => {
     it("returns an empty error when the note is empty", () => {
@@ -17,7 +16,11 @@ describe("AddHistoryNoteValidator", () => {
       const result = validator.validateAddHistoryNoteForm(form);
 
       assert.deepInclude(result.errors, {
-        noteText: { text: historyLocale.validationErrors.empty },
+        noteText: {
+          text: copy(
+            "pages.applicationOverview.history.validationErrors.empty",
+          ),
+        },
       });
     });
 
@@ -27,7 +30,11 @@ describe("AddHistoryNoteValidator", () => {
       const result = validator.validateAddHistoryNoteForm(form);
 
       assert.deepInclude(result.errors, {
-        noteText: { text: historyLocale.validationErrors.empty },
+        noteText: {
+          text: copy(
+            "pages.applicationOverview.history.validationErrors.empty",
+          ),
+        },
       });
     });
 
@@ -37,7 +44,11 @@ describe("AddHistoryNoteValidator", () => {
       const result = validator.validateAddHistoryNoteForm(form);
 
       assert.deepInclude(result.errors, {
-        noteText: { text: historyLocale.validationErrors.empty },
+        noteText: {
+          text: copy(
+            "pages.applicationOverview.history.validationErrors.empty",
+          ),
+        },
       });
     });
 
@@ -47,7 +58,11 @@ describe("AddHistoryNoteValidator", () => {
       const result = validator.validateAddHistoryNoteForm(form);
 
       assert.deepInclude(result.errors, {
-        noteText: { text: historyLocale.validationErrors.tooLong },
+        noteText: {
+          text: copy(
+            "pages.applicationOverview.history.validationErrors.tooLong",
+          ),
+        },
       });
     });
 
@@ -57,7 +72,11 @@ describe("AddHistoryNoteValidator", () => {
       const result = validator.validateAddHistoryNoteForm(form);
 
       assert.deepInclude(result.errors, {
-        noteText: { text: historyLocale.validationErrors.tooLong },
+        noteText: {
+          text: copy(
+            "pages.applicationOverview.history.validationErrors.tooLong",
+          ),
+        },
       });
     });
 
@@ -105,7 +124,11 @@ describe("AddHistoryNoteValidator", () => {
         });
 
         assert.deepEqual(result.errors, {
-          noteText: { text: historyLocale.validationErrors.invalidCharacters },
+          noteText: {
+            text: copy(
+              "pages.applicationOverview.history.validationErrors.invalidCharacters",
+            ),
+          },
         });
       });
     });
@@ -116,7 +139,11 @@ describe("AddHistoryNoteValidator", () => {
       });
 
       assert.deepEqual(result.errors, {
-        noteText: { text: historyLocale.validationErrors.tooLong },
+        noteText: {
+          text: copy(
+            "pages.applicationOverview.history.validationErrors.tooLong",
+          ),
+        },
       });
     });
 
