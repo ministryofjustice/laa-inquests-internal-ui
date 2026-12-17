@@ -2,11 +2,6 @@
 
 ENVIRONMENT=$1
 
-if [[ -z "$SENTRY_DSN" ]]; then
-  echo "SENTRY_DSN must be set" >&2
-  exit 1
-fi
-
 if [[ "$ENVIRONMENT" == "suppliertest" ]]; then
   VALUES_FILE="./deploy/infrastructure/helm/values/dev.yaml"
 else
@@ -45,6 +40,7 @@ deploy_branch() {
                 --set env.AWS_SECRETS_AUTH_DIRECTORY_URL="auth-directory-url-$ENVIRONMENT" \
                 --set env.AWS_SECRETS_REDIS_SECRET="inquests-internal-ui-$ENVIRONMENT-redis-ec-cluster" \
                 --set env.AWS_SECRETS_SESSION_SECRET="session-secret-$ENVIRONMENT" \
+                --set env.AWS_SECRETS_SENTRY_DSN="sentry-dsn-$ENVIRONMENT" \
                 --set env.SERVICE_NAME="$SERVICE_NAME" \
                 --set env.DEPARTMENT_NAME="$DEPARTMENT_NAME" \
                 --set env.DEPARTMENT_URL="$DEPARTMENT_URL" \
@@ -54,7 +50,6 @@ deploy_branch() {
                 --set env.INQUESTS_API_URL="$INQUESTS_API_URL" \
                 --set env.SERVICE_URL="$SERVICE_URL" \
                 --set env.SESSION_NAME="$SESSION_NAME" \
-                --set env.SENTRY_DSN="$SENTRY_DSN" \
                 --set env.NODE_ENV="$NODE_ENV"
 }
 
@@ -87,6 +82,7 @@ deploy_main() {
                           --set env.AWS_SECRETS_AUTH_DIRECTORY_URL="auth-directory-url-$ENVIRONMENT" \
                           --set env.AWS_SECRETS_REDIS_SECRET="inquests-internal-ui-$ENVIRONMENT-redis-ec-cluster" \
                           --set env.AWS_SECRETS_SESSION_SECRET="session-secret-$ENVIRONMENT" \
+                          --set env.AWS_SECRETS_SENTRY_DSN="sentry-dsn-$ENVIRONMENT" \
                           --set env.SERVICE_NAME="$SERVICE_NAME" \
                           --set env.DEPARTMENT_NAME="$DEPARTMENT_NAME" \
                           --set env.DEPARTMENT_URL="$DEPARTMENT_URL" \
@@ -96,7 +92,6 @@ deploy_main() {
                           --set env.INQUESTS_API_URL="$INQUESTS_API_URL" \
                           --set env.SERVICE_URL="$SERVICE_URL" \
                           --set env.SESSION_NAME="$SESSION_NAME" \
-                          --set env.SENTRY_DSN="$SENTRY_DSN" \
                           --set env.NODE_ENV="$NODE_ENV"
 }
 
