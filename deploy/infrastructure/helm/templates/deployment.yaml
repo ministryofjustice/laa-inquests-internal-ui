@@ -91,6 +91,11 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.env.AWS_SECRETS_SESSION_SECRET }}
                   key: SESSION_LOG_SECRET
+            - name: SENTRY_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.env.AWS_SECRETS_SENTRY_DSN }}
+                  key: SENTRY_DSN
             - name: AUTH_POST_LOGOUT_URI
               value: "{{ .Values.env.AUTH_POST_LOGOUT_URI }}"
             - name: AUTH_REDIRECT_URI
@@ -125,8 +130,6 @@ spec:
               value: "{{ .Values.env.NODE_ENV }}"
             - name: ENVIRONMENT
               value: "{{ .Values.env.ENVIRONMENT }}"
-            - name: SENTRY_DSN
-              value: "{{ .Values.env.SENTRY_DSN }}"
             - name: LOG_LEVEL
               value: "{{ .Values.env.LOG_LEVEL }}"
             - name: GA_MEASUREMENT_ID

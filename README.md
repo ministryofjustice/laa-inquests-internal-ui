@@ -96,7 +96,7 @@ Errors and traces are sent to Sentry. Configuration lives in
 | `SENTRY_DSN`  | Sentry project DSN. **Required** when `NODE_ENV=production` (the app refuses to start without it). Optional locally and in tests; with no DSN nothing is sent. |
 | `ENVIRONMENT` | Sentry environment tag: `dev`, `staging`, `prod` or `suppliertest`. Set by `deploy.sh`.                                                                        |
 
-In deployed environments `SENTRY_DSN` comes from the `SENTRY_DSN` GitHub
+In deployed environments `SENTRY_DSN` comes from the `sentry-dsn-<environment>` AWS Secrets Manager
 secret, through the deploy action and `deploy.sh`. The deploy fails if it is empty.
 
 `sentryInit.js` must be loaded **before** the app so Sentry can instrument
