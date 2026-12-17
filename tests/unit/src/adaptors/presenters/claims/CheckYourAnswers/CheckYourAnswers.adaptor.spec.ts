@@ -175,7 +175,7 @@ describe("CheckYourAnswersAdaptor", () => {
     assert.equal(view, "claims/check-your-answers/index");
     assert.equal(
       locals.errorSummaries.payInFull.text,
-      "You cannot submit a total profit cost claim with both 0% and 20% VAT",
+      "Enter either net and gross costs at 20% VAT or total costs at 0% VAT",
     );
     assert.equal(response.redirect.callCount, 0);
   });

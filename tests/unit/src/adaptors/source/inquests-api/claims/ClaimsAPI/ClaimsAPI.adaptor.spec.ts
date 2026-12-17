@@ -643,7 +643,7 @@ describe("Test Claims API Adaptor", () => {
             detail: {
               errorCode: "PROFIT_COST_MIXED_VAT",
               message:
-                "You cannot submit a total profit cost claim with both 0% and 20% VAT",
+                "Enter either net and gross costs at 20% VAT or total costs at 0% VAT",
             },
           },
         } as any,
