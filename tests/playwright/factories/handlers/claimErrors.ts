@@ -92,7 +92,7 @@ export const claimErrorHandlers = [
         detail: {
           errorCode: PAY_IN_FULL_MIXED_VAT_ERROR_CODE,
           message:
-            "You cannot submit a total profit cost claim with both 0% and 20% VAT",
+            "Enter either net and gross costs at 20% VAT or total costs at 0% VAT",
         },
       },
       { status: HTTP_BAD_REQUEST },
