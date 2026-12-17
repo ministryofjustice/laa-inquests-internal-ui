@@ -6,9 +6,9 @@ import type {
   CertificateStartDateForm,
   CertificateStartDateFormErrors,
 } from "./models/form.types.js";
-import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import { FormValidator } from "#src/utils/FormValidator.js";
 import { hasUnsafeProseCharacters } from "#src/utils/textRules.js";
+import { t } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import {
   JUSTIFICATION_MAX_CHARACTER_LENGTH,
   MAX_DATE_DAY_LENGTH,
@@ -23,7 +23,7 @@ export class ApplicationDecisionValidator extends FormValidator {
 
     if (!form["overall-decision"]) {
       errors.overallDecision = {
-        text: en.pages.decision.merits.radio.validationError.notEmpty,
+        text: t("pages.decision.merits.radio.validationError.notEmpty"),
       };
     }
 
@@ -39,28 +39,33 @@ export class ApplicationDecisionValidator extends FormValidator {
 
     if (!refusalReason) {
       errors.decisionReason = {
-        text: en.pages.decision.justification.radio.validationErrors.notEmpty,
+        text: t("pages.decision.justification.radio.validationErrors.notEmpty"),
       };
     }
 
     if (this.isBlank(justification)) {
       errors.decisionJustification = {
-        text: en.pages.decision.justification.textarea.validationErrors
-          .notEmpty,
+        text: t(
+          "pages.decision.justification.textarea.validationErrors.notEmpty",
+        ),
       };
     } else if (justification.length > JUSTIFICATION_MAX_CHARACTER_LENGTH) {
       errors.decisionJustification = {
-        text: en.pages.decision.justification.textarea.validationErrors.tooLong,
+        text: t(
+          "pages.decision.justification.textarea.validationErrors.tooLong",
+        ),
       };
     } else if (this.hasInvalidUnicodeCharacters(justification)) {
       errors.decisionJustification = {
-        text: en.pages.decision.justification.textarea.validationErrors
-          .invalidCharacters,
+        text: t(
+          "pages.decision.justification.textarea.validationErrors.invalidCharacters",
+        ),
       };
     } else if (hasUnsafeProseCharacters(justification)) {
       errors.decisionJustification = {
-        text: en.pages.decision.justification.textarea.validationErrors
-          .unsafeCharacters,
+        text: t(
+          "pages.decision.justification.textarea.validationErrors.unsafeCharacters",
+        ),
       };
     }
 
@@ -81,8 +86,9 @@ export class ApplicationDecisionValidator extends FormValidator {
 
     if (!option) {
       errors.certificateStartDateOption = {
-        text: en.pages.decision.certificateStartDate.validationErrors
-          .optionNotEmpty,
+        text: t(
+          "pages.decision.certificateStartDate.validationErrors.optionNotEmpty",
+        ),
       };
       return errors;
     }
@@ -93,19 +99,24 @@ export class ApplicationDecisionValidator extends FormValidator {
         monthInput.trim(),
         yearInput.trim(),
         {
-          missing:
-            en.pages.decision.certificateStartDate.validationErrors.notEmpty,
-          nonNumeric:
-            en.pages.decision.certificateStartDate.validationErrors.invalidDate,
-          notWholeNumber:
-            en.pages.decision.certificateStartDate.validationErrors
-              .notWholeNumber,
-          invalidYear:
-            en.pages.decision.certificateStartDate.validationErrors.invalidYear,
-          invalidDate:
-            en.pages.decision.certificateStartDate.validationErrors.invalidDate,
-          futureDate:
-            en.pages.decision.certificateStartDate.validationErrors.future,
+          missing: t(
+            "pages.decision.certificateStartDate.validationErrors.notEmpty",
+          ),
+          nonNumeric: t(
+            "pages.decision.certificateStartDate.validationErrors.invalidDate",
+          ),
+          notWholeNumber: t(
+            "pages.decision.certificateStartDate.validationErrors.notWholeNumber",
+          ),
+          invalidYear: t(
+            "pages.decision.certificateStartDate.validationErrors.invalidYear",
+          ),
+          invalidDate: t(
+            "pages.decision.certificateStartDate.validationErrors.invalidDate",
+          ),
+          futureDate: t(
+            "pages.decision.certificateStartDate.validationErrors.future",
+          ),
         },
       );
 
@@ -116,8 +127,9 @@ export class ApplicationDecisionValidator extends FormValidator {
         monthInput.trim().length > MAX_DATE_MONTH_LENGTH
       ) {
         errors.certificateStartDate = {
-          text: en.pages.decision.certificateStartDate.validationErrors
-            .invalidDate,
+          text: t(
+            "pages.decision.certificateStartDate.validationErrors.invalidDate",
+          ),
         };
       }
     }

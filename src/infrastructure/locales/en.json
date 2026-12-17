@@ -414,8 +414,8 @@
           "hint": "Select to add or remove public authorities"
         },
         "validationError": {
-          "notEmpty": "Select at least one public authority",
-          "noChange": "You have not made any changes to the interested parties"
+          "notEmpty": "Select at least one interested party",
+          "noChange": "Either change the interested parties, or select back"
         },
         "confirm": {
           "title": "Check your answers",
@@ -719,15 +719,15 @@
           "duplicateCase": "Duplicate case",
           "duplicateCaseHint": "This application appears to duplicate an existing case already submitted under a different reference.",
           "validationErrors": {
-            "notEmpty": "Select a reason for overall decision"
+            "notEmpty": "Select a reason for refusal"
           }
         },
         "textarea": {
           "label": "Justification",
           "hint": "This information will be shared with the provider and added to case history.",
           "validationErrors": {
-            "notEmpty": "Enter the decision justification",
-            "tooLong": "Justification must be 1500 characters or fewer",
+            "notEmpty": "Enter your reason for refusing the application",
+            "tooLong": "Reason for refusal must be 1500 characters or less",
             "invalidCharacters": "Justification for decision must only include unicode characters",
             "unsafeCharacters": "Justification must not include < or > or control characters"
           }
@@ -750,7 +750,7 @@
           "grantLabel": "Grant",
           "refuseLabel": "Refuse",
           "validationError": {
-            "notEmpty": "Select the overall decision"
+            "notEmpty": "Select if you grant or refuse this application"
           }
         }
       },
@@ -766,12 +766,12 @@
           "anotherDateRevealHint": "Selecting this option will reveal fields for the certificate start date."
         },
         "validationErrors": {
-          "optionNotEmpty": "Select a certificate start date",
-          "notEmpty": "Enter the certificate start date",
+          "optionNotEmpty": "Enter certificate start date",
+          "notEmpty": "Enter certificate start date",
           "invalidDate": "Certificate start date must be a real date",
           "notWholeNumber": "Certificate start date must be made up of whole numbers",
           "invalidYear": "Year of certificate start date must include 4 numbers",
-          "future": "Certificate start date must not be in the future"
+          "future": "Certificate start date must be in the past"
         }
       }
     },

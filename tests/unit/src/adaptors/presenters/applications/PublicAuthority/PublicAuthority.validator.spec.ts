@@ -1,7 +1,11 @@
 import { assert } from "chai";
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { PublicAuthorityValidator } from "#src/adaptors/presenters/applications/PublicAuthority/PublicAuthority.validator.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 
 describe("PublicAuthorityValidator", () => {
+  before(() => initializeI18nextSync());
+
   const validator = new PublicAuthorityValidator();
 
   describe("validatePublicAuthorityInput", () => {
@@ -28,7 +32,9 @@ describe("PublicAuthorityValidator", () => {
 
       assert.deepInclude(errors, {
         noPublicAuthoritySelected: {
-          text: "Select at least one public authority",
+          text: copy(
+            "pages.applicationOverview.publicAuthority.validationError.notEmpty",
+          ),
         },
       });
     });
@@ -40,7 +46,9 @@ describe("PublicAuthorityValidator", () => {
 
       assert.deepInclude(errors, {
         noPublicAuthoritySelected: {
-          text: "Select at least one public authority",
+          text: copy(
+            "pages.applicationOverview.publicAuthority.validationError.notEmpty",
+          ),
         },
       });
     });
@@ -52,7 +60,9 @@ describe("PublicAuthorityValidator", () => {
 
       assert.deepInclude(errors, {
         noPublicAuthoritySelected: {
-          text: "Select at least one public authority",
+          text: copy(
+            "pages.applicationOverview.publicAuthority.validationError.notEmpty",
+          ),
         },
       });
     });
@@ -71,7 +81,9 @@ describe("PublicAuthorityValidator", () => {
 
       assert.deepInclude(errors, {
         noChangeToPublicAuthorities: {
-          text: "You have not made any changes to the interested parties",
+          text: copy(
+            "pages.applicationOverview.publicAuthority.validationError.noChange",
+          ),
         },
       });
     });
@@ -90,7 +102,9 @@ describe("PublicAuthorityValidator", () => {
 
       assert.deepInclude(errors, {
         noChangeToPublicAuthorities: {
-          text: "You have not made any changes to the interested parties",
+          text: copy(
+            "pages.applicationOverview.publicAuthority.validationError.noChange",
+          ),
         },
       });
     });

@@ -1,5 +1,6 @@
 import { strict as assert } from "assert";
 import { ProcessPublicAuthoritySelectionUseCase } from "#src/use-cases/applications/publicAuthority/ProcessPublicAuthoritySelection.useCase.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 
 describe("ProcessPublicAuthoritySelectionUseCase", () => {
   const useCase = new ProcessPublicAuthoritySelectionUseCase();
@@ -34,7 +35,9 @@ describe("ProcessPublicAuthoritySelectionUseCase", () => {
   it("returns VALIDATION_FAILED when no public authority is selected", () => {
     const validationErrors = {
       noPublicAuthoritySelected: {
-        text: "Select at least one public authority",
+        text: copy(
+          "pages.applicationOverview.publicAuthority.validationError.notEmpty",
+        ),
       },
     };
 

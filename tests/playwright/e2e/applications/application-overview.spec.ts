@@ -1126,10 +1126,18 @@ test.describe("History tab", () => {
           .getByRole("button", { name: "Add to application history" })
           .click();
 
-        await expect(page.locator(".govuk-error-summary")).toContainText(
-          en.pages.applicationOverview.history.validationErrors.empty,
+        const errorSummary = page.locator(".govuk-error-summary");
+        await expect(errorSummary).toContainText(
+          copy("pages.applicationOverview.history.validationErrors.empty"),
         );
-        await expect(page.locator("#note-text-error")).toBeVisible();
+        await expect(
+          errorSummary.getByRole("heading", {
+            name: copy("common.errorSummaryTitle"),
+          }),
+        ).toBeVisible();
+        await expect(page.locator("#note-text-error")).toHaveText(
+          `${copy("common.error")}: ${copy("pages.applicationOverview.history.validationErrors.empty")}`,
+        );
         await expect(
           page.getByRole("tab", { name: overviewTabs.history, exact: true }),
         ).toHaveAttribute("aria-selected", "true");
@@ -1416,16 +1424,22 @@ test.describe("History tab", () => {
 
       const errorSummary = page.locator(".govuk-error-summary");
       await expect(errorSummary).toContainText(
-        en.pages.applicationOverview.history.validationErrors.tooLong,
+        copy("pages.applicationOverview.history.validationErrors.tooLong"),
       );
       await expect(
+        errorSummary.getByRole("heading", {
+          name: copy("common.errorSummaryTitle"),
+        }),
+      ).toBeVisible();
+      await expect(
         errorSummary.getByRole("link", {
-          name: en.pages.applicationOverview.history.validationErrors.tooLong,
+          name: copy(
+            "pages.applicationOverview.history.validationErrors.tooLong",
+          ),
         }),
       ).toHaveAttribute("href", "#note-text");
-
       await expect(page.locator("#note-text-error")).toHaveText(
-        `Error: ${en.pages.applicationOverview.history.validationErrors.tooLong}`,
+        `${copy("common.error")}: ${copy("pages.applicationOverview.history.validationErrors.tooLong")}`,
       );
 
       await checkAccessibility();
@@ -1529,15 +1543,16 @@ test.describe("History tab", () => {
 
       await page.waitForLoadState("domcontentloaded");
 
-      const invalidCharactersError =
-        en.pages.applicationOverview.history.validationErrors.invalidCharacters;
+      const invalidCharactersError = copy(
+        "pages.applicationOverview.history.validationErrors.invalidCharacters",
+      );
       const errorSummary = page.locator(".govuk-error-summary");
       await expect(errorSummary).toContainText(invalidCharactersError);
       await expect(
         errorSummary.getByRole("link", { name: invalidCharactersError }),
       ).toHaveAttribute("href", "#note-text");
       await expect(page.locator("#note-text-error")).toHaveText(
-        `Error: ${invalidCharactersError}`,
+        `${copy("common.error")}: ${invalidCharactersError}`,
       );
       await expect(page.locator("#note-text")).toHaveValue(htmlNote);
       await expect(

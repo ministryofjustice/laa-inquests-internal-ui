@@ -1,13 +1,18 @@
 import { strict as assert } from "assert";
 import { ProcessCertificateStartDateUseCase } from "#src/use-cases/applications/decision/ProcessCertificateStartDate.useCase.js";
 import { GRANTED_DECISION } from "#src/infrastructure/locales/constants.js";
+import { copy } from "#tests/unit/helpers/copy.js";
 
 describe("ProcessCertificateStartDateUseCase", () => {
   const useCase = new ProcessCertificateStartDateUseCase();
 
   it("returns VALIDATION_FAILED with errors and merged date parts", () => {
     const errors = {
-      certificateStartDate: { text: "Enter the certificate start date" },
+      certificateStartDate: {
+        text: copy(
+          "pages.decision.certificateStartDate.validationErrors.notEmpty",
+        ),
+      },
     };
 
     const result = useCase.execute({
