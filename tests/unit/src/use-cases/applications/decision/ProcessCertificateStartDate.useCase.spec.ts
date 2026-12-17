@@ -7,7 +7,7 @@ describe("ProcessCertificateStartDateUseCase", () => {
 
   it("returns VALIDATION_FAILED with errors and merged date parts", () => {
     const errors = {
-      certificateStartDate: { text: "Enter the certificate start date" },
+      certificateStartDate: { text: "Enter certificate start date" },
     };
 
     const result = useCase.execute({

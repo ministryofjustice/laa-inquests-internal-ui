@@ -129,12 +129,15 @@ test.describe.serial("Grant application journey", () => {
     await expect(sharedPage).toHaveURL(certificateStartDatePage);
 
     const errorSummary = sharedPage.locator(".govuk-error-summary");
+    const errorText =
+      certificateStartDateLocale.validationErrors.optionNotEmpty;
     await expect(errorSummary).toBeVisible();
-    await expect(errorSummary.getByRole("link").first()).toHaveAttribute(
-      "href",
-      "#start-date-option",
+    await expect(
+      errorSummary.getByRole("link", { name: errorText }),
+    ).toHaveAttribute("href", "#start-date-option");
+    await expect(form.locator(".govuk-error-message")).toHaveText(
+      `Error: ${errorText}`,
     );
-    await expect(form.locator(".govuk-error-message")).toBeVisible();
   });
 
   test("caseworker selects Another date and sees date input fields revealed", async () => {
@@ -202,6 +205,15 @@ test.describe.serial("Grant application journey", () => {
 
   for (const { name, date, message } of [
     {
+      name: "the date is in the future",
+      date: {
+        day: "1",
+        month: "1",
+        year: String(new Date().getFullYear() + 1),
+      },
+      message: certificateStartDateLocale.validationErrors.future,
+    },
+    {
       name: "a date part is not a whole number",
       date: { day: "1.5", month: "1", year: "2020" },
       message: certificateStartDateLocale.validationErrors.notWholeNumber,
@@ -246,7 +258,9 @@ test.describe.serial("Grant application journey", () => {
       await expect(
         errorSummary.getByRole("link", { name: message }),
       ).toHaveAttribute("href", "#start-date");
-      await expect(form.locator(".govuk-error-message")).toContainText(message);
+      await expect(form.locator(".govuk-error-message")).toHaveText(
+        `Error: ${message}`,
+      );
     });
   }
 

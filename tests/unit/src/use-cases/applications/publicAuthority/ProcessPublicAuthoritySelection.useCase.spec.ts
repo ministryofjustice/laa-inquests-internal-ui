@@ -34,7 +34,7 @@ describe("ProcessPublicAuthoritySelectionUseCase", () => {
   it("returns VALIDATION_FAILED when no public authority is selected", () => {
     const validationErrors = {
       noPublicAuthoritySelected: {
-        text: "Select at least one public authority",
+        text: "Select at least one interested party",
       },
     };
 

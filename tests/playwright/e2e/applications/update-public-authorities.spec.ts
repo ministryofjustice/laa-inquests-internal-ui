@@ -288,7 +288,9 @@ test.describe.serial("Update public authorities journey", () => {
     const errorSummary = sharedPage.locator(".govuk-error-summary");
     await expect(errorSummary).toBeVisible();
     await expect(errorSummary).toContainText(
-      "You have not made any changes to the interested parties",
+      copy(
+        "pages.applicationOverview.publicAuthority.validationError.noChange",
+      ),
     );
   });
 

@@ -114,6 +114,11 @@ test.describe.serial("Refuse application journey", () => {
 
     const errorSummary = sharedPage.locator(".govuk-error-summary");
     await expect(errorSummary).toBeVisible();
+    await expect(
+      errorSummary.getByRole("heading", {
+        name: en.common.errorSummaryTitle,
+      }),
+    ).toBeVisible();
     const overallDecisionLink = errorSummary.getByRole("link", {
       name: meritsLocale.radio.validationError.notEmpty,
     });
@@ -126,7 +131,9 @@ test.describe.serial("Refuse application journey", () => {
     const errorMessage = form.locator(".govuk-error-message", {
       hasText: meritsLocale.radio.validationError.notEmpty,
     });
-    await expect(errorMessage).toBeVisible();
+    await expect(errorMessage).toHaveText(
+      `Error: ${meritsLocale.radio.validationError.notEmpty}`,
+    );
   });
 
   test("caseworker only sees grant option for application already refused", async () => {
@@ -192,6 +199,11 @@ test.describe.serial("Refuse application journey", () => {
 
     const errorSummary = sharedPage.locator(".govuk-error-summary");
     await expect(errorSummary).toBeVisible();
+    await expect(
+      errorSummary.getByRole("heading", {
+        name: en.common.errorSummaryTitle,
+      }),
+    ).toBeVisible();
     const radioLink = errorSummary.getByRole("link", {
       name: justificationLocale.radio.validationErrors.notEmpty,
     });
@@ -206,11 +218,15 @@ test.describe.serial("Refuse application journey", () => {
     const radioErrorMessage = form.locator(".govuk-error-message", {
       hasText: justificationLocale.radio.validationErrors.notEmpty,
     });
-    await expect(radioErrorMessage).toBeVisible();
+    await expect(radioErrorMessage).toHaveText(
+      `Error: ${justificationLocale.radio.validationErrors.notEmpty}`,
+    );
     const textareaErrorMessage = form.locator(".govuk-error-message", {
       hasText: justificationLocale.textarea.validationErrors.notEmpty,
     });
-    await expect(textareaErrorMessage).toBeVisible();
+    await expect(textareaErrorMessage).toHaveText(
+      `Error: ${justificationLocale.textarea.validationErrors.notEmpty}`,
+    );
   });
 
   test("caseworker sees a validation error when the justification exceeds 1500 characters", async () => {
@@ -230,12 +246,18 @@ test.describe.serial("Refuse application journey", () => {
     await expect(sharedPage).toHaveURL(justificationPage);
 
     const errorText = justificationLocale.textarea.validationErrors.tooLong;
+    const errorSummary = sharedPage.locator(".govuk-error-summary");
     await expect(
-      sharedPage.getByRole("link", { name: errorText }),
+      errorSummary.getByRole("heading", {
+        name: en.common.errorSummaryTitle,
+      }),
+    ).toBeVisible();
+    await expect(
+      errorSummary.getByRole("link", { name: errorText }),
     ).toHaveAttribute("href", "#justification");
     await expect(
       form.locator(".govuk-error-message", { hasText: errorText }),
-    ).toBeVisible();
+    ).toHaveText(`Error: ${errorText}`);
   });
 
   test("caseworker selects a reason and continues to confirmation page", async () => {

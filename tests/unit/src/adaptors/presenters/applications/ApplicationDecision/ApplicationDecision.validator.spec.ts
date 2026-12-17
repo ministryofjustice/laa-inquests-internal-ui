@@ -1,9 +1,12 @@
 import { assert } from "chai";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { ApplicationDecisionValidator } from "#src/adaptors/presenters/applications/ApplicationDecision/ApplicationDecision.validator.js";
 import { JustificationForm } from "#src/adaptors/presenters/applications/ApplicationDecision/models/form.types.js";
 
 describe("ApplicationDecisionValidator", () => {
+  before(() => initializeI18nextSync());
+
   const validator = new ApplicationDecisionValidator();
 
   describe("validateJustification", () => {

@@ -1,9 +1,12 @@
 import { assert } from "chai";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
+import { initializeI18nextSync } from "#src/infrastructure/express/middleware/nunjucks/i18nLoader.js";
 import { AddHistoryNoteValidator } from "#src/adaptors/presenters/applications/History/AddHistoryNote.validator.js";
 import type { AddHistoryNoteForm } from "#src/adaptors/presenters/models/form.types.js";
 
 describe("AddHistoryNoteValidator", () => {
+  before(() => initializeI18nextSync());
+
   const validator = new AddHistoryNoteValidator();
   const historyLocale = en.pages.applicationOverview.history;
 

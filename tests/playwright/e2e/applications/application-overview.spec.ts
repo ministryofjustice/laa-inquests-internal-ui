@@ -1126,10 +1126,18 @@ test.describe("History tab", () => {
           .getByRole("button", { name: "Add to application history" })
           .click();
 
-        await expect(page.locator(".govuk-error-summary")).toContainText(
+        const errorSummary = page.locator(".govuk-error-summary");
+        await expect(errorSummary).toContainText(
           en.pages.applicationOverview.history.validationErrors.empty,
         );
-        await expect(page.locator("#note-text-error")).toBeVisible();
+        await expect(
+          errorSummary.getByRole("heading", {
+            name: en.common.errorSummaryTitle,
+          }),
+        ).toBeVisible();
+        await expect(page.locator("#note-text-error")).toHaveText(
+          `Error: ${en.pages.applicationOverview.history.validationErrors.empty}`,
+        );
         await expect(
           page.getByRole("tab", { name: overviewTabs.history, exact: true }),
         ).toHaveAttribute("aria-selected", "true");
@@ -1418,6 +1426,11 @@ test.describe("History tab", () => {
       await expect(errorSummary).toContainText(
         en.pages.applicationOverview.history.validationErrors.tooLong,
       );
+      await expect(
+        errorSummary.getByRole("heading", {
+          name: en.common.errorSummaryTitle,
+        }),
+      ).toBeVisible();
       await expect(
         errorSummary.getByRole("link", {
           name: en.pages.applicationOverview.history.validationErrors.tooLong,
