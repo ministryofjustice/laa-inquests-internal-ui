@@ -1,6 +1,9 @@
 # Use the official Node.js image as the base image
 FROM node:26.15.1-alpine
 
+# Upgrade Alpine packages to pick up security patches
+RUN apk upgrade --no-cache
+
 # Set the working directory inside the container
 WORKDIR /app
 
