@@ -1,2 +1,7 @@
 version: v1.5.0
-ignore: {}
+ignore:
+  SNYK-ALPINE325-BUSYBOX-24543456:
+    - '*':
+        reason: Busybox fix (1.38.0-r12) not yet published in the Alpine repo used by node:26.15.1-alpine; revisit once available
+        expires: 2026-12-25T00:00:00.000Z
+patch: {}
