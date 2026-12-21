@@ -11,7 +11,7 @@ jobs:
       contents: read # This is required for actions/checkout
     uses: ministryofjustice/laa-ip-allowlist/.github/workflows/generate-allowlist.yml@main
     with:
-      groups: "internal staff"
+      groups: "internal staff; external staff"
 
   deploy-staging:
     permissions:
