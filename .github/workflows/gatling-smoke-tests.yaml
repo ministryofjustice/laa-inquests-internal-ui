@@ -1,0 +1,79 @@
+name: Gatling Smoke Tests
+on:
+  workflow_call:
+    inputs:
+      branch:
+        description: "Name of the deployed PR branch to test (not main)"
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Name of the deployed PR branch to test (not main)"
+        required: true
+        type: string
+
+jobs:
+  gatling-smoke:
+    name: Gatling smoke test
+    permissions:
+      contents: read
+    # github.event_name is the caller's event: non-blocking on PRs, a normal failure when run manually
+    continue-on-error: ${{ github.event_name == 'pull_request' }}
+    runs-on: octo-production
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98
+
+      - name: Resolve target URL
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          # Must match BRANCH_RELEASE_NAME / RELEASE_HOST in deploy/scripts/deploy.sh
+          release_name=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's:^\w*\/::' | tr -s ' _/[]().' '-' | cut -c1-18 | sed 's/-$//')
+          echo "BASE_URL=https://${release_name}-laa-inquests-internal-ui-dev.apps.live.cloud-platform.service.justice.gov.uk" >> "$GITHUB_ENV"
+
+      - name: Check the deployed branch is reachable
+        run: |
+          echo "Checking $BASE_URL/health"
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors "$BASE_URL/health" ||
+            { echo "::error::$BASE_URL/health is unreachable. Check the branch is deployed and this runner's IP is on the ingress allowlist."; exit 1; }
+
+      - name: Set up Java
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Enable Corepack and prepare Yarn
+        run: |
+          npm install -g corepack@0.36.0 --force
+          corepack enable
+          corepack prepare yarn@4.10.3 --activate
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+          cache-dependency-path: gatling/yarn.lock
+        env:
+          SKIP_YARN_COREPACK_CHECK: "1"
+
+      - name: Install Gatling dependencies
+        working-directory: gatling
+        run: yarn install --immutable
+
+      - name: Run health smoke test
+        working-directory: gatling
+        run: yarn smoke
+
+      - name: Upload Gatling report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: gatling-report
+          path: gatling/target/gatling/
+          if-no-files-found: ignore
+          retention-days: 14

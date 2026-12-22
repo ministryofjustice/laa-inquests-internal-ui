@@ -26,6 +26,9 @@ public/
 /tests/playwright/.cache/
 /tests/playwright/.auth/
 
+# Gatling
+/gatling/target/
+
 # Code coverage
 coverage/
 

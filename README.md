@@ -222,6 +222,18 @@ statuses use the same blue, green, and red GOV.UK tags as the claim overview.
 
 - These have been disabled in this GitHub template repo. Make sure you enable them when setting up your project.
 
+### Gatling smoke tests
+
+The `Gatling Smoke Tests` workflow is run manually (Actions > Gatling Smoke Tests > Run workflow) on the `octo-production` runner. Give it the name of a deployed PR branch and it checks `/health` on that branch's environment. The runner's IP must already be on the ingress allowlist. The HTML report is uploaded as the `gatling-report` artifact.
+
+To run it locally against a running instance:
+
+```bash
+cd gatling
+yarn install
+BASE_URL=http://localhost:3001 yarn smoke
+```
+
 ## Licence
 
 [Licence](./LICENSE)
