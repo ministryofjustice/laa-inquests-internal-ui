@@ -16,6 +16,13 @@ export const UNAUTHORISED_CORONERS_LETTER_REFERENCE = "INQ-LTR-401";
 export const FORBIDDEN_CORONERS_LETTER_REFERENCE = "INQ-LTR-403";
 export const MISSING_CORONERS_LETTER_REFERENCE = "INQ-LTR-404";
 export const FAILED_CORONERS_LETTER_REFERENCE = "INQ-LTR-500";
+export const UNAUTHORISED_CORONERS_LETTER_ID =
+  "00000000-0000-4000-8000-000000000401";
+export const FORBIDDEN_CORONERS_LETTER_ID =
+  "00000000-0000-4000-8000-000000000403";
+export const MISSING_CORONERS_LETTER_ID =
+  "00000000-0000-4000-8000-000000000404";
+export const FAILED_CORONERS_LETTER_ID = "00000000-0000-4000-8000-000000000500";
 export const MISSING_APPLICATION_REFERENCE = "INQ-APP-404";
 
 const applicationUrl = (laaReference: string): string =>
@@ -24,8 +31,8 @@ const applicationUrl = (laaReference: string): string =>
 const historyUrl = (laaReference: string): string =>
   `${applicationUrl(laaReference)}/history`;
 
-const coronersLetterUrl = (laaReference: string): string =>
-  `${applicationUrl(laaReference)}/coroners-letter`;
+const coronersLetterUrl = (coronersLetterId: string): string =>
+  `${TEST_CONFIG.INQUESTS_API_URL}/applications/coroners-letter/${coronersLetterId}`;
 
 export const applicationOverviewErrorHandlers = [
   http.get(
@@ -52,19 +59,19 @@ export const applicationOverviewErrorHandlers = [
     () => new HttpResponse(null, { status: HTTP_INTERNAL_SERVER_ERROR }),
   ),
   http.get(
-    coronersLetterUrl(UNAUTHORISED_CORONERS_LETTER_REFERENCE),
+    coronersLetterUrl(UNAUTHORISED_CORONERS_LETTER_ID),
     () => new HttpResponse(null, { status: HTTP_UNAUTHORIZED }),
   ),
   http.get(
-    coronersLetterUrl(FORBIDDEN_CORONERS_LETTER_REFERENCE),
+    coronersLetterUrl(FORBIDDEN_CORONERS_LETTER_ID),
     () => new HttpResponse(null, { status: HTTP_FORBIDDEN }),
   ),
   http.get(
-    coronersLetterUrl(MISSING_CORONERS_LETTER_REFERENCE),
+    coronersLetterUrl(MISSING_CORONERS_LETTER_ID),
     () => new HttpResponse(null, { status: HTTP_NOT_FOUND }),
   ),
   http.get(
-    coronersLetterUrl(FAILED_CORONERS_LETTER_REFERENCE),
+    coronersLetterUrl(FAILED_CORONERS_LETTER_ID),
     () => new HttpResponse(null, { status: HTTP_INTERNAL_SERVER_ERROR }),
   ),
 ];

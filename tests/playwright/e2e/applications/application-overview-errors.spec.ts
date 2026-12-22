@@ -2,12 +2,16 @@ import { test, expect } from "../../fixtures/index.js";
 import en from "#src/infrastructure/locales/en.json" with { type: "json" };
 import {
   FAILED_APPLICATION_REFERENCE,
+  FAILED_CORONERS_LETTER_ID,
   FAILED_CORONERS_LETTER_REFERENCE,
   FAILED_HISTORY_REFERENCE,
+  FORBIDDEN_CORONERS_LETTER_ID,
   FORBIDDEN_CORONERS_LETTER_REFERENCE,
   FORBIDDEN_HISTORY_REFERENCE,
   INVALID_APPLICATION_REFERENCE,
+  MISSING_CORONERS_LETTER_ID,
   MISSING_CORONERS_LETTER_REFERENCE,
+  UNAUTHORISED_CORONERS_LETTER_ID,
   UNAUTHORISED_CORONERS_LETTER_REFERENCE,
   UNAUTHORISED_HISTORY_REFERENCE,
   MISSING_APPLICATION_REFERENCE,
@@ -22,8 +26,11 @@ import {
 const overviewPath = (laaReference: string): string =>
   `/applications/${laaReference}/overview`;
 
-const coronersLetterPath = (laaReference: string): string =>
-  `/applications/${laaReference}/coroners-letter`;
+const coronersLetterPath = (
+  laaReference: string,
+  coronersLetterId: string,
+): string =>
+  `/applications/${laaReference}/coroners-letter/${coronersLetterId}`;
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -99,7 +106,10 @@ test.describe("Application overview errors", () => {
     page,
   }) => {
     const response = await page.request.get(
-      coronersLetterPath(UNAUTHORISED_CORONERS_LETTER_REFERENCE),
+      coronersLetterPath(
+        UNAUTHORISED_CORONERS_LETTER_REFERENCE,
+        UNAUTHORISED_CORONERS_LETTER_ID,
+      ),
       { maxRedirects: 0 },
     );
 
@@ -111,7 +121,10 @@ test.describe("Application overview errors", () => {
     page,
   }) => {
     const response = await page.goto(
-      coronersLetterPath(FORBIDDEN_CORONERS_LETTER_REFERENCE),
+      coronersLetterPath(
+        FORBIDDEN_CORONERS_LETTER_REFERENCE,
+        FORBIDDEN_CORONERS_LETTER_ID,
+      ),
     );
     const returnToHonePageButton = page.getByRole("button", {
       name: "Return to home page",
@@ -129,7 +142,10 @@ test.describe("Application overview errors", () => {
     checkAccessibility,
   }) => {
     const response = await page.goto(
-      coronersLetterPath(MISSING_CORONERS_LETTER_REFERENCE),
+      coronersLetterPath(
+        MISSING_CORONERS_LETTER_REFERENCE,
+        MISSING_CORONERS_LETTER_ID,
+      ),
     );
 
     expect(response?.status()).toBe(HTTP_NOT_FOUND);
@@ -146,7 +162,10 @@ test.describe("Application overview errors", () => {
     page,
   }) => {
     const response = await page.goto(
-      coronersLetterPath(FAILED_CORONERS_LETTER_REFERENCE),
+      coronersLetterPath(
+        FAILED_CORONERS_LETTER_REFERENCE,
+        FAILED_CORONERS_LETTER_ID,
+      ),
     );
 
     expect(response?.status()).toBe(HTTP_INTERNAL_SERVER_ERROR);

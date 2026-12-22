@@ -379,7 +379,7 @@ describe("Test Claims API Adaptor", () => {
 
     assert.isTrue(axiosGetStub.calledOnce);
     const [url, config] = axiosGetStub.getCall(0).args;
-    assert.equal(url, `${baseUrl}/claims/1`);
+    assert.equal(url, `${baseUrl}/claims/evidence/1`);
     assert.deepEqual(config?.params, { disposition: "inline" });
     assert.equal(config?.responseType, "arraybuffer");
   });
@@ -489,7 +489,7 @@ describe("Test Claims API Adaptor", () => {
       event: "outbound_api_request_failed",
       operation: "get_claim_evidence",
       upstream_method: "GET",
-      upstream_route: "/claims/:id",
+      upstream_route: "/claims/evidence/:claimEvidenceId",
       upstream_status_code: 500,
       failure_reason: "upstream_5xx",
       retryable: true,

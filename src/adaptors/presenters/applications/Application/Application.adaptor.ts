@@ -289,6 +289,7 @@ export class ApplicationAdaptor {
     req: Request,
     res: Response,
     laaReference: string,
+    coronersLetterId: string,
   ): Promise<void> {
     logger.logInfo({
       functionName: "serve_coroners_letter_document",
@@ -297,11 +298,12 @@ export class ApplicationAdaptor {
       extraContext: {
         event: "coroners_letter_requested",
         laa_reference: laaReference,
+        coroners_letter_id: coronersLetterId,
       },
     });
 
     const result = await this.getCoronersLetterDocumentUseCase.execute({
-      laaReference,
+      coronersLetterId,
       accessToken: req.session.user?.accessToken,
     });
 
@@ -313,6 +315,7 @@ export class ApplicationAdaptor {
         extraContext: {
           event: "coroners_letter_invalid_input",
           laa_reference: laaReference,
+          coroners_letter_id: coronersLetterId,
           status_code: HTTP_BAD_REQUEST,
         },
       });
@@ -328,6 +331,7 @@ export class ApplicationAdaptor {
         extraContext: {
           event: "coroners_letter_not_found",
           laa_reference: laaReference,
+          coroners_letter_id: coronersLetterId,
           status_code: HTTP_NOT_FOUND,
         },
       });

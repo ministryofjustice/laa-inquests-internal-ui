@@ -97,6 +97,7 @@ const expectedApplication: Application = {
     clientRelationshipToDeceased: "guardian",
   },
   coronersLetter: {
+    coronersLetterId: "11111111-1111-4111-8111-111111111111",
     fileName: "test-document.pdf",
   },
 };
@@ -350,198 +351,221 @@ describe("Test Application API Adaptor", () => {
     });
 
     assert.isFalse(result.success);
-  });
+    it("preserves the coroner letter ID from the application response", async () => {
+      const baseUrl = "https://localhost";
+      const fakeAxios = { get: axiosGetStub } as any;
+      const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+      const coronersLetter = {
+        coronersLetterId: "11111111-1111-4111-8111-111111111111",
+        fileName: "test-document.pdf",
+      };
 
-  it("returns potential duplicate applications from the get by id response", async () => {
-    const baseUrl = "https://localhost";
-    const fakeAxios = { get: axiosGetStub } as any;
-    const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
-    const potentialDuplicates = [
-      { laaReference: "INQ-YYY-006", status: "GRANTED" },
-      { laaReference: "INQ-YYY-010", status: "SUBMITTED" },
-    ];
-    axiosGetStub.resolves({
-      data: {
+      axiosGetStub.resolves({
+        data: { ...expectedApplication, coronersLetter },
+      });
+
+      const application = await adaptor.getApplication(
+        "123",
+        "access-token-123",
+      );
+
+      assert.deepEqual(application.coronersLetter, coronersLetter);
+    });
+
+    it("returns potential duplicate applications from the get by id response", async () => {
+      const baseUrl = "https://localhost";
+      const fakeAxios = { get: axiosGetStub } as any;
+      const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+      const potentialDuplicates = [
+        { laaReference: "INQ-YYY-006", status: "GRANTED" },
+        { laaReference: "INQ-YYY-010", status: "SUBMITTED" },
+      ];
+      axiosGetStub.resolves({
+        data: {
+          ...expectedApplication,
+          potentialDuplicateApplications: potentialDuplicates,
+        },
+      });
+
+      const application = await adaptor.getApplication(
+        "123",
+        "access-token-123",
+      );
+
+      assert.deepEqual(application, {
         ...expectedApplication,
         potentialDuplicateApplications: potentialDuplicates,
-      },
+      });
     });
 
-    const application = await adaptor.getApplication("123", "access-token-123");
-
-    assert.deepEqual(application, {
-      ...expectedApplication,
-      potentialDuplicateApplications: potentialDuplicates,
-    });
-  });
-
-  it("throws application not found error when retrieval returns 404", async () => {
-    const baseUrl = "https://localhost";
-    const fakeAxios = { get: axiosGetStub } as any;
-    const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
-    const notFoundError = new axios.AxiosError(
-      "Not Found",
-      "ERR_BAD_REQUEST",
-      undefined,
-      undefined,
-      { status: 404 } as any,
-    );
-    axiosGetStub.rejects(notFoundError);
-
-    let thrown: unknown;
-    try {
-      await adaptor.getApplication("123", "access-token-123");
-    } catch (error) {
-      thrown = error;
-    }
-
-    assert.instanceOf(thrown, ApplicationError);
-    assert.equal(thrown.type, APPLICATION_ERROR_TYPES.NOT_FOUND);
-    assert.equal(thrown.operation, "get_application");
-    assert.equal(thrown.retryable, false);
-    assert.equal(thrown.cause, undefined);
-  });
-
-  it("throws a sanitized retryable error when application retrieval returns 500", async () => {
-    const baseUrl = "https://localhost";
-    const fakeAxios = { get: axiosGetStub } as any;
-    const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
-    const serverError = new axios.AxiosError(
-      "Server Error",
-      "ERR_BAD_RESPONSE",
-      undefined,
-      undefined,
-      { status: 500 } as any,
-    );
-    axiosGetStub.rejects(serverError);
-
-    let thrown: unknown;
-    try {
-      await adaptor.getApplication("123", "access-token-123");
-    } catch (error) {
-      thrown = error;
-    }
-
-    assert.instanceOf(thrown, ApplicationError);
-    if (thrown instanceof ApplicationError) {
-      assert.equal(thrown.type, APPLICATION_ERROR_TYPES.UPSTREAM_UNAVAILABLE);
-      assert.equal(thrown.operation, "get_application");
-      assert.equal(thrown.retryable, true);
-      assert.equal(thrown.cause, undefined);
-    }
-  });
-
-  it("throws a sanitized invalid-response error without logging success for malformed application data", async () => {
-    const baseUrl = "https://localhost";
-    const fakeAxios = { get: axiosGetStub } as any;
-    const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
-    const logInfoStub = sinon.stub(logger, "logInfo");
-    axiosGetStub.resolves({ data: { laaReference: "123" } });
-
-    let thrown: unknown;
-    try {
-      await adaptor.getApplication("123", "access-token-123");
-    } catch (error) {
-      thrown = error;
-    }
-
-    assert.instanceOf(thrown, ApplicationError);
-    if (thrown instanceof ApplicationError) {
-      assert.equal(
-        thrown.type,
-        APPLICATION_ERROR_TYPES.INVALID_UPSTREAM_RESPONSE,
-      );
-      assert.equal(thrown.operation, "get_application");
-      assert.equal(thrown.retryable, false);
-      assert.equal(thrown.cause, undefined);
-    }
-    sinon.assert.notCalled(logInfoStub);
-    logInfoStub.restore();
-  });
-
-  it("throws a sanitized authentication error when application retrieval returns 401", async () => {
-    const baseUrl = "https://localhost";
-    const fakeAxios = { get: axiosGetStub } as any;
-    const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
-    axiosGetStub.rejects(
-      new axios.AxiosError(
-        "Unauthorised",
+    it("throws application not found error when retrieval returns 404", async () => {
+      const baseUrl = "https://localhost";
+      const fakeAxios = { get: axiosGetStub } as any;
+      const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+      const notFoundError = new axios.AxiosError(
+        "Not Found",
         "ERR_BAD_REQUEST",
         undefined,
         undefined,
-        { status: 401 } as any,
-      ),
-    );
-
-    let thrown: unknown;
-    try {
-      await adaptor.getApplication("123", "access-token-123");
-    } catch (error) {
-      thrown = error;
-    }
-
-    assert.instanceOf(thrown, ApplicationError);
-    if (thrown instanceof ApplicationError) {
-      assert.equal(
-        thrown.type,
-        APPLICATION_ERROR_TYPES.AUTHENTICATION_REQUIRED,
+        { status: 404 } as any,
       );
+      axiosGetStub.rejects(notFoundError);
+
+      let thrown: unknown;
+      try {
+        await adaptor.getApplication("123", "access-token-123");
+      } catch (error) {
+        thrown = error;
+      }
+
+      assert.instanceOf(thrown, ApplicationError);
+      assert.equal(thrown.type, APPLICATION_ERROR_TYPES.NOT_FOUND);
       assert.equal(thrown.operation, "get_application");
       assert.equal(thrown.retryable, false);
       assert.equal(thrown.cause, undefined);
-    }
-  });
+    });
 
-  it("throws a sanitized forbidden error when application retrieval returns 403", async () => {
-    const baseUrl = "https://localhost";
-    const fakeAxios = { get: axiosGetStub } as any;
-    const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
-    axiosGetStub.rejects(
-      new axios.AxiosError(
-        "Forbidden",
-        "ERR_BAD_REQUEST",
+    it("throws a sanitized retryable error when application retrieval returns 500", async () => {
+      const baseUrl = "https://localhost";
+      const fakeAxios = { get: axiosGetStub } as any;
+      const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+      const serverError = new axios.AxiosError(
+        "Server Error",
+        "ERR_BAD_RESPONSE",
         undefined,
         undefined,
-        { status: 403 } as any,
-      ),
-    );
+        { status: 500 } as any,
+      );
+      axiosGetStub.rejects(serverError);
 
-    let thrown: unknown;
-    try {
-      await adaptor.getApplication("123", "access-token-123");
-    } catch (error) {
-      thrown = error;
-    }
+      let thrown: unknown;
+      try {
+        await adaptor.getApplication("123", "access-token-123");
+      } catch (error) {
+        thrown = error;
+      }
 
-    assert.instanceOf(thrown, ApplicationError);
-    if (thrown instanceof ApplicationError) {
-      assert.equal(thrown.type, APPLICATION_ERROR_TYPES.FORBIDDEN);
-      assert.equal(thrown.operation, "get_application");
-      assert.equal(thrown.retryable, false);
-      assert.equal(thrown.cause, undefined);
-    }
-  });
+      assert.instanceOf(thrown, ApplicationError);
+      if (thrown instanceof ApplicationError) {
+        assert.equal(thrown.type, APPLICATION_ERROR_TYPES.UPSTREAM_UNAVAILABLE);
+        assert.equal(thrown.operation, "get_application");
+        assert.equal(thrown.retryable, true);
+        assert.equal(thrown.cause, undefined);
+      }
+    });
 
-  it("accepts null provider firmName without throwing", async () => {
-    const baseUrl = "https://localhost";
-    const fakeAxios = { get: axiosGetStub } as any;
-    const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+    it("throws a sanitized invalid-response error without logging success for malformed application data", async () => {
+      const baseUrl = "https://localhost";
+      const fakeAxios = { get: axiosGetStub } as any;
+      const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+      const logInfoStub = sinon.stub(logger, "logInfo");
+      axiosGetStub.resolves({ data: { laaReference: "123" } });
 
-    axiosGetStub.resolves({
-      data: {
-        ...expectedApplication,
-        provider: {
-          ...expectedApplication.provider,
-          firmName: null,
+      let thrown: unknown;
+      try {
+        await adaptor.getApplication("123", "access-token-123");
+      } catch (error) {
+        thrown = error;
+      }
+
+      assert.instanceOf(thrown, ApplicationError);
+      if (thrown instanceof ApplicationError) {
+        assert.equal(
+          thrown.type,
+          APPLICATION_ERROR_TYPES.INVALID_UPSTREAM_RESPONSE,
+        );
+        assert.equal(thrown.operation, "get_application");
+        assert.equal(thrown.retryable, false);
+        assert.equal(thrown.cause, undefined);
+      }
+      sinon.assert.notCalled(logInfoStub);
+      logInfoStub.restore();
+    });
+
+    it("throws a sanitized authentication error when application retrieval returns 401", async () => {
+      const baseUrl = "https://localhost";
+      const fakeAxios = { get: axiosGetStub } as any;
+      const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+      axiosGetStub.rejects(
+        new axios.AxiosError(
+          "Unauthorised",
+          "ERR_BAD_REQUEST",
+          undefined,
+          undefined,
+          { status: 401 } as any,
+        ),
+      );
+
+      let thrown: unknown;
+      try {
+        await adaptor.getApplication("123", "access-token-123");
+      } catch (error) {
+        thrown = error;
+      }
+
+      assert.instanceOf(thrown, ApplicationError);
+      if (thrown instanceof ApplicationError) {
+        assert.equal(
+          thrown.type,
+          APPLICATION_ERROR_TYPES.AUTHENTICATION_REQUIRED,
+        );
+        assert.equal(thrown.operation, "get_application");
+        assert.equal(thrown.retryable, false);
+        assert.equal(thrown.cause, undefined);
+      }
+    });
+
+    it("throws a sanitized forbidden error when application retrieval returns 403", async () => {
+      const baseUrl = "https://localhost";
+      const fakeAxios = { get: axiosGetStub } as any;
+      const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+      axiosGetStub.rejects(
+        new axios.AxiosError(
+          "Forbidden",
+          "ERR_BAD_REQUEST",
+          undefined,
+          undefined,
+          { status: 403 } as any,
+        ),
+      );
+
+      let thrown: unknown;
+      try {
+        await adaptor.getApplication("123", "access-token-123");
+      } catch (error) {
+        thrown = error;
+      }
+
+      assert.instanceOf(thrown, ApplicationError);
+      if (thrown instanceof ApplicationError) {
+        assert.equal(thrown.type, APPLICATION_ERROR_TYPES.FORBIDDEN);
+        assert.equal(thrown.operation, "get_application");
+        assert.equal(thrown.retryable, false);
+        assert.equal(thrown.cause, undefined);
+      }
+    });
+
+    it("accepts null provider firmName without throwing", async () => {
+      const baseUrl = "https://localhost";
+      const fakeAxios = { get: axiosGetStub } as any;
+      const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+
+      axiosGetStub.resolves({
+        data: {
+          ...expectedApplication,
+          provider: {
+            ...expectedApplication.provider,
+            firmName: null,
+          },
         },
-      },
-    });
+      });
 
-    const application: Application = await adaptor.getApplication(
-      "123",
-      "access-token-123",
-    );
-    assert.isNull(application.provider?.firmName);
+      const application: Application = await adaptor.getApplication(
+        "123",
+        "access-token-123",
+      );
+      assert.isNull(application.provider?.firmName);
+    });
   });
 });
 
@@ -562,7 +586,7 @@ describe("Test getCoronersLetterDocument", () => {
     sinon.assert.calledOnce(axiosGetStub);
     sinon.assert.calledWith(
       axiosGetStub,
-      `${baseUrl}/applications/123/coroners-letter`,
+      `${baseUrl}/applications/coroners-letter/123`,
       {
         responseType: "arraybuffer",
         headers: {
@@ -739,11 +763,11 @@ describe("Test getCoronersLetterDocument", () => {
       event: "outbound_api_request_failed",
       operation: "get_coroners_letter",
       upstream_method: "GET",
-      upstream_route: "/applications/:id/coroners-letter",
+      upstream_route: "/applications/coroners-letter/:coronersLetterId",
       upstream_status_code: 500,
       failure_reason: "upstream_5xx",
       retryable: true,
-      laa_reference: "123",
+      coroners_letter_id: "123",
     });
     assert.notProperty(logInput.extraContext, "body");
     assert.notProperty(logInput.extraContext, "response");

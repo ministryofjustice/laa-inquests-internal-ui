@@ -51,17 +51,19 @@ function createApplicationRouter(
   );
 
   applicationRouter.get(
-    "/:laaReference/coroners-letter",
+    "/:laaReference/coroners-letter/:coronersLetterId",
     async (req: Request, res: Response, next: NextFunction): Promise<void> => {
       const {
-        params: { laaReference },
+        params: { laaReference, coronersLetterId },
       } = req;
       const laaReferenceParam: string = laaReference as string;
+      const coronersLetterIdParam: string = coronersLetterId as string;
       try {
         await applicationDisplayAdaptor.serveCoronersLetterDocument(
           req,
           res,
           laaReferenceParam,
+          coronersLetterIdParam,
         );
       } catch (err: unknown) {
         next(err);

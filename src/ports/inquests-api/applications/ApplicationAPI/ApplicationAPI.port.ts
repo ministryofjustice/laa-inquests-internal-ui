@@ -26,7 +26,7 @@ export interface ApplicationPort {
     certificateStartDate: string,
   ) => Promise<void>;
   getCoronersLetterDocument: (
-    laaReference: string,
+    coronersLetterId: string,
     accessToken: string | undefined,
   ) => Promise<{ data: Buffer; contentType: string } | undefined>;
   getCertificateDetails: (

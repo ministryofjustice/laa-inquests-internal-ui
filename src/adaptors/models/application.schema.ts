@@ -68,6 +68,7 @@ const ProviderSchema = z.object({
 });
 
 const CoronersLetterSchema = z.object({
+  coronersLetterId: z.string(),
   fileName: z.string(),
 });
 
