@@ -1,0 +1,16 @@
+{
+  "name": "laa-inquests-internal-ui-gatling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "gatling build",
+    "smoke": "gatling run --simulation healthSmoke"
+  },
+  "packageManager": "yarn@4.10.3",
+  "devDependencies": {
+    "@gatling.io/cli": "^3.17.0",
+    "@gatling.io/core": "^3.17.0",
+    "@gatling.io/http": "^3.17.0",
+    "typescript": "^6.0.3"
+  }
+}
