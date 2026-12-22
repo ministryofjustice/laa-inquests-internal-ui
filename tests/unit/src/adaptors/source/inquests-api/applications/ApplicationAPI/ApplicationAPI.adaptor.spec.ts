@@ -1,6 +1,7 @@
 import sinon from "sinon";
 import axios from "axios";
 import { assert } from "chai";
+import { ApplicationSchema } from "#src/adaptors/models/application.schema.js";
 import { ApplicationAPIAdaptor } from "#src/adaptors/source/inquests-api/applications/ApplicationAPI/ApplicationAPI.adaptor.js";
 import {
   APPLICATION_ERROR_TYPES,
@@ -60,7 +61,7 @@ const expectedApplication: Application = {
   ],
   provider: {
     firmName: "Test Firm Ltd",
-    accountNumber: "0KA123",
+    officeId: "0KA123",
     emailAddress: "testfirm@example.com",
   },
   correspondenceRecipient: null,
@@ -312,6 +313,43 @@ describe("Test Application API Adaptor", () => {
       "access-token-123",
     );
     assert.deepEqual(expectedApplication, application);
+  });
+
+  it("normalizes an officeId-only provider response", () => {
+    const application = ApplicationSchema.parse({
+      ...expectedApplication,
+      provider: {
+        firmName: "Test Firm Ltd",
+        officeId: "0KA123",
+        emailAddress: "testfirm@example.com",
+      },
+    });
+
+    assert.propertyVal(application.provider, "officeId", "0KA123");
+  });
+
+  it("rejects a legacy accountNumber provider response", () => {
+    const result = ApplicationSchema.safeParse({
+      ...expectedApplication,
+      provider: {
+        firmName: "Test Firm Ltd",
+        accountNumber: "0KA123",
+        emailAddress: "testfirm@example.com",
+      },
+    });
+
+    assert.isFalse(result.success);
+  });
+
+  it("rejects a provider without officeId", () => {
+    const result = ApplicationSchema.safeParse({
+      ...expectedApplication,
+      provider: {
+        firmName: "Test Firm Ltd",
+      },
+    });
+
+    assert.isFalse(result.success);
   });
 
   it("returns potential duplicate applications from the get by id response", async () => {

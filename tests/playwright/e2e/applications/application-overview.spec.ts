@@ -246,8 +246,8 @@ test.describe("Application overview page", () => {
   test("does not show an assessment tag above the application reference", async ({
     page,
   }) => {
-    for (const applicationReference of [laaReference, "INQ-YYY-005"]) {
-      await page.goto(`/applications/${applicationReference}/overview`);
+    for (const testedLaaReference of [laaReference, "INQ-YYY-005"]) {
+      await page.goto(`/applications/${testedLaaReference}/overview`);
       await expect(
         page.locator(".govuk-tag", {
           hasText: /Awaiting assessment|Assessment complete/,
@@ -271,12 +271,12 @@ test.describe("Application overview page", () => {
   test("does not show a certificate tag for submitted, refused, or null decisions", async ({
     page,
   }) => {
-    for (const applicationReference of [
+    for (const testedLaaReference of [
       "INQ-YYY-009",
       "INQ-YYY-011",
       "INQ-YYY-012",
     ]) {
-      await page.goto(`/applications/${applicationReference}/overview`);
+      await page.goto(`/applications/${testedLaaReference}/overview`);
       await expect(page.locator("h1 + .govuk-tag")).toHaveCount(0);
       await expect(
         page.locator(".govuk-tag", { hasText: /^Live$/ }),
@@ -284,12 +284,12 @@ test.describe("Application overview page", () => {
     }
   });
 
-  for (const applicationReference of ["INQ-YYY-009", "INQ-YYY-010"]) {
-    test(`shows Submitted merits and allows assessment for ${applicationReference}`, async ({
+  for (const testedLaaReference of ["INQ-YYY-009", "INQ-YYY-010"]) {
+    test(`shows Submitted merits and allows assessment for ${testedLaaReference}`, async ({
       page,
       checkAccessibility,
     }) => {
-      await page.goto(`/applications/${applicationReference}/overview`);
+      await page.goto(`/applications/${testedLaaReference}/overview`);
 
       await expect(
         page.locator("#application-details .govuk-tag", {
@@ -311,7 +311,7 @@ test.describe("Application overview page", () => {
         })
         .click();
       await expect(page).toHaveURL(
-        `/applications/${applicationReference}/decision`,
+        `/applications/${testedLaaReference}/decision`,
       );
       await expect(page.getByTestId("make-a-decision")).toBeVisible();
       await expect(
@@ -325,9 +325,9 @@ test.describe("Application overview page", () => {
     page,
     checkAccessibility,
   }) => {
-    const applicationReference = "INQ-YYY-013";
+    const testedLaaReference = "INQ-YYY-013";
     const response = await page.goto(
-      `/applications/${applicationReference}/overview`,
+      `/applications/${testedLaaReference}/overview`,
     );
 
     expect(response?.ok()).toBe(true);
@@ -354,8 +354,8 @@ test.describe("Application overview page", () => {
     page,
     checkAccessibility,
   }) => {
-    const applicationReference = "INQ-YYY-011";
-    await page.goto(`/applications/${applicationReference}/overview`);
+    const testedLaaReference = "INQ-YYY-011";
+    await page.goto(`/applications/${testedLaaReference}/overview`);
 
     const meritsTag = page.locator("#application-details .govuk-tag");
     await expect(meritsTag).toHaveText("Status unavailable");
@@ -808,6 +808,24 @@ test.describe("People tab", () => {
       overviewLabels.coronersReference,
       overviewLabels.additionalInquestInfo,
     ]);
+  });
+
+  test("displays the office ID from the API", async ({ page }) => {
+    await page.goto("/applications/INQ-YYY-999/overview");
+    await page.getByRole("tab", { name: overviewTabs.people }).click();
+
+    const providerCard = page.locator("#people .govuk-summary-card").filter({
+      has: page.locator(".govuk-summary-card__title", {
+        hasText: overviewCards.provider,
+      }),
+    });
+    const accountNumberRow = providerCard
+      .locator(".govuk-summary-list__row")
+      .filter({ hasText: overviewLabels.accountNumber });
+
+    await expect(
+      accountNumberRow.locator(".govuk-summary-list__value"),
+    ).toHaveText("0KA123");
   });
 
   test("should have the provider content", async ({ page }) => {

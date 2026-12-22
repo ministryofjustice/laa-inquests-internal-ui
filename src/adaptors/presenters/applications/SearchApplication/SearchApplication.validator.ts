@@ -4,11 +4,11 @@ import type { SearchApplicationReferenceErrors } from "../../models/form.types.j
 
 export class SearchApplicationValidator extends FormValidator {
   validateSearchApplicationForm(
-    reference: string | null,
+    laaReference: string | null,
   ): Partial<SearchApplicationReferenceErrors> {
-    if (reference === null || reference === "") {
+    if (laaReference === null || laaReference === "") {
       return {
-        applicationReference: {
+        laaReference: {
           text: t("pages.applicationSearch.error.required"),
         },
       };
@@ -16,9 +16,9 @@ export class SearchApplicationValidator extends FormValidator {
 
     /* eslint-disable-next-line require-unicode-regexp -- not expected to have unicode in filenames */
     const validReferenceRegex = /^INQ-[A-Za-z0-9]{3}-[A-Za-z0-9]{3}$/;
-    if (!validReferenceRegex.test(reference)) {
+    if (!validReferenceRegex.test(laaReference)) {
       return {
-        applicationReference: {
+        laaReference: {
           text: t("pages.applicationSearch.error.format"),
         },
       };

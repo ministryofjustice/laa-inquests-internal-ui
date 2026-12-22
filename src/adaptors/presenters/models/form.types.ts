@@ -26,7 +26,7 @@ export interface AddHistoryNoteValidationResult {
 }
 
 export interface SearchApplicationReferenceErrors {
-  applicationReference: FormErrorMessage;
+  laaReference: FormErrorMessage;
 }
 
 export interface SearchClaimReferenceErrors {

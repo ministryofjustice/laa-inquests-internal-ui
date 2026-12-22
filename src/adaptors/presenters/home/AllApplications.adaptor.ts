@@ -7,8 +7,8 @@ import { PLACEHOLDER_VALUE } from "#src/infrastructure/locales/constants.js";
 import type { BuildApplicationsListViewUseCase } from "#src/use-cases/home/BuildApplicationsListView.useCase.js";
 
 interface HomeApplicationRow {
-  reference: string;
-  referenceUrl?: string;
+  laaReference: string;
+  laaReferenceUrl?: string;
   createdDate: string;
   createdDateISO: string;
   status: string;
@@ -46,7 +46,7 @@ export class AllApplicationsAdaptor {
       )
         .map(mapApplicationForHomeRow)
         .map((application): TableCell[] => [
-          { text: application.reference, href: application.referenceUrl },
+          { text: application.laaReference, href: application.laaReferenceUrl },
           {
             text: application.createdDate,
             attributes: { "data-sort-value": application.createdDateISO },
@@ -62,8 +62,8 @@ function mapApplicationForHomeRow(
   application: ApplicationSummary,
 ): HomeApplicationRow {
   return {
-    reference: application.laaReference ?? "null",
-    referenceUrl: `/applications/${encodeURIComponent(application.laaReference ?? "null")}/overview`,
+    laaReference: application.laaReference ?? "null",
+    laaReferenceUrl: `/applications/${encodeURIComponent(application.laaReference ?? "null")}/overview`,
     createdDate: formatDateTime(application.createdAt),
     createdDateISO: application.createdAt,
     status: formatStatus(application.status),

@@ -13,7 +13,7 @@ export const setupGeneralRateLimiter = (
    */
   const globalLimiter = rateLimit({
     windowMs: config.RATE_WINDOW_MS,
-    max: config.RATE_LIMIT_GLOBAL_MAX,
+    limit: config.RATE_LIMIT_GLOBAL_MAX,
     keyGenerator: () => "service",
     skip: () => process.env.NODE_ENV === "test",
     handler: (req, res) => {
@@ -34,7 +34,7 @@ export const setupGeneralRateLimiter = (
    */
   const perIpLimiter = rateLimit({
     windowMs: config.RATE_WINDOW_MS,
-    max: config.RATE_LIMIT_IP_MAX,
+    limit: config.RATE_LIMIT_IP_MAX,
     skip: () => process.env.NODE_ENV === "test",
     handler: (req, res) => {
       logger.logError({
