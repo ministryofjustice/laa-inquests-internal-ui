@@ -154,15 +154,15 @@ export const claimErrorHandlers = [
       ),
   ),
   http.get(
-    `${TEST_CONFIG.INQUESTS_API_URL}/claims/${UNAUTHORISED_EVIDENCE_ID}`,
+    `${TEST_CONFIG.INQUESTS_API_URL}/claims/evidence/${UNAUTHORISED_EVIDENCE_ID}`,
     () => new HttpResponse(null, { status: HTTP_UNAUTHORIZED }),
   ),
   http.get(
-    `${TEST_CONFIG.INQUESTS_API_URL}/claims/${MISSING_EVIDENCE_ID}`,
+    `${TEST_CONFIG.INQUESTS_API_URL}/claims/evidence/${MISSING_EVIDENCE_ID}`,
     () => new HttpResponse(null, { status: HTTP_NOT_FOUND }),
   ),
   http.get(
-    `${TEST_CONFIG.INQUESTS_API_URL}/claims/${FAILED_EVIDENCE_ID}`,
+    `${TEST_CONFIG.INQUESTS_API_URL}/claims/evidence/${FAILED_EVIDENCE_ID}`,
     () => new HttpResponse(null, { status: HTTP_INTERNAL_SERVER_ERROR }),
   ),
 ];

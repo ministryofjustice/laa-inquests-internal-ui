@@ -1,7 +1,7 @@
 import type { ApplicationPort } from "#src/ports/inquests-api/applications/ApplicationAPI/ApplicationAPI.port.js";
 
 interface GetCoronersLetterDocumentInput {
-  laaReference: string;
+  coronersLetterId: string;
   accessToken?: string;
 }
 
@@ -21,12 +21,12 @@ export class GetCoronersLetterDocumentUseCase {
   async execute(
     input: GetCoronersLetterDocumentInput,
   ): Promise<GetCoronersLetterDocumentResult> {
-    if (input.laaReference === "") {
+    if (input.coronersLetterId === "") {
       return { status: "INVALID_INPUT" };
     }
 
     const document = await this.applicationPort.getCoronersLetterDocument(
-      input.laaReference,
+      input.coronersLetterId,
       input.accessToken,
     );
 

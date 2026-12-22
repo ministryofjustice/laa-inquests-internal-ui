@@ -198,13 +198,13 @@ export class ApplicationAPIAdaptor {
   }
 
   async getCoronersLetterDocument(
-    laaReference: string,
+    coronersLetterId: string,
     accessToken: string | undefined,
   ): Promise<{ data: Buffer; contentType: string } | undefined> {
     return await getCoronersLetterDocument({
       http: this.http,
       baseUrl: this.baseUrl,
-      laaReference,
+      coronersLetterId,
       accessToken,
     });
   }

@@ -91,6 +91,7 @@ describe("CertificateAdaptor", () => {
       clientRelationshipToDeceased: "brother",
     },
     coronersLetter: {
+      coronersLetterId: "11111111-1111-4111-8111-111111111111",
       fileName: "test-document.pdf",
     },
   };

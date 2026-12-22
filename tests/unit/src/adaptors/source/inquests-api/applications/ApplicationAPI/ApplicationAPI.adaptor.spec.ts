@@ -97,6 +97,7 @@ const expectedApplication: Application = {
     clientRelationshipToDeceased: "guardian",
   },
   coronersLetter: {
+    coronersLetterId: "11111111-1111-4111-8111-111111111111",
     fileName: "test-document.pdf",
   },
 };
@@ -350,6 +351,22 @@ describe("Test Application API Adaptor", () => {
     });
 
     assert.isFalse(result.success);
+  it("preserves the coroner letter ID from the application response", async () => {
+    const baseUrl = "https://localhost";
+    const fakeAxios = { get: axiosGetStub } as any;
+    const adaptor = new ApplicationAPIAdaptor(fakeAxios, baseUrl);
+    const coronersLetter = {
+      coronersLetterId: "11111111-1111-4111-8111-111111111111",
+      fileName: "test-document.pdf",
+    };
+
+    axiosGetStub.resolves({
+      data: { ...expectedApplication, coronersLetter },
+    });
+
+    const application = await adaptor.getApplication("123", "access-token-123");
+
+    assert.deepEqual(application.coronersLetter, coronersLetter);
   });
 
   it("returns potential duplicate applications from the get by id response", async () => {
@@ -562,7 +579,7 @@ describe("Test getCoronersLetterDocument", () => {
     sinon.assert.calledOnce(axiosGetStub);
     sinon.assert.calledWith(
       axiosGetStub,
-      `${baseUrl}/applications/123/coroners-letter`,
+      `${baseUrl}/applications/coroners-letter/123`,
       {
         responseType: "arraybuffer",
         headers: {
@@ -739,11 +756,11 @@ describe("Test getCoronersLetterDocument", () => {
       event: "outbound_api_request_failed",
       operation: "get_coroners_letter",
       upstream_method: "GET",
-      upstream_route: "/applications/:id/coroners-letter",
+      upstream_route: "/applications/coroners-letter/:coronersLetterId",
       upstream_status_code: 500,
       failure_reason: "upstream_5xx",
       retryable: true,
-      laa_reference: "123",
+      coroners_letter_id: "123",
     });
     assert.notProperty(logInput.extraContext, "body");
     assert.notProperty(logInput.extraContext, "response");

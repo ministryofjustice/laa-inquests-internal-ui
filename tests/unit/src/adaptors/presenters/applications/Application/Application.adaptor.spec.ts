@@ -109,6 +109,7 @@ describe("Application adaptor", () => {
       clientRelationshipToDeceased: "brother",
     },
     coronersLetter: {
+      coronersLetterId: "11111111-1111-4111-8111-111111111111",
       fileName: "test-document.pdf",
     },
   };
@@ -605,6 +606,7 @@ describe("Application adaptor", () => {
       viewApplicationAdaptorStub.getApplication.resolves({
         ...application,
         coronersLetter: {
+          coronersLetterId: "11111111-1111-4111-8111-111111111111",
           fileName: "test-document.pdf",
         },
       });
@@ -617,6 +619,7 @@ describe("Application adaptor", () => {
       assert.partialDeepStrictEqual(renderArgs[1], {
         application: {
           coronersLetter: {
+            coronersLetterId: "11111111-1111-4111-8111-111111111111",
             fileName: "test-document.pdf",
           },
         },
@@ -835,6 +838,7 @@ describe("Application adaptor", () => {
         requestStub,
         responseStub,
         "123",
+        "11111111-1111-4111-8111-111111111111",
       );
 
       assert.equal(
@@ -843,7 +847,7 @@ describe("Application adaptor", () => {
       );
       assert.deepStrictEqual(
         viewApplicationAdaptorStub.getCoronersLetterDocument.getCall(0).args,
-        ["123", "test-access-token"],
+        ["11111111-1111-4111-8111-111111111111", "test-access-token"],
       );
       assert.equal(responseStub.setHeader.callCount, 2);
       assert.deepStrictEqual(responseStub.setHeader.getCall(0).args, [
@@ -869,6 +873,7 @@ describe("Application adaptor", () => {
         requestStub,
         responseStub,
         "456",
+        "22222222-2222-4222-8222-222222222222",
       );
 
       assert.deepStrictEqual(responseStub.setHeader.getCall(0).args, [
@@ -899,6 +904,7 @@ describe("Application adaptor", () => {
         requestStub,
         responseStub,
         "789",
+        "33333333-3333-4333-8333-333333333333",
       );
 
       assert.deepEqual(responseStub.status.firstCall.args, [404]);
@@ -938,6 +944,7 @@ describe("Application adaptor", () => {
           requestStub,
           responseStub,
           "789",
+          "33333333-3333-4333-8333-333333333333",
         ),
         (thrown: unknown) => thrown === error,
       );

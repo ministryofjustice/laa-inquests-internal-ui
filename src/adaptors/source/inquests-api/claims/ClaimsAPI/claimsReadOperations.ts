@@ -49,7 +49,7 @@ const GET_APPLICATION_REFERENCE = {
 
 const GET_CLAIM_EVIDENCE = {
   operation: "get_claim_evidence",
-  route: "/claims/:id",
+  route: "/claims/evidence/:claimEvidenceId",
 };
 
 function requireAccessToken(
@@ -373,7 +373,7 @@ export async function getClaimEvidence(
   );
   try {
     const response: AxiosResponse<ArrayBuffer> = await http.get(
-      `${baseUrl}/claims/${encodeURIComponent(claimEvidenceId)}`,
+      `${baseUrl}/claims/evidence/${encodeURIComponent(claimEvidenceId)}`,
       {
         params: { disposition },
         responseType: "arraybuffer",

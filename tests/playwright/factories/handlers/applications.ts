@@ -171,6 +171,7 @@ const fullApplications = [
       clientRelationshipToDeceased: "Guardian",
     },
     coronersLetter: {
+      coronersLetterId: "11111111-1111-4111-8111-111111111111",
       fileName: "coroners_letter.png",
     },
   },
@@ -241,6 +242,7 @@ const fullApplications = [
       clientRelationshipToDeceased: "Guardian",
     },
     coronersLetter: {
+      coronersLetterId: "33333333-3333-4333-8333-333333333333",
       fileName: "coroners_letter.png",
     },
   },
@@ -768,7 +770,7 @@ export const applicationHandlers = [
   ),
 
   http.get(
-    `${TEST_CONFIG.INQUESTS_API_URL}/applications/:id/coroners-letter`,
+    `${TEST_CONFIG.INQUESTS_API_URL}/applications/coroners-letter/:coronersLetterId`,
     ({ params }) => {
       // Return a fake PNG image (1x1 transparent pixel)
       const fakeImageBuffer = Buffer.from(
@@ -815,7 +817,7 @@ export const applicationHandlers = [
   ),
 
   http.get(
-    `${TEST_CONFIG.INQUESTS_API_URL}/claims/:claimEvidenceId`,
+    `${TEST_CONFIG.INQUESTS_API_URL}/claims/evidence/:claimEvidenceId`,
     ({ params, request }) => {
       const url = new URL(request.url);
       const disposition = url.searchParams.get("disposition");

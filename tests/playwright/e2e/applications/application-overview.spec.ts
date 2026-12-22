@@ -14,6 +14,7 @@ import {
 } from "../../utils/govuk-validators.js";
 
 const laaReference = "INQ-YYY-001";
+const coronersLetterId = "11111111-1111-4111-8111-111111111111";
 const overviewLabels = copyGroup("pages.applicationOverview.labels");
 const overviewTabs = copyGroup("pages.applicationOverview.tabs");
 const overviewHeadings = copyGroup("pages.applicationOverview.headings");
@@ -593,9 +594,23 @@ test.describe("Application details tab", () => {
 
     await expect(coronersLetterLink).toHaveAttribute(
       "href",
-      `/applications/${laaReference}/coroners-letter`,
+      `/applications/${laaReference}/coroners-letter/${coronersLetterId}`,
     );
     await expect(coronersLetterLink).not.toHaveAttribute("target", "_blank");
+
+    const responsePromise = page.waitForResponse(
+      (response) =>
+        response
+          .url()
+          .endsWith(
+            `/applications/${laaReference}/coroners-letter/${coronersLetterId}`,
+          ) && response.request().method() === "GET",
+    );
+    await coronersLetterLink.click();
+
+    const response = await responsePromise;
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/png");
   });
 });
 

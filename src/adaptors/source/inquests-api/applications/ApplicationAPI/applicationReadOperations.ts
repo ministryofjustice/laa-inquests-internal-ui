@@ -30,6 +30,13 @@ interface ApplicationApiRequest {
   accessToken: string | undefined;
 }
 
+interface CoronersLetterApiRequest {
+  http: AxiosStatic;
+  baseUrl: string;
+  coronersLetterId: string;
+  accessToken: string | undefined;
+}
+
 interface OperationMetadata {
   operation: string;
   method: string;
@@ -51,14 +58,15 @@ const GET_APPLICATION_HISTORY = {
 const GET_CORONERS_LETTER = {
   operation: "get_coroners_letter",
   method: "GET",
-  route: "/applications/:id/coroners-letter",
+  route: "/applications/coroners-letter/:coronersLetterId",
 };
 
 function requireAccessToken(
   accessToken: string | undefined,
-  laaReference: string,
+  identifier: string,
   metadata: OperationMetadata,
   startedAt: number,
+  identifierKey: "laa_reference" | "coroners_letter_id" = "laa_reference",
 ): string {
   if (typeof accessToken === "string" && accessToken !== "") {
     return accessToken;
@@ -75,7 +83,7 @@ function requireAccessToken(
       failure_reason: "missing_credentials",
       retryable: false,
       duration_ms: Date.now() - startedAt,
-      laa_reference: laaReference,
+      [identifierKey]: identifier,
     },
   });
   throw new ApplicationError(
@@ -87,9 +95,10 @@ function requireAccessToken(
 
 function logSuccess(
   message: string,
-  laaReference: string,
+  identifier: string,
   metadata: OperationMetadata,
   startedAt: number,
+  identifierKey: "laa_reference" | "coroners_letter_id" = "laa_reference",
 ): void {
   logger.logInfo({
     functionName: "application_api_adaptor",
@@ -99,7 +108,7 @@ function logSuccess(
       operation: metadata.operation,
       upstream_method: metadata.method,
       upstream_route: metadata.route,
-      laa_reference: laaReference,
+      [identifierKey]: identifier,
       duration_ms: Date.now() - startedAt,
     },
   });
@@ -108,9 +117,10 @@ function logSuccess(
 function throwTechnicalFailure(
   error: unknown,
   message: string,
-  laaReference: string,
+  identifier: string,
   metadata: OperationMetadata,
   startedAt: number,
+  identifierKey: "laa_reference" | "coroners_letter_id" = "laa_reference",
 ): never {
   if (error instanceof ApplicationError) {
     throw error;
@@ -137,7 +147,7 @@ function throwTechnicalFailure(
         upstream_route: metadata.route,
         upstream_status_code: failure.status,
         duration_ms: Date.now() - startedAt,
-        laa_reference: laaReference,
+        [identifierKey]: identifier,
       },
     });
     throw new ApplicationError(
@@ -160,7 +170,7 @@ function throwTechnicalFailure(
       failure_reason: failure.failureReason,
       retryable: failure.retryable,
       duration_ms: Date.now() - startedAt,
-      laa_reference: laaReference,
+      [identifierKey]: identifier,
     },
   });
   throw new ApplicationError(
@@ -317,20 +327,21 @@ export async function getApplicationHistory(
 }
 
 export async function getCoronersLetterDocument(
-  request: ApplicationApiRequest,
+  request: CoronersLetterApiRequest,
 ): Promise<{ data: Buffer; contentType: string } | undefined> {
-  const { http, baseUrl, laaReference } = request;
+  const { http, baseUrl, coronersLetterId } = request;
   const startedAt = Date.now();
   const accessToken = requireAccessToken(
     request.accessToken,
-    laaReference,
+    coronersLetterId,
     GET_CORONERS_LETTER,
     startedAt,
+    "coroners_letter_id",
   );
 
   try {
     const response: AxiosResponse<ArrayBuffer> = await http.get(
-      `${baseUrl}/applications/${laaReference}/coroners-letter`,
+      `${baseUrl}/applications/coroners-letter/${encodeURIComponent(coronersLetterId)}`,
       {
         responseType: "arraybuffer",
         headers: buildInquestsApiHeaders(accessToken),
@@ -338,9 +349,10 @@ export async function getCoronersLetterDocument(
     );
     logSuccess(
       "Coroner letter document retrieved upstream",
-      laaReference,
+      coronersLetterId,
       GET_CORONERS_LETTER,
       startedAt,
+      "coroners_letter_id",
     );
     const { headers, data } = response;
     const { "content-type": contentType } = headers;
@@ -365,7 +377,7 @@ export async function getCoronersLetterDocument(
             upstream_route: GET_CORONERS_LETTER.route,
             upstream_status_code: failure.status,
             duration_ms: Date.now() - startedAt,
-            laa_reference: laaReference,
+            coroners_letter_id: coronersLetterId,
           },
         });
         return undefined;
@@ -375,9 +387,10 @@ export async function getCoronersLetterDocument(
     throwTechnicalFailure(
       error,
       "Coroner letter request failed",
-      laaReference,
+      coronersLetterId,
       GET_CORONERS_LETTER,
       startedAt,
+      "coroners_letter_id",
     );
   }
 }
