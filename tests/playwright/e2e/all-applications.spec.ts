@@ -80,8 +80,8 @@ test.describe("All Applications page", () => {
     await expect(homePage.applicationsTable).toBeVisible();
     await expect(homePage.tableCaption).toContainText("All applications");
 
-    const applicationReferences = await homePage.getApplicationReferences();
-    expect(applicationReferences.length).toBeGreaterThan(0);
+    const laaReferences = await homePage.getLaaReferences();
+    expect(laaReferences.length).toBeGreaterThan(0);
 
     await checkAccessibility();
   });

@@ -128,7 +128,7 @@ const fullApplications = [
     ],
     provider: {
       firmName: "Test Firm Ltd",
-      accountNumber: "0KA123",
+      officeId: "0KA123",
       emailAddress: "testfirm@example.com",
       officeAddress: {
         addressLine1: "Test Office Address",
@@ -205,7 +205,7 @@ const fullApplications = [
     ],
     provider: {
       firmName: "Test Firm Ltd",
-      accountNumber: "0KA123",
+      officeId: "0KA123",
       emailAddress: "testfirm@example.com",
     },
     correspondenceRecipient: null,

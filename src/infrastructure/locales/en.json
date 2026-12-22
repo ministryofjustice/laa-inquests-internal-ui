@@ -899,7 +899,7 @@
       "name": {
         "label": "Name",
         "title": "Client name",
-        "pageTitle": "Client name – {caseReference} – {serviceName} – GOV.UK",
+        "pageTitle": "Client name – {laaReference} – {serviceName} – GOV.UK",
         "validationError": {
           "notEmpty": "Enter the client name",
           "notChanged": "Change the client name, or select 'Cancel'"

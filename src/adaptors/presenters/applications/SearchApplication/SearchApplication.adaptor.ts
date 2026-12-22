@@ -4,7 +4,7 @@ import type { SearchApplicationReferenceErrors } from "../../models/form.types.j
 import type { SearchApplicationValidator } from "./SearchApplication.validator.js";
 
 interface SearchApplicationReferenceForm {
-  "application-reference": string;
+  "laa-reference": string;
 }
 
 export class SearchApplicationAdaptor {
@@ -23,15 +23,15 @@ export class SearchApplicationAdaptor {
     res: Response,
   ): void {
     const {
-      body: { "application-reference": reference },
+      body: { "laa-reference": laaReference },
     } = req;
 
-    const errors = this.validator.validateSearchApplicationForm(reference);
+    const errors = this.validator.validateSearchApplicationForm(laaReference);
     if (Object.keys(errors).length > 0) {
       this.renderSearchApplicationPage(req as Request, res, errors);
       return;
     }
 
-    res.redirect(`/applications/${reference}/overview`);
+    res.redirect(`/applications/${laaReference}/overview`);
   }
 }

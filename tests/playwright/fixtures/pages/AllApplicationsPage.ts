@@ -41,19 +41,19 @@ export class AllApplicationsPage {
     return (await this.heading.textContent()) || "";
   }
 
-  async getApplicationReferences(): Promise<string[]> {
+  async getLaaReferences(): Promise<string[]> {
     const rows = this.page.locator("tbody tr");
     const count = await rows.count();
-    const references: string[] = [];
+    const laaReferences: string[] = [];
 
     for (let i = 0; i < count; i++) {
       const firstCell = rows.nth(i).locator("td").first();
-      const reference = await firstCell.textContent();
-      if (reference) {
-        references.push(reference.trim());
+      const laaReference = await firstCell.textContent();
+      if (laaReference) {
+        laaReferences.push(laaReference.trim());
       }
     }
 
-    return references;
+    return laaReferences;
   }
 }

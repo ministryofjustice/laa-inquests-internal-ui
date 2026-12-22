@@ -7,11 +7,11 @@
 {% set backLink = "/" %}
 
 {% block pageContent %}
-  {% if applicationReference != undefined %}
+  {% if laaReference != undefined %}
     {{ govukErrorSummary({
       titleText: t('common.errorSummaryTitle'),
       errorList: [
-        { text: applicationReference.text, href: "#application-reference" }
+        { text: laaReference.text, href: "#laa-reference" }
       ]
     }) }}
   {% endif %}
@@ -31,9 +31,9 @@
           hint: {
             text: t('pages.applicationSearch.legalAidReferenceHint')
           },
-          id: "application-reference",
-          name: "application-reference",
-          errorMessage: applicationReference
+          id: "laa-reference",
+          name: "laa-reference",
+          errorMessage: laaReference
         }) }}
       </div>
 

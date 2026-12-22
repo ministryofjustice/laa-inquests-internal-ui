@@ -19,7 +19,7 @@ describe("SearchApplicationValidator", () => {
       const validator = new SearchApplicationValidator();
       const errors = validator.validateSearchApplicationForm(null);
       const expected = {
-        applicationReference: {
+        laaReference: {
           text: copy("pages.applicationSearch.error.required"),
         },
       };
@@ -30,7 +30,7 @@ describe("SearchApplicationValidator", () => {
       const validator = new SearchApplicationValidator();
       const errors = validator.validateSearchApplicationForm("");
       const expected = {
-        applicationReference: {
+        laaReference: {
           text: copy("pages.applicationSearch.error.required"),
         },
       };
@@ -44,7 +44,7 @@ describe("SearchApplicationValidator", () => {
         const validator = new SearchApplicationValidator();
         const errors = validator.validateSearchApplicationForm(reference);
         const expected = {
-          applicationReference: {
+          laaReference: {
             text: copy("pages.applicationSearch.error.format"),
           },
         };

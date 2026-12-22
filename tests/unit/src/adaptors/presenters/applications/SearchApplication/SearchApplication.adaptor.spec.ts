@@ -32,7 +32,7 @@ describe("SearchApplicationAdaptor", () => {
 
     it("passes errors object into res.render", () => {
       const errors = {
-        applicationReference: {
+        laaReference: {
           text: "Example error",
         },
       };
@@ -44,7 +44,7 @@ describe("SearchApplicationAdaptor", () => {
 
   describe("processSearchApplicationPage", () => {
     beforeEach(() => {
-      requestStub.body = { "application-reference": "INQ-REA-ELW" };
+      requestStub.body = { "laa-reference": "INQ-REA-ELW" };
     });
 
     it("calls res.redirect with correct arguements", () => {
@@ -56,7 +56,7 @@ describe("SearchApplicationAdaptor", () => {
 
     it("calls renderSearchApplicationPage with expected errors", () => {
       const errors = {
-        applicationReference: {
+        laaReference: {
           text: "Example error",
         },
       };

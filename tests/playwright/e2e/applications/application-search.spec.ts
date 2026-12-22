@@ -29,6 +29,10 @@ test.describe("Application Search", () => {
   test("renders application input with label", async ({ page }) => {
     const form = page.getByTestId("application-search-form");
 
+    await expect(
+      form.getByLabel(searchCopy.legalAidReferenceLabel),
+    ).toHaveAttribute("name", "laa-reference");
+
     await expect(form).toBeVisible();
     await expect(
       form.getByLabel(searchCopy.legalAidReferenceLabel),
@@ -84,7 +88,7 @@ test.describe("Application Search", () => {
     await expect(errorSummary).toBeVisible();
     await expect(errorSummary.getByRole("link").first()).toHaveAttribute(
       "href",
-      "#application-reference",
+      "#laa-reference",
     );
     await expect(errorSummary).toContainText(errorCopy.format);
     await expect(form.locator(".govuk-error-message")).toContainText(
@@ -108,7 +112,7 @@ test.describe("Application Search", () => {
     await expect(errorSummary).toBeVisible();
     await expect(errorSummary.getByRole("link").first()).toHaveAttribute(
       "href",
-      "#application-reference",
+      "#laa-reference",
     );
     await expect(errorSummary).toContainText(errorCopy.required);
     await expect(form.locator(".govuk-error-message")).toContainText(
