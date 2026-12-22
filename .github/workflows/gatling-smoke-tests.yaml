@@ -1,5 +1,12 @@
 name: Gatling Smoke Tests
 on:
+  # TEMPORARY: remove before merging; lets the workflow run from this branch before it exists on main
+  push:
+    branches:
+      - IDDS-1061-smoke-test-investigation
+    paths:
+      - ".github/workflows/gatling-smoke-tests.yaml"
+      - "gatling/**"
   workflow_dispatch: # Manual only; not yet part of the deployment pipeline
     inputs:
       branch:
@@ -20,7 +27,7 @@ jobs:
 
       - name: Resolve target URL
         env:
-          BRANCH: ${{ inputs.branch }}
+          BRANCH: ${{ inputs.branch || github.ref_name }} # TEMPORARY: fallback for the push trigger
         run: |
           # Must match BRANCH_RELEASE_NAME / RELEASE_HOST in deploy/scripts/deploy.sh
           release_name=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's:^\w*\/::' | tr -s ' _/[]().' '-' | cut -c1-18 | sed 's/-$//')
