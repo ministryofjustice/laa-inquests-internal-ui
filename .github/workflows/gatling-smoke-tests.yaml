@@ -1,13 +1,12 @@
 name: Gatling Smoke Tests
 on:
-  # TEMPORARY: remove before merging; lets the workflow run from this branch before it exists on main
-  push:
-    branches:
-      - IDDS-1061-smoke-test-investigation
-    paths:
-      - ".github/workflows/gatling-smoke-tests.yaml"
-      - "gatling/**"
-  workflow_dispatch: # Manual only; not yet part of the deployment pipeline
+  workflow_call:
+    inputs:
+      branch:
+        description: "Name of the deployed PR branch to test (not main)"
+        required: true
+        type: string
+  workflow_dispatch:
     inputs:
       branch:
         description: "Name of the deployed PR branch to test (not main)"
@@ -19,6 +18,8 @@ jobs:
     name: Gatling smoke test
     permissions:
       contents: read
+    # github.event_name is the caller's event: non-blocking on PRs, a normal failure when run manually
+    continue-on-error: ${{ github.event_name == 'pull_request' }}
     runs-on: octo-production
     timeout-minutes: 15
     steps:
@@ -27,7 +28,7 @@ jobs:
 
       - name: Resolve target URL
         env:
-          BRANCH: ${{ inputs.branch || github.ref_name }} # TEMPORARY: fallback for the push trigger
+          BRANCH: ${{ inputs.branch }}
         run: |
           # Must match BRANCH_RELEASE_NAME / RELEASE_HOST in deploy/scripts/deploy.sh
           release_name=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's:^\w*\/::' | tr -s ' _/[]().' '-' | cut -c1-18 | sed 's/-$//')
@@ -36,7 +37,7 @@ jobs:
       - name: Check the deployed branch is reachable
         run: |
           echo "Checking $BASE_URL/health"
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors "$BASE_URL/health" ||
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors "$BASE_URL/health" ||
             { echo "::error::$BASE_URL/health is unreachable. Check the branch is deployed and this runner's IP is on the ingress allowlist."; exit 1; }
 
       - name: Set up Java

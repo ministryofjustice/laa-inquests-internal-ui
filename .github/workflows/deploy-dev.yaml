@@ -127,7 +127,7 @@ jobs:
       contents: read # This is required for actions/checkout
     uses: ministryofjustice/laa-ip-allowlist/.github/workflows/generate-allowlist.yml@main
     with:
-      groups: "internal staff; external staff"
+      groups: "internal staff; external staff; external github-actions"
 
   deploy:
     permissions:
@@ -168,6 +168,20 @@ jobs:
           github-head-ref: ${{ github.head_ref }}
           image-tag: ${{ github.sha }}
           inquests_api_url: ${{ vars.INQUESTS_API_URL }}
+
+  gatling-smoke:
+    name: Gatling smoke test
+    needs: deploy
+    if: ${{ github.event_name == 'pull_request' }}
+    permissions:
+      contents: read
+    concurrency:
+      group: gatling-smoke-${{ github.head_ref }}
+      cancel-in-progress: true
+    uses: ./.github/workflows/gatling-smoke-tests.yaml
+    with:
+      branch: ${{ github.head_ref }}
+
   notify-slack:
     permissions:
       contents: read
