@@ -59,17 +59,17 @@ spec:
             - name: AUTH_CLIENT_ID
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.env.AWS_SECRETS_AUTH_CLIENT_ID }}
+                  name: {{ .Values.env.AWS_SECRETS_ENTRA_CONFIG }}
                   key: AUTH_CLIENT_ID
             - name: AUTH_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.env.AWS_SECRETS_AUTH_CLIENT_SECRET }}
+                  name: {{ .Values.env.AWS_SECRETS_ENTRA_CONFIG }}
                   key: AUTH_CLIENT_SECRET
             - name: AUTH_DIRECTORY_URL
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.env.AWS_SECRETS_AUTH_DIRECTORY_URL }}
+                  name: {{ .Values.env.AWS_SECRETS_ENTRA_CONFIG }}
                   key: AUTH_DIRECTORY_URL
             - name: REDIS_HOST_NAME
               valueFrom:

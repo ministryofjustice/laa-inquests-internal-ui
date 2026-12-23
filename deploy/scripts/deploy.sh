@@ -35,9 +35,7 @@ deploy_branch() {
                 --set env.AUTH_POST_LOGOUT_URI="$AUTH_POST_LOGOUT_URI" \
                 --set env.AUTH_REDIRECT_URI="$AUTH_REDIRECT_URI" \
                 --set env.AWS_SECRETS_INQUESTS_API_ENTRA_CONFIG="api-entra-config-$ENVIRONMENT" \
-                --set env.AWS_SECRETS_AUTH_CLIENT_ID="auth-client-id-$ENVIRONMENT" \
-                --set env.AWS_SECRETS_AUTH_CLIENT_SECRET="auth-client-secret-$ENVIRONMENT" \
-                --set env.AWS_SECRETS_AUTH_DIRECTORY_URL="auth-directory-url-$ENVIRONMENT" \
+                --set env.AWS_SECRETS_ENTRA_CONFIG="entra-config-$ENVIRONMENT" \
                 --set env.AWS_SECRETS_REDIS_SECRET="inquests-internal-ui-$ENVIRONMENT-redis-ec-cluster" \
                 --set env.AWS_SECRETS_SESSION_SECRET="session-secret-$ENVIRONMENT" \
                 --set env.AWS_SECRETS_SENTRY_DSN="sentry-dsn-$ENVIRONMENT" \
@@ -77,9 +75,7 @@ deploy_main() {
                           --set env.AUTH_POST_LOGOUT_URI="$AUTH_POST_LOGOUT_URI" \
                           --set env.AUTH_REDIRECT_URI="$AUTH_REDIRECT_URI" \
                           --set env.AWS_SECRETS_INQUESTS_API_ENTRA_CONFIG="api-entra-config-$ENVIRONMENT" \
-                          --set env.AWS_SECRETS_AUTH_CLIENT_ID="auth-client-id-$ENVIRONMENT" \
-                          --set env.AWS_SECRETS_AUTH_CLIENT_SECRET="auth-client-secret-$ENVIRONMENT" \
-                          --set env.AWS_SECRETS_AUTH_DIRECTORY_URL="auth-directory-url-$ENVIRONMENT" \
+                          --set env.AWS_SECRETS_ENTRA_CONFIG="entra-config-$ENVIRONMENT" \
                           --set env.AWS_SECRETS_REDIS_SECRET="inquests-internal-ui-$ENVIRONMENT-redis-ec-cluster" \
                           --set env.AWS_SECRETS_SESSION_SECRET="session-secret-$ENVIRONMENT" \
                           --set env.AWS_SECRETS_SENTRY_DSN="sentry-dsn-$ENVIRONMENT" \
