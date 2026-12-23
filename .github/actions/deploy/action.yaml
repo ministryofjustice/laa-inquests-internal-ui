@@ -7,12 +7,6 @@ inputs:
   app-environment:
     description: "Environment to which the app is being deployed [staging, prod, etc]"
     required: true
-  auth_directory_url:
-    description: "Entra Authority URL"
-  auth_client_id:
-    description: "Entra Application ID"
-  auth_client_secret:
-    description: "Entra Application Secret"
   auth_post_logout_uri:
     description: "Logout URI"
   auth_redirect_uri:
@@ -87,18 +81,12 @@ runs:
     - name: Set environment variables
       shell: bash
       env:
-        AUTH_CLIENT_ID: ${{ inputs.auth_client_id || '' }}
-        AUTH_CLIENT_SECRET: ${{ inputs.auth_client_secret || '' }}
-        AUTH_DIRECTORY_URL: ${{ inputs.auth_directory_url || '' }}
         AUTH_POST_LOGOUT_URI: ${{ inputs.auth_post_logout_uri || '' }}
         AUTH_REDIRECT_URI: ${{ inputs.auth_redirect_uri || '' }}
         INQUESTS_API_URL: ${{ inputs.inquests_api_url || '' }}
         SERVICE_NAME: ${{ inputs.service_name || 'Manage inquest legal aid' }}
         SESSION_NAME: ${{ inputs.session_name || 'sessionId' }}
       run: |
-        echo "AUTH_CLIENT_ID=$AUTH_CLIENT_ID" >> "$GITHUB_ENV"
-        echo "AUTH_CLIENT_SECRET=$AUTH_CLIENT_SECRET" >> "$GITHUB_ENV"
-        echo "AUTH_DIRECTORY_URL=$AUTH_DIRECTORY_URL" >> "$GITHUB_ENV"
         echo "AUTH_POST_LOGOUT_URI=$AUTH_POST_LOGOUT_URI" >> "$GITHUB_ENV"
         echo "AUTH_REDIRECT_URI=$AUTH_REDIRECT_URI" >> "$GITHUB_ENV"
         echo "NODE_ENV=production" >> "$GITHUB_ENV"
