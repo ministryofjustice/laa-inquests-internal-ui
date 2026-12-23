@@ -29,9 +29,6 @@ deploy_branch() {
                 --set image.tag="$IMAGE_TAG" \
                 --set ingress.annotations."external-dns\.alpha\.kubernetes\.io/set-identifier"="$IDENTIFIER" \
                 --set ingress.hosts[0].host="$RELEASE_HOST" \
-                --set env.AUTH_CLIENT_ID="$AUTH_CLIENT_ID" \
-                --set env.AUTH_CLIENT_SECRET="$AUTH_CLIENT_SECRET" \
-                --set env.AUTH_DIRECTORY_URL="$AUTH_DIRECTORY_URL" \
                 --set env.AUTH_POST_LOGOUT_URI="$AUTH_POST_LOGOUT_URI" \
                 --set env.AUTH_REDIRECT_URI="$AUTH_REDIRECT_URI" \
                 --set env.AWS_SECRETS_INQUESTS_API_ENTRA_CONFIG="api-entra-config-$ENVIRONMENT" \
@@ -69,9 +66,6 @@ deploy_main() {
                           --set image.tag="$IMAGE_TAG" \
                           --set ingress.annotations."external-dns\.alpha\.kubernetes\.io/set-identifier"="$IDENTIFIER" \
                           --set ingress.hosts[0].host="$RELEASE_HOST" \
-                          --set env.AUTH_CLIENT_ID="$AUTH_CLIENT_ID" \
-                          --set env.AUTH_CLIENT_SECRET="$AUTH_CLIENT_SECRET" \
-                          --set env.AUTH_DIRECTORY_URL="$AUTH_DIRECTORY_URL" \
                           --set env.AUTH_POST_LOGOUT_URI="$AUTH_POST_LOGOUT_URI" \
                           --set env.AUTH_REDIRECT_URI="$AUTH_REDIRECT_URI" \
                           --set env.AWS_SECRETS_INQUESTS_API_ENTRA_CONFIG="api-entra-config-$ENVIRONMENT" \
