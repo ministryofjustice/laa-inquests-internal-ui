@@ -1,6 +1,7 @@
 import esbuild from "esbuild";
 import { sassPlugin } from "esbuild-sass-plugin";
 import { builtinModules } from "node:module";
+import { NodePackageImporter } from "sass";
 import dotenv from "dotenv";
 import fs from "fs-extra";
 import path from "node:path";
@@ -86,6 +87,7 @@ const buildScss = async (
     ],
     plugins: [
       sassPlugin({
+        importers: [new NodePackageImporter(process.cwd())],
         loadPaths: [
           path.resolve("."), // Current directory
           path.resolve("node_modules"), // Node modules directory
