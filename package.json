@@ -104,7 +104,7 @@
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.2",
     "sass": "^1.109.0",
-    "sass-embedded": "^1.109.0",
+    "sass-embedded": "^2.2.0",
     "sinon": "^22.1.0",
     "supertest": "^7.3.2",
     "ts-node": "^10.9.2",
