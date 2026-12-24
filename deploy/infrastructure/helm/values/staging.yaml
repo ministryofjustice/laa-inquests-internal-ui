@@ -64,6 +64,10 @@ ingress:
     nginx.ingress.kubernetes.io/modsecurity-snippet: |
       SecRuleEngine On
       SecDefaultAction "phase:2,pass,log,tag:github_team=laa-inquests"
+  redirects:
+    - path: /.well-known/security.txt
+      pathType: Exact
+      target: https://raw.githubusercontent.com/ministryofjustice/security-guidance/main/contact/vulnerability-disclosure-security.txt
 
 resources:
   limits:
