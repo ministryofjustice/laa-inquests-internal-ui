@@ -45,16 +45,18 @@ test.describe("All Applications page", () => {
     await expect(reportsLink).toHaveAttribute("href", "/reports");
   });
 
-  test("navigation items should be in correct order", async ({ page }) => {
+  test("account name and sign out link should be in correct order", async ({
+    page,
+  }) => {
     const header = page.getByRole("banner");
     const navigation = header.getByRole("navigation", {
       name: "Account",
       exact: true,
     });
-    const navItems = navigation.getByRole("listitem");
+    const accountItems = navigation.locator(":scope > *");
 
-    await expect(navItems.nth(0)).toHaveText(CASEWORKER_DISPLAY_NAME);
-    await expect(navItems.nth(1)).toHaveText("Sign out");
+    await expect(accountItems.nth(0)).toHaveText(CASEWORKER_DISPLAY_NAME);
+    await expect(accountItems.nth(1)).toHaveText("Sign out");
   });
 
   test("displays service name and applications table", async ({

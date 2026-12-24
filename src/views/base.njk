@@ -22,29 +22,21 @@
 
 {# Overrides the GOV.UK template's <header> wrapper, as mojHeader already provides the banner landmark. #}
 {% block header %}
-  {% set navigationListOpeningTag = '<ul class="moj-header__navigation-list">' %}
-  {% set accountNameItem %}
-  <li class="moj-header__navigation-item">
-    <span class="app-header__account-name">{{ userName if userName else t('navigation.header.accountNameFallback') }}</span>
-  </li>
-  {% endset %}
-  {% set headerHtml %}
   {{ mojHeader({
     classes: "moj-header--no-border",
     organisationLabel: {
       text: t('navigation.header.organisationLabel'),
       href: "/"
     },
-    navigation: {
+    account: {
       label: t('navigation.header.accountNavigationLabel'),
-      items: [{
+      username: userName if userName else t('navigation.header.accountNameFallback'),
+      signOutLink: {
         text: t('navigation.header.signOut'),
         href: "/auth/logout"
-      }]
+      }
     }
   }) }}
-  {% endset %}
-  {{ headerHtml | replace(navigationListOpeningTag, navigationListOpeningTag + accountNameItem) | safe }}
 
   {{ govukServiceNavigation({
     classes: "govuk-!-padding-top-1 govuk-!-padding-bottom-1",
