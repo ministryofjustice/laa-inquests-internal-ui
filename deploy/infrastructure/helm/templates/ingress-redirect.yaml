@@ -2,15 +2,18 @@
 {{- $fullName := include "laa-inquests-internal-ui.fullname" . -}}
 {{- $svcPort := .Values.service.port -}}
 {{- range $index, $redirect := .Values.ingress.redirects }}
+{{- $name := printf "%s-redirect-%d" $fullName $index }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ printf "%s-redirect-%d" $fullName $index }}
+  name: {{ $name }}
   labels:
     {{- include "laa-inquests-internal-ui.labels" $ | nindent 4 }}
   annotations:
     nginx.ingress.kubernetes.io/permanent-redirect: {{ .target | quote }}
+    external-dns.alpha.kubernetes.io/aws-weight: "100"
+    external-dns.alpha.kubernetes.io/set-identifier: {{ printf "%s-%s-green" $name $.Release.Namespace | quote }}
 spec:
   {{- if $.Values.ingress.className }}
   ingressClassName: {{ $.Values.ingress.className }}
