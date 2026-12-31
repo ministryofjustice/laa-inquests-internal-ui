@@ -2937,14 +2937,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"figlet@npm:^1.13.0":
-  version: 1.13.1
-  resolution: "figlet@npm:1.13.1"
+"figlet@npm:^1.13.2":
+  version: 1.13.2
+  resolution: "figlet@npm:1.13.2"
   dependencies:
     commander: "npm:^14.0.0"
   bin:
     figlet: bin/index.js
-  checksum: 10c0/7d4f4682d09a368f777d4f0c4b20e4a3b5e1096c9b011ad7ea6f1efa203ab46c5e203bdfb024509adf26a4089c188719096451e5d64942febcdbe57bde6a691a
+  checksum: 10c0/2dcb0816e6b6a9ef71cadc211662ea774f6b4fddae4589f09faa4dcf061868609582576687831db459dede25c36e5cda0b90de0bfa87da4dc82fcdd4f2cba81a
   languageName: node
   linkType: hard
 
@@ -3386,15 +3386,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^27.2.12":
-  version: 27.2.16
-  resolution: "i18next@npm:27.2.16"
+"i18next@npm:^27.2.17":
+  version: 27.2.17
+  resolution: "i18next@npm:27.2.17"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/7028b5cef87ddd8e6c28287706f375a2119d146c3e7a9ab645b0716b89dec29ca82febefdd74e1c163e79b0eec6f99a7e2a3f20b458e4ad3805446080d223c47
+  checksum: 10c0/dca94c982011c1c29dfe9a325ad82e236761c9020cb0d45896aa011b94f4440e60d57a85273b458dc1fe97ba4284d907454d22a073a4e42f2da4c7c5eacba537
   languageName: node
   linkType: hard
 
@@ -3763,14 +3763,14 @@ __metadata:
     express-rate-limit: "npm:^8.7.6"
     express-session: "npm:^1.19.0"
     express-validator: "npm:^7.3.2"
-    figlet: "npm:^1.13.0"
+    figlet: "npm:^1.13.2"
     fs-extra: "npm:^11.4.1"
     globals: "npm:^17.15.0"
     govuk-frontend: "npm:^6.6.0"
     helmet: "npm:^9.0.0"
     http-errors: "npm:~2.0.1"
     husky: "npm:^9.1.7"
-    i18next: "npm:^27.2.12"
+    i18next: "npm:^27.2.17"
     jsdom: "npm:^31.3.0"
     lint-staged: "npm:^17.7.0"
     livereload: "npm:^0.10.2"
@@ -3780,7 +3780,7 @@ __metadata:
     morgan: "npm:~1.12.1"
     msw: "npm:^3.0.10"
     nodemon: "npm:^3.1.14"
-    nunjucks: "npm:^3.2.4"
+    nunjucks: "npm:^3.2.5"
     otpauth: "npm:^9.6.0"
     playwright-core: "npm:^1.66.1"
     prettier: "npm:^3.10.2"
@@ -4254,9 +4254,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nunjucks@npm:^3.2.4":
-  version: 3.2.4
-  resolution: "nunjucks@npm:3.2.4"
+"nunjucks@npm:^3.2.5":
+  version: 3.2.5
+  resolution: "nunjucks@npm:3.2.5"
   dependencies:
     a-sync-waterfall: "npm:^1.0.0"
     asap: "npm:^2.0.3"
@@ -4268,7 +4268,7 @@ __metadata:
       optional: true
   bin:
     nunjucks-precompile: bin/precompile
-  checksum: 10c0/7fe5197559b7c09972c79e2a86f9c093459b9075bc9b41134cd2bc599ae93567b53bd09d472a748edc736192d9ccd2998aa8c20cfcbe6a3fffd281f91897c888
+  checksum: 10c0/c277e46d1f1314ba630c522b774f9bde2e75769a63880ad6ae323a584b62ee7c48e056a2a1405eeeb8cd102101bd5d78f1e1179a2e905e5f4d18b2588e15117d
   languageName: node
   linkType: hard
 
