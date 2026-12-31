@@ -3774,7 +3774,7 @@ __metadata:
     jsdom: "npm:^31.3.0"
     lint-staged: "npm:^17.7.0"
     livereload: "npm:^0.10.2"
-    middleware-axios: "npm:^3.0.0"
+    middleware-axios: "npm:^4.0.0"
     mocha: "npm:12.0.3"
     moment: "npm:^2.31.0"
     morgan: "npm:~1.12.1"
@@ -3984,12 +3984,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"middleware-axios@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "middleware-axios@npm:3.0.0"
+"middleware-axios@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "middleware-axios@npm:4.0.0"
   peerDependencies:
     axios: ^1.7.4
-  checksum: 10c0/acd4012b744d475585dd4b44cdb2ac8c25f7b47265a16e51855e54b6eb692c317f7450f65c2b5256d9e1b8ae6c2838e4052a5875e8572d7400f1563d999ac1c2
+  checksum: 10c0/9d061e595514a53c0f503dfeee846f87bff403bdd0f3472243bfdb092158e78a3ecff284f07cc0a66f3f3da9084c5796190660bf378f692c2b84c6f7cf03da50
   languageName: node
   linkType: hard
 
